@@ -89,7 +89,7 @@
   }
 
   /* ---------- Phones: while the four doors are on screen, nothing floats over them ---------- */
-  const arches = $(".arches");
+  const arches = $(".towers");
   if (arches && "IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => document.body.classList.toggle("in-hero", en.isIntersecting), { threshold: .05 }).observe(arches);
   }

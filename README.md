@@ -26,12 +26,12 @@ Local preview: double-click `index.html`, or `python3 -m http.server` and open h
 
 ## Design notes
 
-- Concept: The Mitchie Standard. Luxury hospitality in her own navy, gold and blue. Gold foil hairlines and double-rule frames work like hotel stationery, and the sparkle from her logo is every bullet and divider.
-- Wayfinding: the home page opens like a concierge desk. Where would you like to start? Four doors (My home, My business, A free estimate, I'm already a client) go straight to the page each visitor needs, and the same doors close every footer.
-- Packages: printed as standard cards, like the card a hotel leaves after turndown. Gold is the navy card. Each Request button opens the estimate form with that package already chosen (`estimate.html?package=gold`). Business buttons set the form to business (`?for=business`), the gift button to a gift (`?gift=1`).
-- Photos sit in arched frames, a doorway with a gold outline. The before and after sliders use the same arch and keep the gold squeegee blade, a real range input that moves with arrow keys.
-- Intro: the four towers rise, the ring sweeps round, the sparkle catches. Home page only, once per visit, skippable, off for reduced motion.
-- Type: Bodoni Moda for headlines and quotes, Barlow Condensed for signage caps (close to their wordmark), Barlow for reading. Gold text only ever sits on navy.
+- Concept: work order and wipe. The site talks like her paperwork: condensed signage caps (Anton), a gold highlighter on the words that matter, checkbox lists, line-item tickets in a typewriter mono (IBM Plex Mono) and a "Cleaned to standard" stamp.
+- Opening: the home page loads fogged over and her gold squeegee wipes it clear to show Nasaa mopping a floor to a shine. On phones the wipe runs top to bottom. With reduced motion turned on, the page simply shows the wiped state.
+- Doors: four cards cut at the angles of the four towers in her logo, with a gold top edge, her blue base line and the white sparkle at the peak. Side by side they make her mark. My home, My business, A free estimate, I'm already a client.
+- The same tower cut tops the package cards, photo frames, video tiles and before and after sliders. The sliders keep the gold squeegee blade.
+- Packages read as tickets. Each Request button opens the estimate form with that package chosen (`estimate.html?package=gold`). Business buttons set the form to business (`?for=business`), the gift button to a gift (`?gift=1`).
+- Lifestyle photos share one grade (deeper navy shadows, warmer highlights). `scripts/grade_photos.py` applies it to new photos. Before and after pairs are never graded.
 
 ## Before you send it
 

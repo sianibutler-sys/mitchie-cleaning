@@ -1,8 +1,9 @@
 """Builds every page of the Mitchie Cleaning concept from shared pieces.
 
-Concept: The Mitchie Standard. Luxury hospitality for a cleaning company. Gold foil hairlines and the
-sparkle from her logo stand in for hotel stationery, packages are printed as "cleaned to standard" cards,
-photos sit in arched doorways, and every page opens like a concierge desk: where would you like to start?
+Concept: Work order and wipe. The site speaks like her paperwork: condensed signage caps, a gold highlighter
+on the words that matter, checkbox checklists, line-item tickets and a "Cleaned to standard" stamp. The page
+opens fogged over and her gold squeegee wipes it clear. Card tops are cut at the angles of the four towers in
+her logo, so the four doors on the home page line up into her mark.
 
 Edit here, then run:  python3 scripts/build.py
 Output is plain static HTML in the repo root, so Cloudflare Pages needs no build step.
@@ -93,7 +94,7 @@ def head(title, desc, slug):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v={VER}">
   <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "HouseCleaningService", "name": "Mitchie Cleaning LLC", "founder": "Nasaa Henderson", "foundingDate": "2019", "telephone": C["phone"], "email": C["email"], "openingHours": "Mo-Su 00:00-23:59", "address": {"@type": "PostalAddress", "streetAddress": "34 Darby Road", "addressLocality": "Paoli", "addressRegion": "PA", "postalCode": "19301"}, "areaServed": ["PA", "NJ", "DE", "MD", "DC", "VA"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": R["score"], "reviewCount": R["count"]}})}</script>
 </head>"""
@@ -229,14 +230,14 @@ def hl(h):
 def steps(items):
     return '<ol class="steps">' + "".join(f'<li><span class="st-n">{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items, 1)) + "</ol>"
 
-def page_hero(label, title, sub, img=None, alt="", extra=""):
-    pic = f'<figure class="arch ph-arch"><img src="{img}" alt="{alt}" width="700" height="875"></figure>' if img else f'<div class="ph-door" aria-hidden="true"><span class="pd-1"></span><span class="pd-2"></span>{mark("pd-mark")}</div>'
+def page_hero(label, title, sub, img=None, alt="", extra="", ticket=None):
+    pic = f'<figure class="arch ph-arch"><img src="{img}" alt="{alt}" width="700" height="875"></figure>' if img else (f'<div class="ticket ph-ticket"><div class="tk-h">{mark("tk-mark")}<p>Mitchie Cleaning LLC<br>{label}</p></div><dl class="tk-rows">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in ticket) + '</dl></div>' if ticket else "")
 
     return f"""
-  <section class="ph {'ph-img' if img else 'ph-line'}" aria-labelledby="ph-h">
+  <section class="ph {'ph-img' if img or ticket else ''}" aria-labelledby="ph-h">
     <div class="wrap ph-grid">
       <div class="ph-copy">
-        <p class="label">{label}</p>
+        <p class="wo"><span class="wo-box">{label}</span><span>Mitchie Cleaning LLC · Open 24/7</span></p>
         <h1 id="ph-h">{title}</h1>
         <p class="ph-sub">{sub}</p>
         {extra}
@@ -260,18 +261,30 @@ G = D["packages"][1]  # Gold: the deep clean checklist
 HOME = f"""
 <main id="main">
   <section class="hero" aria-labelledby="hero-h">
+    <div class="wipe" aria-hidden="true">
+      <div class="clear"><img src="assets/nasaa-mopping.jpg" alt="" width="700" height="875" fetchpriority="high"></div>
+      <div class="fog"><img src="assets/nasaa-mopping.jpg" alt="" width="700" height="875"></div>
+      <span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span>
+      <span class="blade"></span>
+    </div>
     <div class="wrap hero-in">
-      <p class="label hero-label">Family-owned since 2019</p>
-      <h1 id="hero-h">Spotless, <em class="foil">the very first time.</em></h1>
-      <p class="hero-sub">Homes and businesses across PA, NJ, DE and the DMV. Open 24/7.</p>
-      <a class="hero-rate" href="{C['maps']}" target="_blank" rel="noopener">{STARS}<b>{R['score']}</b> from {R['count']} Google reviews</a>
-      <h2 class="hero-q">Where would you like to start?</h2>
-      <ul class="arches">{"".join(f'''
-        <li><a class="ad" href="{h}">
-          <span class="ad-frame"><img src="assets/{img}.jpg" alt="" width="700" height="875"{' fetchpriority="high"' if i < 2 else ''}></span>
-          <span class="ad-txt"><span class="ad-k">{k}</span><span class="ad-t">{t}</span><span class="ad-s">{sub}</span>{ARROW}</span>
-        </a></li>''' for i, ((h, t, sub), img, k) in enumerate(zip(DOORS, ["living-room", "crew-office", "crew-move", "nasaa"], ["For homes", "For businesses", "New here", "Welcome back"])))}
-      </ul>
+      <div class="hero-copy">
+        <p class="wo"><span class="wo-box">Work order</span><span>Family-owned · Paoli, PA · Since 2019</span></p>
+        <h1 id="hero-h">Spotless.<br>The very<br><span class="hi">first time.</span></h1>
+        <ul class="checks"><li><span class="cb" aria-hidden="true">✓</span>Inside the oven and fridge</li><li><span class="cb" aria-hidden="true">✓</span>Baseboards and vents</li><li><span class="cb" aria-hidden="true">✓</span>High and low dusting</li><li><span class="cb" aria-hidden="true">✓</span>Floors mopped and shined</li></ul>
+        <div class="hero-cta">
+          <a class="btn btn-navy" href="estimate.html">Get a free estimate</a>
+          <a class="btn btn-line" href="tel:{C['tel']}">{C['phone']}</a>
+          <a class="rate" href="{C['maps']}" target="_blank" rel="noopener"><b>{R['score']}</b><span><i aria-hidden="true">★★★★★</i><br>{R['count']} Google reviews</span></a>
+        </div>
+      </div>
+      <div class="hero-ticket ticket" aria-label="At a glance">
+        <div class="tk-h">{mark("tk-mark")}<p>Mitchie Cleaning LLC<br>Open 24/7</p></div>
+        <dl class="tk-rows"><div><dt>Deep clean</dt><dd>from {money(D['packages'][0]['price'])}</dd></div><div><dt>Response</dt><dd>within 24 hrs</dd></div><div><dt>Serving</dt><dd>PA · NJ · DE · DMV</dd></div></dl>
+      </div>
+      <p class="stamp hero-stamp" aria-hidden="true"><span>Cleaned to<b>Standard</b>✦</span></p>
+      <h2 class="visually-hidden">Where would you like to start?</h2>
+      <ul class="towers">{"".join(f'''<li class="tw tw{i+1}"><a href="{h}"><span class="tw-edge"></span><span class="tw-in"><span class="tw-k">{k}</span><span class="tw-t"><span class="tw-long">{t}</span><span class="tw-short" aria-hidden="true">{short}</span></span><span class="tw-s">{sub}</span></span></a></li>''' for i, ((h, t, sub), k, short) in enumerate(zip(DOORS, ["For homes", "For businesses", "New here", "Welcome back"], ["Home", "Business", "Estimate", "Client"])))}</ul>
     </div>
   </section>
   <div class="ribbon" aria-label="Our promise">{SLOGAN}</div>
@@ -280,19 +293,16 @@ HOME = f"""
     <div class="wrap std-grid">
       <div class="std-copy">
         <p class="label dark">The Mitchie Standard</p>
-        <h2 id="std-h">Every clean is checked against one card.</h2>
+        <h2 id="std-h">Every clean is checked against <span class="hi">one list.</span></h2>
         <p>The goal Nasaa set in 2019 is the same one the crew works to now: spotless the very first time. This is what a Gold deep clean covers, room by room, before anyone calls it done.</p>
         <p>Green cleaning products. A trained crew. And the same care in a senior's apartment as in a commercial kitchen.</p>
         <a class="link-arrow" href="homes.html">Compare all four packages {ARROW}</a>
       </div>
-      <div class="tent" aria-label="The Mitchie Standard card">
-        <div class="tent-fold" aria-hidden="true">{mark("tent-mark")}</div>
-        <div class="tent-face">
-          <p class="tent-k">Cleaned to</p>
-          <p class="tent-t">The Mitchie Standard</p>
-          <ul>{"".join(f"<li>{SPARK}{e(i)}</li>" for i in G['includes'])}</ul>
-          <p class="tent-sig">Mitchie Cleaning LLC <span aria-hidden="true">·</span> Perfect Clean Up Solution</p>
-        </div>
+      <div class="ticket std-ticket" aria-label="The Mitchie Standard checklist">
+        <div class="tk-h">{mark("tk-mark")}<p>Work order<br>Gold deep clean</p></div>
+        <ul class="tk-checks">{"".join(f'<li><span class="cb" aria-hidden="true">✓</span>{e(i)}</li>' for i in G['includes'])}</ul>
+        <p class="tk-foot"><span>Checked before anyone calls it done</span><b>from {money(G['price'])}</b></p>
+        <p class="stamp std-stamp" aria-hidden="true"><span>Cleaned to<b>Standard</b>✦</span></p>
       </div>
     </div>
   </section>
@@ -347,7 +357,7 @@ HOME = f"""
       <figure class="arch meet-arch"><img src="assets/nasaa-mopping.jpg" alt="Nasaa Henderson in her navy Mitchie Cleaning scrubs, mopping a client's hardwood kitchen floor to a shine" width="700" height="875" loading="lazy"></figure>
       <div class="meet-copy">
         <p class="label dark">Black-owned, woman-owned, family-run</p>
-        <h2 id="meet-h">Meet Nasaa. <em class="ink">She still picks up the mop.</em></h2>
+        <h2 id="meet-h">Meet Nasaa. <span class="hi">She still picks up the mop.</span></h2>
         <blockquote class="her-words"><p>We are a family company, so when you book with us, we treat you as our family.</p><cite>Nasaa Henderson</cite></blockquote>
         <a class="link-arrow" href="about.html">Read Nasaa's story {ARROW}</a>
       </div>
@@ -356,8 +366,9 @@ HOME = f"""
   {cta_band("Ready when you are.", "Day or night. Your estimate is free, and every request gets an answer within 24 hours.")}
 </main>"""
 
-HOMES = page_hero("Home cleaning", "Your home, <em>priced up front.</em>",
+HOMES = page_hero("Home cleaning", "Your home, <span class='hi'>priced up front.</span>",
     "Four packages with starting prices you can see now. Send a few photos or book a walk-through, and your final number is set before any work begins.",
+    ticket=[("Packages", "4"), ("Starting at", money(D["packages"][0]["price"])), ("Pets", "+$49"), ("Final price", "before work starts")],
     extra='<nav class="jump" aria-label="On this page"><a href="#packages">Packages</a><a href="#addons">Add-ons</a><a href="#how">How it works</a><a href="#results">Before and after</a><a href="#faq">Questions</a></nav>') + f"""
 <main id="main">
   <section class="pk" id="packages" aria-labelledby="pk-h">
@@ -418,7 +429,7 @@ BIZ_QUOTES = [
     {"q": "To clean my 3000 square foot building … excellent service.", "src": "Thumbtack review, commercial building"},
     {"q": "Cleaned my office building for an affordable price! … Goes over and beyond!", "src": "Thumbtack review, office building"},
 ]
-BUSINESS = page_hero("Business cleaning", "Your business, <em>on your schedule.</em>",
+BUSINESS = page_hero("Business cleaning", "Your business, <span class='hi'>on your schedule.</span>",
     "One visit or a standing schedule, day or night. Every building runs differently, so every quote starts with a free walk-through.",
     "assets/crew-office.jpg", "A crew member in a blue Mitchie shirt vacuuming a long office corridor at night",
     extra=f'<div class="ph-btns"><a class="btn btn-gold" href="estimate.html?for=business">Book a free walk-through</a><a class="btn btn-ghost" href="tel:{C["tel"]}">{PHONE} {C["phone"]}</a></div>') + f"""
@@ -458,8 +469,9 @@ BUSINESS = page_hero("Business cleaning", "Your business, <em>on your schedule.<
   {cta_band("Let's walk your space.", "The walk-through is free. Tell us about the building and when works.", "estimate.html?for=business", "Book a free walk-through")}
 </main>"""
 
-WORK = page_hero("The work", "Follow along, <em>job by job.</em>",
-    f"Nasaa films the work as the crew goes: greasy commercial kitchens, homes reset top to bottom, and what a real deep clean includes. {TT['followers']} people watch on TikTok and {IG['followers']} on Instagram.") + f"""
+WORK = page_hero("The work", "Follow along, <span class='hi'>job by job.</span>",
+    f"Nasaa films the work as the crew goes: greasy commercial kitchens, homes reset top to bottom, and what a real deep clean includes. {TT['followers']} people watch on TikTok and {IG['followers']} on Instagram.",
+    ticket=[("TikTok", TT["followers"]), ("Likes", TT["likes"]), ("Instagram", IG["followers"]), ("Posts", IG["posts_count"])]) + f"""
 <main id="main">
   <section class="feed" aria-labelledby="feed-h">
     <div class="wrap">
@@ -488,7 +500,7 @@ WORK = page_hero("The work", "Follow along, <em>job by job.</em>",
   {cta_band("Seen enough?", "Your space could be next week's before and after.")}
 </main>"""
 
-ABOUT = page_hero("About", "Black-owned, woman-owned, <em>family-run.</em>",
+ABOUT = page_hero("About", "Black-owned, woman-owned, <span class='hi'>family-run.</span>",
     "Nasaa Henderson started Mitchie Cleaning in 2019 and runs it with her family. The company was established in honor of Shaheed Henderson.",
     "assets/nasaa.jpg", "Nasaa Henderson, owner of Mitchie Cleaning, in her logo scrubs outside a job") + f"""
 <main id="main">
@@ -579,8 +591,9 @@ FORM = f"""<form class="est-form" id="est-form" novalidate>
         <div class="sent" id="sent" tabindex="-1" hidden></div>
       </form>"""
 
-ESTIMATE = page_hero("Free estimate", "Tell us about <em>your space.</em>",
-    "The same questions as a phone call, plus photos if you have them. Every request gets an answer within 24 hours.") + f"""
+ESTIMATE = page_hero("Free estimate", "Tell us about <span class='hi'>your space.</span>",
+    "The same questions as a phone call, plus photos if you have them. Every request gets an answer within 24 hours.",
+    ticket=[("Cost", "Free"), ("Response", "within 24 hrs"), ("Photos", "up to 6"), ("Hours", "Open 24/7")]) + f"""
 <main id="main">
   <section class="est" aria-label="Estimate request">
     <div class="wrap est-grid">
@@ -605,8 +618,9 @@ ESTIMATE = page_hero("Free estimate", "Tell us about <em>your space.</em>",
   </section>
 </main>"""
 
-ACCESS = page_hero("Accessibility", "A site <em>everyone can use.</em>",
-    "Mitchie Cleaning wants everyone to be able to see the services and prices, watch the work and request a free estimate here, including people who use a screen reader, a keyboard, magnification or voice control.") + f"""
+ACCESS = page_hero("Accessibility", "A site <span class='hi'>everyone can use.</span>",
+    "Mitchie Cleaning wants everyone to be able to see the services and prices, watch the work and request a free estimate here, including people who use a screen reader, a keyboard, magnification or voice control.",
+    ticket=[("Standard", "WCAG 2.2 AA"), ("Checked", "every page"), ("Help", "by phone or email")]) + f"""
 <main id="main">
   <section class="acc">
     <div class="wrap acc-grid">
@@ -663,7 +677,7 @@ SAME = {
     "accessibility.html": ["Phone, email and address from your site"],
 }
 NEW = {
-    "index.html": ["The first screen is a row of four arched doors, each with a photo: My home, My business, A free estimate and I'm already a client. Every visitor sees where to go before they scroll", "The Mitchie Standard: your Gold deep clean checklist printed like the card a hotel leaves after turndown", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here", "Arched photo frames and gold hairlines, a luxury look in your own colors"],
+    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark, and every visitor sees where to go before they scroll", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and stamped Cleaned to Standard"],
     "homes.html": ["Each package as its own Mitchie Standard card, with a Request button that fills in the estimate form for them", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your commercial discount", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site"],
@@ -806,7 +820,7 @@ PAGES = {
 
 for fname, (title, desc, body) in PAGES.items():
     slug = fname[:-5]
-    out = head(title, desc, slug) + f'\n<body class="page-{slug}">\n' + MARK_DEFS + (INTRO if slug == "index" else "") + header(fname) + body + footer(fname)
+    out = head(title, desc, slug) + f'\n<body class="page-{slug}">\n' + MARK_DEFS + header(fname) + body + footer(fname)
     (ROOT / fname).write_text(out)
     print("wrote", fname)
 
