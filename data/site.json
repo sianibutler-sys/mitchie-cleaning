@@ -220,7 +220,8 @@
   "rating": {
     "score": "4.9",
     "count": 190,
-    "where": "Google"
+    "where": "Google",
+    "url": "https://share.google/HVTi3gQcb2VRx9VtX"
   },
   "instagram": {
     "_note": "Live feed comes from /api/instagram once IG_ACCESS_TOKEN is set in Cloudflare. Until then the row shows the tiles below, each linking to the profile. posts: optional list of post or reel URLs, shown in Instagram's own player when tapped.",

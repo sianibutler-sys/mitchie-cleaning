@@ -159,7 +159,7 @@ def footer(fname):
     <div class="foot-brand">{mark("foot-mark")}<p class="foot-word">Mitchie Cleaning LLC</p>{SLOGAN}</div>
     <div class="foot-col"><h2>Reach us</h2><p><a href="tel:{C['tel']}">{C['phone']}</a><br><a href="mailto:{C['email']}">{C['email']}</a><br><a href="{C['maps']}" target="_blank" rel="noopener">{C['address']}</a></p><p class="foot-open">Open 24/7. Emergency service available.</p></div>
     <div class="foot-col"><h2>Pages</h2><p class="foot-links">{pages}</p></div>
-    <div class="foot-col"><h2>Follow the work</h2><p class="foot-links"><a href="{C['instagram']}" target="_blank" rel="noopener">Instagram, {IG['followers']}</a><a href="{TT['url']}" target="_blank" rel="noopener">TikTok, {TT['followers']}</a><a href="{C['facebook']}" target="_blank" rel="noopener">Facebook</a><a href="{C['maps']}" target="_blank" rel="noopener">Google, {R['score']} from {R['count']} reviews</a></p></div>
+    <div class="foot-col"><h2>Follow the work</h2><p class="foot-links"><a href="{C['instagram']}" target="_blank" rel="noopener">Instagram, {IG['followers']}</a><a href="{TT['url']}" target="_blank" rel="noopener">TikTok, {TT['followers']}</a><a href="{C['facebook']}" target="_blank" rel="noopener">Facebook</a><a href="{R['url']}" target="_blank" rel="noopener">Google, {R['score']} from {R['count']} reviews</a></p></div>
   </div>
   <p class="concept-line wrap">Concept site prepared by Siani Creates for Mitchie Cleaning LLC. Not the official website. The logo, words, photos and videos belong to Mitchie Cleaning LLC.</p>
 </footer>
@@ -259,7 +259,7 @@ def tile(t):
           </a></li>"""
 
 def hl(h):
-    href = C["maps"] if h.get("href") == "__MAPS__" else h.get("href", "")
+    href = R["url"] if h.get("href") == "__MAPS__" else h.get("href", "")
     if h.get("tt"):
         href, extra, tgt = f'https://www.tiktok.com/@{TT["handle"]}/video/{h["tt"]}', f' data-tt="{h["tt"]}"', ' target="_blank" rel="noopener"'
     else:
@@ -318,7 +318,7 @@ HOME = f"""
         <div class="hero-cta">
           <a class="btn btn-navy" href="estimate.html">Get a free estimate</a>
           <a class="btn btn-line" href="tel:{C['tel']}">{C['phone']}</a>
-          <a class="rate" href="{C['maps']}" target="_blank" rel="noopener"><b>{R['score']}</b><span><i aria-hidden="true">★★★★★</i><br>{R['count']} Google reviews</span></a>
+          <a class="rate" href="{R['url']}" target="_blank" rel="noopener"><b>{R['score']}</b><span><i aria-hidden="true">★★★★★</i><br>{R['count']} Google reviews</span></a>
         </div>
       </div>
       <div class="hero-ticket ticket" aria-label="At a glance">
@@ -357,7 +357,7 @@ HOME = f"""
         <div class="proof-side">{"".join(quote(r) for r in D['reviews'][1:3])}</div>
       </div>
       <ul class="figures">
-        <li><a href="{C['maps']}" target="_blank" rel="noopener"><b>{R['score']}</b><span>on Google, from {R['count']} reviews</span></a></li>
+        <li><a href="{R['url']}" target="_blank" rel="noopener"><b>{R['score']}</b><span>on Google, from {R['count']} reviews</span></a></li>
         <li><a href="{TT['url']}" target="_blank" rel="noopener"><b>{TT['followers']}</b><span>follow the work on TikTok</span></a></li>
         <li><a href="{C['instagram']}" target="_blank" rel="noopener"><b>{IG['followers']}</b><span>on Instagram</span></a></li>
         <li><b>24/7</b><span>open, with emergency service</span></li>
