@@ -591,11 +591,38 @@ ABOUT = page_hero("About", "Black-owned, woman-owned, <span class='hi'>family-ru
     </div>
   </section>
 
-  <section class="consult" aria-labelledby="cons-h">
-    <div class="wrap cons-in">
-      <h2 id="cons-h">Starting a cleaning business of your own?</h2>
-      <p>Nasaa offers 1:1 consulting over Zoom. Ask about it when you reach out.</p>
-      <a class="btn btn-line" href="estimate.html?consult=1">Ask about consulting</a>
+  <section class="consult" id="consulting" aria-labelledby="cons-h">
+    <div class="wrap cons-grid">
+      <div class="cons-copy">
+        <p class="label dark">1:1 consulting</p>
+        <h2 id="cons-h">Starting a cleaning business of <span class="hi">your own?</span></h2>
+        <p>Nasaa has run Mitchie since 2019, cleaning homes and buildings across PA, NJ, DE, MD, DC and VA, and she shares what she's learned over Zoom, one on one. Tell her where you are and what you'd like help with, and she'll reply with times and details.</p>
+        <ul class="checks cons-list">
+          <li><span class="cb" aria-hidden="true">✓</span>Over Zoom, from anywhere</li>
+          <li><span class="cb" aria-hidden="true">✓</span>A reply within 24 hours</li>
+        </ul>
+      </div>
+      <form class="est-form cons-form" id="cons-form" novalidate>
+        <div class="err-sum" id="c-err-sum" tabindex="-1" hidden></div>
+        <div class="row2">
+          <div class="f"><label for="c-first">First name <span class="req">required</span></label><input id="c-first" name="first_name" autocomplete="given-name" maxlength="60" required></div>
+          <div class="f"><label for="c-last">Last name <span class="req">required</span></label><input id="c-last" name="last_name" autocomplete="family-name" maxlength="60" required></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="c-email">Email <span class="req">required</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+          <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+        </div>
+        <div class="f"><label for="c-stage">Where are you with your business? <span class="req">required</span></label>
+          <select id="c-stage" name="stage" required><option value="">Choose</option><option>Thinking about starting</option><option>Just started</option><option>Running it under a year</option><option>Running it a year or more</option></select></div>
+        <fieldset class="seg cons-help"><legend>What would you like help with? <span class="req">choose at least one</span></legend>
+          <label><input type="checkbox" name="help" value="Pricing your services"> Pricing your services</label><label><input type="checkbox" name="help" value="Finding your first clients"> Finding your first clients</label><label><input type="checkbox" name="help" value="Commercial contracts"> Commercial contracts</label><label><input type="checkbox" name="help" value="Hiring and training a crew"> Hiring and training a crew</label><label><input type="checkbox" name="help" value="Licensing and insurance"> Licensing and insurance</label><label><input type="checkbox" name="help" value="Social media and TikTok"> Social media and TikTok</label>
+        </fieldset>
+        <div class="f"><label for="c-notes">Anything else Nasaa should know?</label><textarea id="c-notes" name="notes" rows="3" maxlength="2000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-navy btn-wide" type="submit">Ask about consulting</button>
+        <p class="form-fine">Your details go only to Mitchie Cleaning, to answer this request. <a href="privacy.html">Privacy</a></p>
+        <div class="sent" id="c-sent" tabindex="-1" hidden></div>
+      </form>
     </div>
   </section>
   {cta_band("Treated like family.", "Tell us about your home or business. The estimate is free.")}
@@ -609,20 +636,25 @@ FORM = f"""<form class="est-form" id="est-form" novalidate>
           <label><input type="radio" name="kind" value="business"> A business</label>
         </fieldset>
         <div class="row2">
-          <div class="f"><label for="f-first">First name <span class="req">required</span></label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
-          <div class="f"><label for="f-last">Last name <span class="req">required</span></label><input id="f-last" name="last_name" autocomplete="family-name" required></div>
+          <div class="f"><label for="f-first">First name <span class="req">required</span></label><input id="f-first" name="first_name" autocomplete="given-name" maxlength="60" required></div>
+          <div class="f"><label for="f-last">Last name <span class="req">required</span></label><input id="f-last" name="last_name" autocomplete="family-name" maxlength="60" required></div>
         </div>
         <div class="row2">
-          <div class="f"><label for="f-email">Email <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="f"><label for="f-phone">Phone <span class="req">required</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="f"><label for="f-email">Email <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+          <div class="f"><label for="f-phone">Phone <span class="req">required</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(610) 555-0123" required></div>
         </div>
-        <div class="f"><label for="f-addr">Address to clean <span class="req">required</span></label><input id="f-addr" name="address" autocomplete="street-address" required></div>
+        <div class="f"><label for="f-street">Street address to clean <span class="req">required</span></label><input id="f-street" name="street" autocomplete="address-line1" maxlength="120" placeholder="34 Darby Road, Apt 2" required></div>
+        <div class="row2 row-city">
+          <div class="f"><label for="f-city">City or town <span class="req">required</span></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="60" required></div>
+          <div class="f"><label for="f-zip">ZIP code <span class="req">required</span></label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required></div>
+        </div>
         <div class="only-home">
           <div class="row2">
-            <div class="f"><label for="f-rooms">Bedrooms and bathrooms <span class="req">required</span></label><input id="f-rooms" name="rooms" placeholder="For example, 3 bed, 2 bath" required></div>
-            <div class="f"><label for="f-pkg">Package</label>
-              <select id="f-pkg" name="package"><option value="">Not sure yet</option>{"".join(f'<option value="{p["id"]}">{p["name"]}, from {money(p["price"])}</option>' for p in D["packages"])}<option value="gift">A gift deep clean</option><option value="other">Something else</option></select></div>
+            <div class="f"><label for="f-beds">Bedrooms <span class="req">required</span></label><select id="f-beds" name="bedrooms" required><option value="">Choose</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></div>
+            <div class="f"><label for="f-baths">Bathrooms <span class="req">required</span></label><select id="f-baths" name="bathrooms" required><option value="">Choose</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4 or more</option></select></div>
           </div>
+          <div class="f"><label for="f-pkg">Package</label>
+            <select id="f-pkg" name="package"><option value="">Not sure yet</option>{"".join(f'<option value="{p["id"]}">{p["name"]}, from {money(p["price"])}</option>' for p in D["packages"])}<option value="gift">A gift deep clean</option><option value="other">Something else</option></select></div>
           <fieldset class="seg"><legend>Any pets? <span class="req">required</span></legend>
             <label><input type="radio" name="pets" value="yes" required> Yes</label>
             <label><input type="radio" name="pets" value="no"> No</label>
@@ -630,18 +662,20 @@ FORM = f"""<form class="est-form" id="est-form" novalidate>
         </div>
         <div class="only-biz" hidden>
           <div class="row2">
-            <div class="f"><label for="f-space">Type of space <span class="req">required</span></label><input id="f-space" name="space" placeholder="Office, medical, apartment building" required disabled></div>
-            <div class="f"><label for="f-often">How often</label>
-              <select id="f-often" name="often" disabled><option>One time</option><option>Weekly</option><option>Several times a week</option><option>Daily</option><option>Not sure yet</option></select></div>
+            <div class="f"><label for="f-space">Type of space <span class="req">required</span></label><select id="f-space" name="space" required disabled><option value="">Choose</option><option>Office</option><option>Medical or healthcare</option><option>Apartment building or common areas</option><option>Unit turnover</option><option>Restaurant or commercial kitchen</option><option>Post construction</option><option>Retail store or bank</option><option>School, daycare or campus</option><option>Studio or salon</option><option>Something else</option></select></div>
+            <div class="f"><label for="f-often">How often <span class="req">required</span></label>
+              <select id="f-often" name="often" required disabled><option value="">Choose</option><option>One time</option><option>Weekly</option><option>Several times a week</option><option>Daily</option><option>Not sure yet</option></select></div>
           </div>
+          <div class="f"><label for="f-sqft">About how many square feet</label><input id="f-sqft" name="sqft" inputmode="numeric" maxlength="7" placeholder="For example, 3000" disabled></div>
         </div>
-        <div class="f"><label for="f-photos">Photos of the space</label><p class="f-hint" id="f-photos-hint">Kitchen and bathrooms help most. Up to 6 photos.</p><input id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="f-photos-hint"></div>
+        <div class="f"><label for="f-photos">Photos of the space</label><p class="f-hint" id="f-photos-hint">Kitchen and bathrooms help most. Up to 6 photos.</p><input id="f-photos" name="photos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" multiple aria-describedby="f-photos-hint"></div>
         <fieldset class="seg"><legend>Best way to reach you</legend>
           <label><input type="radio" name="reach" value="call" checked> Call</label>
           <label><input type="radio" name="reach" value="text"> Text</label>
           <label><input type="radio" name="reach" value="email"> Email</label>
         </fieldset>
-        <div class="f"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" rows="4"></textarea></div>
+        <div class="f"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" rows="4" maxlength="2000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-gold btn-wide" type="submit">Send my estimate request</button>
         <p class="form-fine">Your details go only to Mitchie Cleaning, to answer this request. <a href="privacy.html">Privacy</a></p>
         <div class="sent" id="sent" tabindex="-1" hidden></div>
@@ -842,8 +876,8 @@ SAME_NEW = {
     "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your commercial discount", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
-    "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting section with its own button"],
-    "estimate.html": ["The form changes its questions for homes or businesses", "Arrives already filled in from whichever package or button sent you", "Photos with the request, up to 6", "What happens next, in three steps", "A link for returning clients to book or pay"],
+    "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting request form of its own, with questions made for someone starting a cleaning business"],
+    "estimate.html": ["The form changes its questions for homes or businesses", "Arrives already filled in from whichever package or button sent you", "Every field checked on the page and again in your Inbox, with a plain note on what to fix", "Bedrooms, bathrooms, type of space and how often chosen from lists, so every request is complete and comparable", "Photos with the request, up to 6, shrunk on the phone so they send fast", "What happens next, in three steps", "A link for returning clients to book or pay"],
 }
 SHEET_TABS = "Site Manager sheet"
 OLD_HOME = {"t": "MITCHIE CLEANING LLC", "d": "Please allow Mitchie Cleaning company to take care all of your cleaning needs for you. We pride ourselves in customer satisfaction, and we are happy and honored to clean your home or business.", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/published/114fa825-6ab0-4c68-8e52-b4240a27e0b9.jpg", "url": "/"}
@@ -921,10 +955,10 @@ SC_PAGE = {
       G("Picture when the link is shared", {"t": "A divider line", "c": "bad", "s": "line_8.png"}, {"t": "Your share card", "c": "good"})],
     "same": ["Your mission: comfort, safety and confidence for every client", "The memorial to Shaheed Henderson, in your About page's words", "Integrity, care and excellence", "Your 1:1 consulting offer from your Instagram bio"],
     "added": SAME_NEW["about.html"],
-    "how": "This page is written into the site, since your story rarely changes. Your service area list underneath is read from the Service area tab.",
+    "how": "This page is written into the site, since your story rarely changes. Your service area list underneath is read from the Service area tab. Consulting has a form of its own here, with questions made for someone starting out: where they are, and what they'd like help with. Requests land in a Consulting tab in your Mitchie Inbox and in your email, so they never mix with cleaning estimates.",
     "update": "Your story changes rarely, so send me new wording and I'll update it. Your service area updates from the Service area tab in your Site Manager sheet.",
-    "review": ["How you'd like the memorial for Shaheed Henderson worded", "Whether the headline Black-owned, woman-owned, family-run is how you'd say it", "Anything about how Mitchie started that you'd like told"],
-    "fixed": ["A second phone number, 800-963-0225, appears only here", "Paoli is spelled Paolo", "The page shares a thin divider line as its picture when the link is texted or posted"],
+    "review": ["How you'd like the memorial for Shaheed Henderson worded", "Whether the headline Black-owned, woman-owned, family-run is how you'd say it", "Anything about how Mitchie started that you'd like told", "How long a consulting session runs and what it costs, so the page can say so up front"],
+    "fixed": ["Your consulting offer lives only in your Instagram bio, with no way to ask about it on your site", "A second phone number, 800-963-0225, appears only here", "Paoli is spelled Paolo", "The page shares a thin divider line as its picture when the link is texted or posted"],
     "share": {"old": OLD_ABOUT, "note": NO_DESC}
   },
   "estimate.html": {
@@ -932,10 +966,11 @@ SC_PAGE = {
     "glance": [H1(), TEL(),
       G("Required fields marked in words", {"t": "No", "c": "bad", "s": "An asterisk only"}, {"t": "Yes", "c": "good"}),
       G("Photos with a request", {"t": "No", "c": "warn"}, {"t": "Up to 6", "c": "good"}),
+      G("Checks before a request reaches you", {"t": "Filled in or not", "c": "warn", "s": "Bedrooms and pets as free text"}, {"t": "Every field, twice", "s": "On the page and again in your Inbox", "c": "good"}),
       G("Pop-up over the form", {"t": "Join Our List", "c": "bad", "s": "Covers the page first"}, {"t": "None", "s": "The sign-up sits above the footer", "c": "good"}), DESC()],
     "same": ["Your contact form questions: name, email, phone, address, bedrooms and bathrooms, pets", "Your 24 hour response time", "Phone, email and Open 24/7"],
     "added": SAME_NEW["estimate.html"],
-    "how": "When someone sends a request, it lands in the Mitchie Inbox, a private Google Sheet only you can open, and in your email at the same moment. Each request is one row, newest on top, with a Status column you can mark. Photos are saved to a folder in your Google Drive.",
+    "how": "Nothing incomplete or wrong gets to you. The form checks every field as people go and again when they send: a real email, with typo catches like gmial.com; a 10-digit phone; a street with a house number; a ZIP inside PA, NJ, DE, MD, DC or VA; bedrooms and bathrooms from a list, or type of space and how often for a business; pets answered; photos that are photos. Your Inbox script runs the same checks again, so nothing gets in another way. Bots are stopped by a hidden field and a 4-second minimum, and a double tap files once. Every request that passes lands in the Mitchie Inbox, a private Google Sheet only you can open, and in your email at the same moment. Each request is one row, newest on top, with a Status column you can mark. Photos are saved to a folder in your Google Drive.",
     "update": "Nothing to update here day to day. Requests arrive in your Mitchie Inbox sheet and your email. Mark each row Called, Booked or Not a fit to keep track.",
     "review": ["Who should get the email for each request", "Anything you always ask on a first call that the form should ask too"],
     "fixed": ["A Join Our List pop-up covers the form. The sign-up stays, as a short form above the footer", "Required fields marked with an asterisk only", "Comment is required, so a quick request can't go through without one", "The page shares a thin divider line as its picture"],

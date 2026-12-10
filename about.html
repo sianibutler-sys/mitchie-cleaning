@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=e9062759">
+  <link rel="stylesheet" href="styles.css?v=1540d3cc">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HouseCleaningService", "name": "Mitchie Cleaning LLC", "founder": "Nasaa Henderson", "foundingDate": "2019", "telephone": "1-800-613-7738", "email": "service@mitchiecleaning.com", "openingHours": "Mo-Su 00:00-23:59", "address": {"@type": "PostalAddress", "streetAddress": "34 Darby Road", "addressLocality": "Paoli", "addressRegion": "PA", "postalCode": "19301"}, "areaServed": ["PA", "NJ", "DE", "MD", "DC", "VA"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": 190}}</script>
 </head>
 <body class="page-about">
@@ -102,11 +102,38 @@
     </div>
   </section>
 
-  <section class="consult" aria-labelledby="cons-h">
-    <div class="wrap cons-in">
-      <h2 id="cons-h">Starting a cleaning business of your own?</h2>
-      <p>Nasaa offers 1:1 consulting over Zoom. Ask about it when you reach out.</p>
-      <a class="btn btn-line" href="estimate.html?consult=1">Ask about consulting</a>
+  <section class="consult" id="consulting" aria-labelledby="cons-h">
+    <div class="wrap cons-grid">
+      <div class="cons-copy">
+        <p class="label dark">1:1 consulting</p>
+        <h2 id="cons-h">Starting a cleaning business of <span class="hi"><svg class="halo halo-b" viewBox="0 0 636 350" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M60 214 A258 120 0 0 1 576 214" fill="none" stroke="#F5B800" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>your own?<svg class="halo halo-f" viewBox="0 0 636 350" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 214 A315 128 0 0 0 633 214 L604 214 A286 86 0 0 1 32 214Z" fill="#0A84E0"/></svg></span></h2>
+        <p>Nasaa has run Mitchie since 2019, cleaning homes and buildings across PA, NJ, DE, MD, DC and VA, and she shares what she's learned over Zoom, one on one. Tell her where you are and what you'd like help with, and she'll reply with times and details.</p>
+        <ul class="checks cons-list">
+          <li><span class="cb" aria-hidden="true">✓</span>Over Zoom, from anywhere</li>
+          <li><span class="cb" aria-hidden="true">✓</span>A reply within 24 hours</li>
+        </ul>
+      </div>
+      <form class="est-form cons-form" id="cons-form" novalidate>
+        <div class="err-sum" id="c-err-sum" tabindex="-1" hidden></div>
+        <div class="row2">
+          <div class="f"><label for="c-first">First name <span class="req">required</span></label><input id="c-first" name="first_name" autocomplete="given-name" maxlength="60" required></div>
+          <div class="f"><label for="c-last">Last name <span class="req">required</span></label><input id="c-last" name="last_name" autocomplete="family-name" maxlength="60" required></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="c-email">Email <span class="req">required</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+          <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+        </div>
+        <div class="f"><label for="c-stage">Where are you with your business? <span class="req">required</span></label>
+          <select id="c-stage" name="stage" required><option value="">Choose</option><option>Thinking about starting</option><option>Just started</option><option>Running it under a year</option><option>Running it a year or more</option></select></div>
+        <fieldset class="seg cons-help"><legend>What would you like help with? <span class="req">choose at least one</span></legend>
+          <label><input type="checkbox" name="help" value="Pricing your services"> Pricing your services</label><label><input type="checkbox" name="help" value="Finding your first clients"> Finding your first clients</label><label><input type="checkbox" name="help" value="Commercial contracts"> Commercial contracts</label><label><input type="checkbox" name="help" value="Hiring and training a crew"> Hiring and training a crew</label><label><input type="checkbox" name="help" value="Licensing and insurance"> Licensing and insurance</label><label><input type="checkbox" name="help" value="Social media and TikTok"> Social media and TikTok</label>
+        </fieldset>
+        <div class="f"><label for="c-notes">Anything else Nasaa should know?</label><textarea id="c-notes" name="notes" rows="3" maxlength="2000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-navy btn-wide" type="submit">Ask about consulting</button>
+        <p class="form-fine">Your details go only to Mitchie Cleaning, to answer this request. <a href="privacy.html">Privacy</a></p>
+        <div class="sent" id="c-sent" tabindex="-1" hidden></div>
+      </form>
     </div>
   </section>
   
@@ -165,10 +192,10 @@
   <p class="dlg-sub">Want to book or pay right now? Call <a href="tel:+18006137738">1-800-613-7738</a></p>
   <button class="btn btn-gold" type="button" data-close-dlg>Got it</button>
 </dialog>
-<script src="data/fallback.js?v=e9062759"></script>
-<script src="app.js?v=e9062759"></script>
-<script>window.SC_PAGE={"name": "About", "path": "/about", "glance": [["Main headings", {"t": "0", "c": "bad", "s": "Headings start at level 2"}, {"t": "{live:h1}", "c": "good"}], ["Photos missing a description", {"t": "1", "c": "bad", "s": "Reads as Picture"}, {"t": "{live:noalt}", "s": "{live:imgs} images on this page", "c": "good"}], ["Phone numbers you can tap", {"t": "0", "c": "bad", "s": "Number shown as plain text"}, {"t": "{live:tel}", "c": "good"}], ["Search description", {"t": "None", "c": "bad", "s": "Google picks its own text"}, {"t": "{live:desc}", "c": "good"}], ["Phone number on the page", {"t": "800-963-0225", "c": "bad", "s": "Different from every other page"}, {"t": "800-613-7738", "s": "Same everywhere, pending your answer", "c": "good"}], ["Picture when the link is shared", {"t": "A divider line", "c": "bad", "s": "line_8.png"}, {"t": "Your share card", "c": "good"}]], "same": ["Your mission: comfort, safety and confidence for every client", "The memorial to Shaheed Henderson, in your About page's words", "Integrity, care and excellence", "Your 1:1 consulting offer from your Instagram bio"], "added": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting section with its own button"], "how": "This page is written into the site, since your story rarely changes. Your service area list underneath is read from the Service area tab.", "update": "Your story changes rarely, so send me new wording and I'll update it. Your service area updates from the Service area tab in your Site Manager sheet.", "review": ["How you'd like the memorial for Shaheed Henderson worded", "Whether the headline Black-owned, woman-owned, family-run is how you'd say it", "Anything about how Mitchie started that you'd like told"], "fixed": ["A second phone number, 800-963-0225, appears only here", "Paoli is spelled Paolo", "The page shares a thin divider line as its picture when the link is texted or posted"], "share": {"old": {"t": "About - MITCHIE CLEANING LLC", "d": "Mitchie Cleaning LLC is a proud family-owned company established in honor of Shaheed Henderson (July 10, 1990 – October 6, 2015). Built on integrity, care, and excellence.", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/line_8.png", "url": "/about.html"}, "note": "There's no search description on this page today, so Google fills that line with text it picks from the page. The Today line shown is what Facebook and iMessage read."}, "copy": {"rows": [["Reading time", "About 1 min", "good"], ["Reading level", "Grade 6", "good"], ["Average sentence", "7 words", "good"], ["Sentences over 30 words", "0", "good"], ["Longest paragraph", "40 words", "good"]], "tips": ["Your story opens with the goal Nasaa set in 2019. One more line on how Mitchie started, in your own words, would make it yours alone.", "Keep each paragraph to two or three sentences. A phone screen shows about six lines at a time."]}};</script>
-<script src="sc-site.js?v=e9062759"></script>
-<script src="bts.js?v=e9062759"></script>
+<script src="data/fallback.js?v=1540d3cc"></script>
+<script src="app.js?v=1540d3cc"></script>
+<script>window.SC_PAGE={"name": "About", "path": "/about", "glance": [["Main headings", {"t": "0", "c": "bad", "s": "Headings start at level 2"}, {"t": "{live:h1}", "c": "good"}], ["Photos missing a description", {"t": "1", "c": "bad", "s": "Reads as Picture"}, {"t": "{live:noalt}", "s": "{live:imgs} images on this page", "c": "good"}], ["Phone numbers you can tap", {"t": "0", "c": "bad", "s": "Number shown as plain text"}, {"t": "{live:tel}", "c": "good"}], ["Search description", {"t": "None", "c": "bad", "s": "Google picks its own text"}, {"t": "{live:desc}", "c": "good"}], ["Phone number on the page", {"t": "800-963-0225", "c": "bad", "s": "Different from every other page"}, {"t": "800-613-7738", "s": "Same everywhere, pending your answer", "c": "good"}], ["Picture when the link is shared", {"t": "A divider line", "c": "bad", "s": "line_8.png"}, {"t": "Your share card", "c": "good"}]], "same": ["Your mission: comfort, safety and confidence for every client", "The memorial to Shaheed Henderson, in your About page's words", "Integrity, care and excellence", "Your 1:1 consulting offer from your Instagram bio"], "added": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting request form of its own, with questions made for someone starting a cleaning business"], "how": "This page is written into the site, since your story rarely changes. Your service area list underneath is read from the Service area tab. Consulting has a form of its own here, with questions made for someone starting out: where they are, and what they'd like help with. Requests land in a Consulting tab in your Mitchie Inbox and in your email, so they never mix with cleaning estimates.", "update": "Your story changes rarely, so send me new wording and I'll update it. Your service area updates from the Service area tab in your Site Manager sheet.", "review": ["How you'd like the memorial for Shaheed Henderson worded", "Whether the headline Black-owned, woman-owned, family-run is how you'd say it", "Anything about how Mitchie started that you'd like told", "How long a consulting session runs and what it costs, so the page can say so up front"], "fixed": ["Your consulting offer lives only in your Instagram bio, with no way to ask about it on your site", "A second phone number, 800-963-0225, appears only here", "Paoli is spelled Paolo", "The page shares a thin divider line as its picture when the link is texted or posted"], "share": {"old": {"t": "About - MITCHIE CLEANING LLC", "d": "Mitchie Cleaning LLC is a proud family-owned company established in honor of Shaheed Henderson (July 10, 1990 – October 6, 2015). Built on integrity, care, and excellence.", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/line_8.png", "url": "/about.html"}, "note": "There's no search description on this page today, so Google fills that line with text it picks from the page. The Today line shown is what Facebook and iMessage read."}, "copy": {"rows": [["Reading time", "About 2 min", "good"], ["Reading level", "Grade 7", "good"], ["Average sentence", "10 words", "good"], ["Sentences over 30 words", "0", "good"], ["Longest paragraph", "47 words", "good"]], "tips": ["Your story opens with the goal Nasaa set in 2019. One more line on how Mitchie started, in your own words, would make it yours alone.", "Keep each paragraph to two or three sentences. A phone screen shows about six lines at a time."]}};</script>
+<script src="sc-site.js?v=1540d3cc"></script>
+<script src="bts.js?v=1540d3cc"></script>
 </body>
 </html>

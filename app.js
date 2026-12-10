@@ -61,6 +61,7 @@
     // Hidden questions are switched off so they're neither required nor sent
     $$(".only-home input, .only-home select", form).forEach((i) => (i.disabled = k === "business"));
     $$(".only-biz input, .only-biz select", form).forEach((i) => (i.disabled = k !== "business"));
+    $$(".only-home .f-err, .only-biz .f-err", form).forEach((m) => m.remove());
   };
   if (form) {
     $$('input[name="kind"]', form).forEach((r) => r.addEventListener("change", () => setKind(r.value)));
@@ -94,53 +95,124 @@
     new IntersectionObserver(([en]) => document.body.classList.toggle("in-hero", en.isIntersecting), { threshold: .05 }).observe(arches);
   }
 
-  /* ---------- Estimate form ---------- */
+  /* ---------- Estimate form: nothing incomplete or wrong gets through ----------
+     Every check here runs again in the Mitchie Inbox script, so a request that skips the page is held to the same rules. */
   if (form) {
-    const sum = $("#err-sum"), sent = $("#sent");
+    const sum = $("#err-sum"), sent = $("#sent"), btn = $('button[type="submit"]', form), started = Date.now();
     const nameOf = (el) => { const l = el.closest("fieldset") ? $("legend", el.closest("fieldset")) : $(`label[for="${el.id}"]`); return l ? l.childNodes[0].textContent.trim() : el.name; };
-    const clearErr = (el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); const m = el.parentNode.querySelector(".f-err"); if (m) m.remove(); };
+    const digits = (v) => v.replace(/\D/g, "");
+    const TYPO = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gamil.com": "gmail.com", "yaho.com": "yahoo.com", "yahoo.co": "yahoo.com", "yahoo.con": "yahoo.com", "hotmial.com": "hotmail.com", "hotmail.co": "hotmail.com", "outlok.com": "outlook.com", "outlook.co": "outlook.com", "icloud.co": "icloud.com", "iclod.com": "icloud.com", "aol.co": "aol.com", "comcast.ner": "comcast.net", "verizon.ner": "verizon.net" };
+    // three-digit ZIP prefixes for PA, NJ, DE, MD, DC and VA, the area Mitchie serves
+    const stateOf = (z) => { const p = +z.slice(0, 3); return p >= 70 && p <= 89 ? "NJ" : p >= 150 && p <= 196 ? "PA" : p >= 197 && p <= 199 ? "DE" : p === 200 || (p >= 202 && p <= 205) ? "DC" : p >= 206 && p <= 219 ? "MD" : p === 201 || (p >= 220 && p <= 246) ? "VA" : ""; };
+    const check = (el) => {
+      const v = el.value.trim(), n = el.name;
+      const EMPTY = { pets: "Tell us if you have pets", kind: "Choose a home or a business", zip: "Add your ZIP code", street: "Add the street address to clean", often: "Choose how often you'd like cleaning", space: "Choose the type of space", bedrooms: "Choose the number of bedrooms", bathrooms: "Choose the number of bathrooms", city: "Add your city or town" };
+      if (el.type === "radio") return $(`input[name="${n}"]:checked`, form) ? "" : (EMPTY[n] || `Choose an answer for ${nameOf(el).toLowerCase()}`);
+      if (el.required && !v) return EMPTY[n] || `Add your ${nameOf(el).toLowerCase()}`;
+      if (!v) return "";
+      if (n === "first_name" || n === "last_name") {
+        if (/\d|https?:|www\.|[<>@]/i.test(v)) return `Check your ${nameOf(el).toLowerCase()}. Letters only`;
+        if (v.replace(/[^a-z]/gi, "").length < 1) return `Add your ${nameOf(el).toLowerCase()}`;
+      }
+      if (n === "email") {
+        if (!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v)) return "Check your email address. It should look like name@example.com";
+        const dom = v.split("@")[1].toLowerCase();
+        if (TYPO[dom]) return `Check your email. Did you mean ${v.split("@")[0]}@${TYPO[dom]}?`;
+      }
+      if (n === "phone") {
+        let d = digits(v); if (d.length === 11 && d[0] === "1") d = d.slice(1);
+        if (d.length !== 10) return "Add a 10-digit phone number with area code";
+        if (/^[01]/.test(d) || /^(\d)\1{9}$/.test(d) || d === "1234567890") return "Check your phone number. That one isn't a working US number";
+      }
+      if (n === "street") {
+        if (!/\d/.test(v) || !/[a-z]{2,}/i.test(v)) return "Add the house or building number and street, like 34 Darby Road";
+      }
+      if (n === "city" && !/^[a-z .'-]{2,}$/i.test(v)) return "Check your city or town";
+      if (n === "zip") {
+        const z = digits(v);
+        if (!/^\d{5}(-?\d{4})?$/.test(v.replace(/\s/g, ""))) return "Add a 5-digit ZIP code";
+        if (!stateOf(z)) return "That ZIP is outside the area we serve: PA, NJ, DE, MD, DC and VA. Call us and we'll see what we can do";
+      }
+      if (n === "sqft" && !/^\d{2,6}$/.test(digits(v))) return "Add the square feet as a number, like 3000";
+      return "";
+    };
+    const clearErr = (el) => {
+      const key = el.type === "radio" ? el.name : el.id;
+      const m = document.getElementById("err-" + key); if (m) m.remove();
+      if (el.type === "radio") $$(`input[name="${el.name}"]`, form).forEach((r) => r.removeAttribute("aria-describedby"));
+      else { el.removeAttribute("aria-invalid"); el.setAttribute("aria-describedby", el.id === "f-photos" ? "f-photos-hint" : ""); if (!el.getAttribute("aria-describedby")) el.removeAttribute("aria-describedby"); }
+    };
+    const showErr = (el, msg) => {
+      clearErr(el);
+      const p = document.createElement("p"); p.className = "f-err";
+      if (el.type === "radio") { const fs = el.closest("fieldset"); p.id = "err-" + el.name; p.textContent = msg; fs.appendChild(p); $$(`input[name="${el.name}"]`, form).forEach((r) => r.setAttribute("aria-describedby", p.id)); }
+      else { p.id = "err-" + el.id; p.textContent = msg; el.after(p); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", (el.id === "f-photos" ? "f-photos-hint " : "") + p.id); }
+    };
+    const photoErr = () => {
+      const ph = $("#f-photos"); if (!ph || !ph.files.length) return "";
+      if (ph.files.length > 6) return "Choose up to 6 photos";
+      for (const f of ph.files) {
+        if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) return `${f.name} isn't a photo. Choose JPG, PNG or HEIC files`;
+        if (f.size > 15 * 1024 * 1024) return `${f.name} is over 15 MB. Choose a smaller photo`;
+      }
+      return "";
+    };
+    // shrink photos in the browser so a phone picture sends fast and fits the inbox
+    const shrink = (file) => new Promise((res) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => { const s = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res({ name: file.name.replace(/\.\w+$/, "") + ".jpg", data: c.toDataURL("image/jpeg", 0.82).split(",")[1] }); };
+      img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+      img.src = url;
+    });
+    // tidy as people go: format the phone, check a field once they leave it
+    const phone = $("#f-phone");
+    phone.addEventListener("blur", () => { let d = digits(phone.value); if (d.length === 11 && d[0] === "1") d = d.slice(1); if (d.length === 10) phone.value = `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`; });
+    form.addEventListener("focusout", (e) => { const el = e.target; if (!el.name || el.type === "radio" || el.disabled || el.name === "website") return; if (!el.value.trim() && !el.getAttribute("aria-invalid")) return; const m = el.id === "f-photos" ? photoErr() : check(el); m ? showErr(el, m) : clearErr(el); });
+    form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid") || e.target.type === "radio") { const m = e.target.type === "radio" ? check(e.target) : (e.target.id === "f-photos" ? photoErr() : check(e.target)); if (!m) clearErr(e.target); } });
+    form.addEventListener("change", (e) => { if (e.target.id === "f-photos") { const m = photoErr(); m ? showErr(e.target, m) : clearErr(e.target); } });
+
+    let sending = false;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      $$(".f-err", form).forEach((m) => m.remove());
-      $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
+      if (sending) return;
       const bad = [], seenRadio = new Set();
       $$("input, select, textarea", form).forEach((el) => {
-        if (el.disabled || !el.required) return;
-        if (el.type === "radio") {
-          if (seenRadio.has(el.name)) return; seenRadio.add(el.name);
-          if (!$(`input[name="${el.name}"]:checked`, form)) bad.push({ el, msg: `Choose an answer for ${nameOf(el).toLowerCase()}` });
-          return;
-        }
-        const v = el.value.trim();
-        if (!v) bad.push({ el, msg: `Add your ${nameOf(el).toLowerCase()}` });
-        else if (el.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) bad.push({ el, msg: "Check your email address. It should look like name@example.com" });
-        else if (el.type === "tel" && v.replace(/\D/g, "").length < 10) bad.push({ el, msg: "Add a phone number with area code" });
+        if (el.disabled || el.name === "website" || el.type === "file" || el.type === "hidden") return;
+        if (el.type === "radio") { if (!el.required || seenRadio.has(el.name)) return; seenRadio.add(el.name); }
+        const m = check(el); if (m) bad.push({ el, msg: m }); else clearErr(el);
       });
-      const ph = $("#f-photos");
-      if (ph && ph.files.length > 6) bad.push({ el: ph, msg: "Choose up to 6 photos" });
+      const pm = photoErr(); if (pm) bad.push({ el: $("#f-photos"), msg: pm });
       if (bad.length) {
-        bad.forEach(({ el, msg }, i) => {
-          if (el.type === "radio") { const fs = el.closest("fieldset"); const p = document.createElement("p"); p.className = "f-err"; p.id = "err-" + el.name; p.textContent = msg; fs.appendChild(p); $$(`input[name="${el.name}"]`, form).forEach((r) => r.setAttribute("aria-describedby", p.id)); }
-          else { const p = document.createElement("p"); p.className = "f-err"; p.id = "err-" + el.id; p.textContent = msg; el.after(p); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", p.id); }
-        });
-        sum.innerHTML = `<h3>${bad.length === 1 ? "One thing is missing" : bad.length + " things are missing"}</h3><ul>${bad.map(({ el, msg }) => `<li><a href="#${el.id || ""}" data-go="${el.id || el.name}">${msg}</a></li>`).join("")}</ul>`;
+        bad.forEach(({ el, msg }) => showErr(el, msg));
+        sum.innerHTML = `<h3>${bad.length === 1 ? "One thing to fix" : bad.length + " things to fix"}</h3><ul>${bad.map(({ el, msg }) => `<li><a href="#${el.id || ""}" data-go="${el.id || el.name}">${msg}</a></li>`).join("")}</ul>`;
         sum.hidden = false; sum.focus();
         return;
       }
       sum.hidden = true;
-      const fd = new FormData(form); fd.delete("photos");
+      // a bot fills the hidden field or sends in under 4 seconds; both are dropped quietly
+      if ($("#f-website").value || Date.now() - started < 4000) { form.hidden = true; return; }
+      sending = true; btn.disabled = true; btn.textContent = "Sending…";
+      const fd = new FormData(form); fd.delete("photos"); fd.delete("website");
       const fields = Object.fromEntries(fd);
-      const nPhotos = ph ? ph.files.length : 0;
+      fields.zip = digits(fields.zip).slice(0, 5); fields.state = stateOf(fields.zip); fields.phone = phone.value;
+      const ph = $("#f-photos"), nPhotos = ph ? ph.files.length : 0;
       const endpoint = DATA.forms && /^https:\/\/script\.google\.com\//.test(DATA.forms.endpoint || "") ? DATA.forms.endpoint : "";
-      let ok = !endpoint;
-      if (endpoint) { try { await fetch(endpoint, { method: "POST", body: JSON.stringify({ form: "estimate", fields }) }); ok = true; } catch (err) { ok = false; } }
+      let ok = !endpoint, why = "";
+      if (endpoint) {
+        try {
+          const photos = (await Promise.all([...ph.files].map(shrink))).filter(Boolean);
+          const r = await fetch(endpoint, { method: "POST", body: JSON.stringify({ form: "estimate", fields, photos, ms: Date.now() - started, website: "" }) });
+          const j = await r.json(); ok = !!j.ok; why = (j.errors || []).join(". ");
+        } catch (err) { ok = false; }
+      }
+      const who = fields.first_name.replace(/[<>&"]/g, "");
       sent.innerHTML = endpoint
-        ? (ok ? `<h3>Got it, ${fields.first_name}.</h3><p>Mitchie Cleaning will be in touch within 24 hours by ${fields.reach || "phone"}.</p>` : `<h3>That didn't send.</h3><p>Call ${DATA.contact.phone} and we'll take it from there.</p>`)
-        : `<h3>Got it, ${fields.first_name}.</h3><p>On the live site, this request lands in the Mitchie Inbox and your email at the same moment, and you hear back within 24 hours.</p>${nPhotos ? `<p>Your ${nPhotos} photo${nPhotos > 1 ? "s" : ""} would go with it.</p>` : ""}<p>This is a demo, so nothing was sent.</p>`;
+        ? (ok ? `<h3>Got it, ${who}.</h3><p>Mitchie Cleaning will be in touch within 24 hours by ${fields.reach || "phone"}.</p>` : `<h3>That didn't send.</h3><p>${why ? why.replace(/[<>&"]/g, "") + ". " : ""}Call ${DATA.contact.phone} and we'll take it from there.</p>`)
+        : `<h3>Got it, ${who}.</h3><p>On the live site, this request lands in the Mitchie Inbox and your email at the same moment, and you hear back within 24 hours.</p>${nPhotos ? `<p>Your ${nPhotos} photo${nPhotos > 1 ? "s" : ""} would go with it.</p>` : ""}<p>This is a demo, so nothing was sent.</p>`;
       sent.hidden = false; sent.focus();
+      if (ok) { btn.textContent = "Sent"; } else { sending = false; btn.disabled = false; btn.textContent = "Send my estimate request"; }
     });
     sum.addEventListener("click", (e) => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.go) || $(`[name="${a.dataset.go}"]`, form); if (el) el.focus(); });
-    form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid")) clearErr(e.target); });
   }
 
   /* ---------- Site Manager sheet (once it exists) ----------
@@ -225,6 +297,42 @@
       cap.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; }, { passive: true }); });
     sync();
   });
+
+  /* ---------- Consulting request (About page) ---------- */
+  const cf = $("#cons-form");
+  if (cf) {
+    const cStart = Date.now(), cSum = $("#c-err-sum"), cSent = $("#c-sent"), cBtn = $('button[type="submit"]', cf);
+    const err = (el, msg, key) => { const p = document.createElement("p"); p.className = "f-err"; p.id = "cerr-" + key; p.textContent = msg; if (el.tagName === "FIELDSET") { el.appendChild(p); $$("input", el).forEach((i) => i.setAttribute("aria-describedby", p.id)); } else { el.after(p); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", p.id); } };
+    cf.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $$(".f-err", cf).forEach((m) => m.remove()); $$("[aria-invalid], .cons-help input", cf).forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
+      const bad = [], v = (id) => $("#" + id).value.trim();
+      ["c-first", "c-last"].forEach((id) => { const n = id === "c-first" ? "first name" : "last name"; if (!v(id)) bad.push([id, `Add your ${n}`]); else if (/\d|https?:|www\.|[<>@]/i.test(v(id))) bad.push([id, `Check your ${n}. Letters only`]); });
+      if (!v("c-email")) bad.push(["c-email", "Add your email"]);
+      else if (!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v("c-email"))) bad.push(["c-email", "Check your email address. It should look like name@example.com"]);
+      if (v("c-phone")) { let d = v("c-phone").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); if (d.length !== 10 || /^[01]/.test(d)) bad.push(["c-phone", "Check your phone number, or leave it blank"]); }
+      if (!v("c-stage")) bad.push(["c-stage", "Choose where you are with your business"]);
+      if (!$$('input[name="help"]:checked', cf).length) bad.push(["c-help", "Choose at least one thing you'd like help with"]);
+      if (bad.length) {
+        bad.forEach(([id, msg]) => id === "c-help" ? err($(".cons-help", cf), msg, id) : err($("#" + id), msg, id));
+        cSum.innerHTML = `<h3>${bad.length === 1 ? "One thing to fix" : bad.length + " things to fix"}</h3><ul>${bad.map(([id, msg]) => `<li><a href="#${id}" data-go="${id}">${msg}</a></li>`).join("")}</ul>`;
+        cSum.hidden = false; cSum.focus(); return;
+      }
+      cSum.hidden = true;
+      if ($("#c-website").value || Date.now() - cStart < 4000) { cf.hidden = true; return; }
+      cBtn.disabled = true; cBtn.textContent = "Sending…";
+      const fields = Object.fromEntries(new FormData(cf)); delete fields.website;
+      fields.help = $$('input[name="help"]:checked', cf).map((x) => x.value).join(", ");
+      const endpoint = DATA.forms && /^https:\/\/script\.google\.com\//.test(DATA.forms.endpoint || "") ? DATA.forms.endpoint : "";
+      let ok = !endpoint;
+      if (endpoint) { try { const r = await fetch(endpoint, { method: "POST", body: JSON.stringify({ form: "consult", fields, ms: Date.now() - cStart }) }); ok = !!(await r.json()).ok; } catch (x) { ok = false; } }
+      const who = fields.first_name.replace(/[<>&"]/g, "");
+      cSent.innerHTML = ok ? `<h3>Thank you, ${who}.</h3><p>${endpoint ? "Nasaa will reply within 24 hours with times and details." : "On the live site, this lands in the Mitchie Inbox and your email, and Nasaa replies within 24 hours. This is a demo, so nothing was sent."}</p>` : `<h3>That didn't send.</h3><p>Email ${DATA.contact.email} and we'll take it from there.</p>`;
+      cSent.hidden = false; cSent.focus();
+      cBtn.textContent = ok ? "Sent" : "Ask about consulting"; cBtn.disabled = ok;
+    });
+    cSum.addEventListener("click", (e) => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const el = a.dataset.go === "c-help" ? $('input[name="help"]', cf) : $("#" + a.dataset.go); if (el) el.focus(); });
+  }
 
   /* ---------- Join our list ---------- */
   const lf = $("#list-form");
