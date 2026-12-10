@@ -210,6 +210,36 @@
     }).catch(() => {});
   }
 
+  /* ---------- Before and after slide on narrow screens: arrows, swipe on the caption, a count ---------- */
+  $$("[data-car]").forEach((car) => {
+    const row = $(".ba-row", car), slides = $$(".ba", car), prev = $(".car-prev", car), next = $(".car-next", car), num = $(".car-count span", car);
+    const at = () => Math.round(row.scrollLeft / (slides[0].offsetWidth + 16));
+    const sync = () => { const i = Math.min(slides.length - 1, Math.max(0, at())); num.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === slides.length - 1; };
+    const go = (d) => { const i = Math.min(slides.length - 1, Math.max(0, at() + d)); slides[i].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "center" }); };
+    prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+    row.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    // the photo itself is the wipe slider, so a sideways swipe on the caption moves to the next pair
+    let x0 = null;
+    slides.forEach((s) => { const cap = $("figcaption", s); if (!cap) return;
+      cap.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      cap.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; }, { passive: true }); });
+    sync();
+  });
+
+  /* ---------- Join our list ---------- */
+  const lf = $("#list-form");
+  if (lf) lf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const em = $("#l-email"), msg = $("#l-msg");
+    if (!em.value.trim() || !em.checkValidity()) { em.setAttribute("aria-invalid", "true"); msg.className = "l-msg err"; msg.textContent = "Add your email address, like name@example.com."; em.focus(); return; }
+    em.removeAttribute("aria-invalid");
+    const fields = Object.fromEntries(new FormData(lf));
+    const endpoint = DATA.forms && /^https:\/\/script\.google\.com\//.test(DATA.forms.endpoint || "") ? DATA.forms.endpoint : "";
+    if (endpoint) { try { await fetch(endpoint, { method: "POST", body: JSON.stringify({ form: "list", fields }) }); } catch (err) {} }
+    msg.className = "l-msg"; msg.textContent = endpoint ? "You're on the list. Thank you." : "Demo: you'd be on the list now. Nothing was sent.";
+    lf.reset();
+  });
+
   /* ---------- Returning clients land on their card ---------- */
   if (location.hash === "#client" && $("#client")) setTimeout(() => $("#client").focus({ preventScroll: false }), 60);
 

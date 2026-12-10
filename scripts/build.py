@@ -135,6 +135,22 @@ def footer(fname):
 </div>
 <footer class="site-footer">
   <p class="a11y-bar">We want this site to work for everyone. <a href="accessibility.html">Read the accessibility statement</a></p>
+  <section class="list" aria-labelledby="list-h">
+    <div class="wrap list-in">
+      <div class="list-copy">
+        <p class="label">Join our list</p>
+        <h2 id="list-h">News and offers, now and then.</h2>
+        <p>Openings, seasonal deals and gift cleanings from Mitchie, by email. Leave anytime.</p>
+      </div>
+      <form class="list-form" id="list-form" novalidate>
+        <div class="f"><label for="l-first">First name</label><input id="l-first" name="first_name" autocomplete="given-name"></div>
+        <div class="f"><label for="l-last">Last name</label><input id="l-last" name="last_name" autocomplete="family-name"></div>
+        <div class="f l-email"><label for="l-email">Email <span class="req">required</span></label><input id="l-email" name="email" type="email" autocomplete="email" required aria-describedby="l-msg"></div>
+        <button class="btn btn-gold" type="submit">Join the list</button>
+        <p class="l-msg" id="l-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
   <div class="wrap foot-doors">
     <p class="foot-ask">Where would you like to start?</p>
     {doors("doors-sm")}
@@ -430,7 +446,14 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
     <div class="wrap">
       <h2 id="res-h" class="sec-h">Before and after.</h2>
       <p class="sec-sub">Real Mitchie jobs. Drag the gold blade.</p>
-      <div class="ba-row">{BA_ROW}</div>
+      <div class="ba-car" data-car>
+        <div class="ba-row" id="ba-list" tabindex="-1">{BA_ROW}</div>
+        <div class="car-nav">
+          <button type="button" class="car-btn car-prev" aria-controls="ba-list" aria-label="Previous before and after" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="car-count" aria-live="polite"><span>1</span> of {len(D["proof"])}</p>
+          <button type="button" class="car-btn car-next" aria-controls="ba-list" aria-label="Next before and after"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -520,7 +543,14 @@ WORK = page_hero("The work", "Follow along, job by <span class='hi'>job.</span>"
     <div class="wrap">
       <h2 id="wres-h" class="sec-h">Before and after.</h2>
       <p class="sec-sub">From the Mitchie gallery. Drag the gold blade.</p>
-      <div class="ba-row">{BA_ROW}</div>
+      <div class="ba-car" data-car>
+        <div class="ba-row" id="ba-list" tabindex="-1">{BA_ROW}</div>
+        <div class="car-nav">
+          <button type="button" class="car-btn car-prev" aria-controls="ba-list" aria-label="Previous before and after" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="car-count" aria-live="polite"><span>1</span> of {len(D["proof"])}</p>
+          <button type="button" class="car-btn car-next" aria-controls="ba-list" aria-label="Next before and after"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
   {cta_band("Seen enough?", "Your space could be next week's before and after.")}
@@ -763,9 +793,9 @@ SC_PAGE = {
     "glance": [H1(), IMG("116", "110 in the slideshow are blank, 5 read as Picture"), TEL(), DESC(),
       G("First thing a visitor sees", {"t": "Call today headline", "s": "Then your logo and a 110-photo slideshow"}, {"t": "The wipe, then four doors", "s": "Home, business, estimate, client", "c": "good"}),
       G("Google rating on the page", {"t": "Not mentioned", "c": "bad"}, {"t": "4.9 from 190", "c": "good"})],
-    "same": ["Your logo, its gold and blue, and Perfect Clean Up Solution", "Your words: We are honest. We are reliable. Open 24/7", "Spotless the very first time, from your own posts", "Your phone number, email and Paoli address"],
+    "same": ["Your Join Our List sign-up: first name, last name and email, now a short form above the footer on every page instead of a pop-up", "Your logo, its gold and blue, and Perfect Clean Up Solution", "Your words: We are honest. We are reliable. Open 24/7", "Spotless the very first time, from your own posts", "Your phone number, email and Paoli address"],
     "added": SAME_NEW["index.html"],
-    "how": "The headline and doors are written into the page. Your packages, contact details and posts are read from your Site Manager sheet when the page opens, so a price change shows here and on Homes at once. The photo is yours, graded to match the rest of the site.",
+    "how": "List sign-ups from the footer land in a List tab in your Mitchie Inbox sheet, one row per person with no duplicates, ready to export to Square, Mailchimp or whatever you send offers from. The headline and doors are written into the page. Your packages, contact details and posts are read from your Site Manager sheet when the page opens, so a price change shows here and on Homes at once. The photo is yours, graded to match the rest of the site.",
     "update": UPD("Contact tab for your phone, email and hours, or the Posts tab for the videos"),
     "review": ["Which phone number is right: 800-613-7738 or 800-963-0225", "Are you happy to lead with Black-owned, woman-owned, family-run", "Is $399 the right starting price to show for a deep clean"],
     "fixed": ["No main heading on the page", "116 photos with no description", "Your number appears 3 times and can't be tapped once", "No search description", "Proudly powered by Weebly in the footer"],
@@ -828,13 +858,13 @@ SC_PAGE = {
     "glance": [H1(), TEL(),
       G("Required fields marked in words", {"t": "No", "c": "bad", "s": "An asterisk only"}, {"t": "Yes", "c": "good"}),
       G("Photos with a request", {"t": "No", "c": "warn"}, {"t": "Up to 6", "c": "good"}),
-      G("Pop-up over the form", {"t": "Join Our List", "c": "bad"}, {"t": "None", "c": "good"}), DESC()],
+      G("Pop-up over the form", {"t": "Join Our List", "c": "bad", "s": "Covers the page first"}, {"t": "None", "s": "The sign-up sits above the footer", "c": "good"}), DESC()],
     "same": ["Your contact form questions: name, email, phone, address, bedrooms and bathrooms, pets", "Your 24 hour response time", "Phone, email and Open 24/7"],
     "added": SAME_NEW["estimate.html"],
     "how": "When someone sends a request, it lands in the Mitchie Inbox, a private Google Sheet only you can open, and in your email at the same moment. Each request is one row, newest on top, with a Status column you can mark. Photos are saved to a folder in your Google Drive.",
     "update": "Nothing to update here day to day. Requests arrive in your Mitchie Inbox sheet and your email. Mark each row Called, Booked or Not a fit to keep track.",
     "review": ["Who should get the email for each request", "Anything you always ask on a first call that the form should ask too"],
-    "fixed": ["A Join Our List pop-up covers the form", "Required fields marked with an asterisk only", "Comment is required, so a quick request can't go through without one", "The page shares a thin divider line as its picture"],
+    "fixed": ["A Join Our List pop-up covers the form. The sign-up stays, as a short form above the footer", "Required fields marked with an asterisk only", "Comment is required, so a quick request can't go through without one", "The page shares a thin divider line as its picture"],
     "share": {"old": OLD_CONTACT, "note": NO_DESC}
   },
   "clients.html": {

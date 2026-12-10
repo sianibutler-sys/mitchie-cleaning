@@ -16,7 +16,7 @@ window.SC_SITE = {
       ["None of your four pages has a main heading. Every heading starts at level 2, so a screen reader can't tell what a page is about.", "Every page has one main heading, with its sections in order underneath."],
       ["Your home page slideshow holds 110 photos and the page has 116 in all. Not one is described: 5 read as Picture and the rest say nothing.", "Every photo says what it shows. Decorative shapes are skipped on purpose, so nobody hears clutter."],
       ["Your phone number appears on every page, 0 times as a link. On a phone, people copy it by hand.", "Every number taps to call, and a call bar stays in reach on phones."],
-      ["A Join Our List pop-up covers the Product and Contact pages before anyone can read them.", "Nothing interrupts. The four doors are plain links, first in line after the headline."],
+      ["A Join Our List pop-up covers the Product and Contact pages before anyone can read them.", "Nothing interrupts. The sign-up stays as a labeled form above the footer, and the four doors are plain links, first in line after the headline."],
       ["Required fields on the contact form are marked with an asterisk only.", "Required fields say required in words, and a missing answer is named before anything sends."],
       ["No skip link, so keyboard users tab through the whole menu on every page.", "Skip to content is the first thing on every page, and every button shows where you are."]
     ],
@@ -58,7 +58,7 @@ window.SC_SITE = {
       ]
     },
     mid: [
-      { h: "What stays the same", cls: "sc-same", items: ["Your phone number and service@mitchiecleaning.com", "Your Instagram, TikTok and Facebook", "Your Google listing and its 190 reviews", "How you take payment, cash or PayPal or whatever you use", "Your domain, mitchiecleaning.com"] },
+      { h: "What stays the same", cls: "sc-same", items: ["Your phone number and service@mitchiecleaning.com", "Your email list sign-up, minus the pop-up", "Your Instagram, TikTok and Facebook", "Your Google listing and its 190 reviews", "How you take payment, cash or PayPal or whatever you use", "Your domain, mitchiecleaning.com"] },
       { h: "What you stop doing", cls: "sc-new", items: ["Answering how much over and over. Starting prices are on the page", "Asking the same first questions on every call. The form already did", "Fixing layouts in a page builder", "Paying for a site plan every year"] }
     ],
     costs: {
@@ -110,7 +110,7 @@ window.SC_SITE = {
           "Your About and Contact pages share a thin divider line as their picture when the link is texted or posted",
           "Two phone numbers: 800-613-7738 on most pages, 800-963-0225 on About. Paoli is spelled Paolo there too",
           "Your packages sit under Product with an Add to Cart button for an item marked unavailable, and Maintenance is missing from its menu",
-          "A Join Our List pop-up covers the Product and Contact pages"
+          "A Join Our List pop-up covers the Product and Contact pages. The sign-up stays here as a form above the footer"
         ] },
       { h: "What I need from you", sub: "Only when you decide to go ahead.", items: [
           "A 20-minute call to walk through this concept together",

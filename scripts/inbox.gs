@@ -1,5 +1,6 @@
 // Mitchie Inbox: receives estimate requests from the site, files each one newest on top, and emails it.
-// Apps Script project "Mitchie Inbox", bound to a Google Sheet with a tab named "Estimates" and a named
+// List sign-ups go to their own tab, with no email, ready to export to whatever you send offers from.
+// Apps Script project "Mitchie Inbox", bound to a Google Sheet with tabs named "Estimates" and "List" and a named
 // range "NotifyEmail" holding the address to email. Deploy as a web app: runs as the sheet owner, anyone can submit.
 const INBOX_ID = ""; // the Inbox sheet's id
 const KEYS = ["kind", "first_name", "last_name", "email", "phone", "address", "rooms", "package", "pets", "space", "often", "reach", "notes"];
@@ -10,6 +11,7 @@ function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return reply(false); }
   const f = (body && body.fields) || {};
+  if (body && body.form === "list") return addToList(f);
   if (!body || body.form !== "estimate" || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.email || ""))) return reply(false);
   const ss = SpreadsheetApp.openById(INBOX_ID);
   const sh = ss.getSheetByName("Estimates");
@@ -28,6 +30,15 @@ function doPost(e) {
     MailApp.sendEmail({ to, replyTo: String(f.email), subject: `New estimate request (${f.kind || "home"}): ${who}`,
       body: `${lines.join("\n")}\n\nReply to this email to answer ${who} directly.\nEverything is also saved in the Inbox: ${ss.getUrl()}` });
   }
+  return reply(true);
+}
+
+function addToList(f) {
+  const email = String(f.email || "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(false);
+  const sh = SpreadsheetApp.openById(INBOX_ID).getSheetByName("List");
+  const known = sh.getLastRow() > 1 ? sh.getRange(2, 4, sh.getLastRow() - 1, 1).getValues().flat().map(String) : [];
+  if (known.indexOf(email) === -1) sh.appendRow([new Date(), safe(f.first_name), safe(f.last_name), safe(email)]);
   return reply(true);
 }
 
