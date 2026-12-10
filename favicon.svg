@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -40 660 540"><defs><linearGradient id="mk-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD21F"/><stop offset="1" stop-color="#E9A10B"/></linearGradient></defs>
+      <path class="mk-back" d="M68 236 A250 62 0 0 1 568 236" fill="none" stroke="#F39C12" stroke-width="13"/>
+      <g class="mk-towers">
+        <path d="M95 87 L182 157 L182 332 L95 332Z" fill="url(#mk-gold)"/>
+        <path d="M200 102 L310 0 L310 332 L200 332Z" fill="url(#mk-gold)"/>
+        <path d="M327 0 L437 102 L437 332 L327 332Z" fill="url(#mk-gold)"/>
+        <path d="M455 157 L542 87 L542 332 L455 332Z" fill="url(#mk-gold)"/>
+      </g>
+      <g class="mk-base" fill="#0A84E0">
+        <rect x="95" y="320" width="87" height="138"/><rect x="200" y="320" width="110" height="138"/>
+        <rect x="327" y="320" width="110" height="138"/><rect x="455" y="320" width="87" height="138"/>
+      </g>
+      <path class="mk-ring" d="M3 236 A315 112 0 0 0 633 236 L600 236 A282 70 0 0 1 36 236Z" fill="#0A84E0"/>
+      <path class="mk-spark" d="M318 268 L326 318 L366 300 L330 326 L370 352 L326 334 L318 392 L310 334 L266 352 L306 326 L270 300 L310 318Z" fill="#fff"/>
+    </svg>

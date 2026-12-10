@@ -1,0 +1,316 @@
+{
+  "_note": "Everything Mitchie would change: packages, prices, services, contact and service area. In production the Site Manager Google Sheet lays over this file on every visit. This file is the fallback and the demo's seed data. Source: mitchiecleaning.com, checked December 4, 2026.",
+  "sheet": {
+    "id": "",
+    "_note": "Mitchie Cleaning Site Manager (Google Sheet). Paste its id here once it exists. Shared as: anyone with the link can view."
+  },
+  "forms": {
+    "endpoint": "",
+    "_note": "Web app URL of the Mitchie Inbox script (scripts/inbox.gs). Blank keeps the forms in demo mode: nothing is sent."
+  },
+  "contact": {
+    "phone": "1-800-613-7738",
+    "tel": "+18006137738",
+    "email": "service@mitchiecleaning.com",
+    "address": "34 Darby Road, Paoli, PA 19301",
+    "maps": "https://www.google.com/maps/search/?api=1&query=34+Darby+Road+Paoli+PA+19301",
+    "hours": "Open 24/7",
+    "response": "Every request gets a response within 24 hours.",
+    "instagram": "https://www.instagram.com/mitchie_cleaning/",
+    "facebook": "https://www.facebook.com/MCLLC10",
+    "tiktok": "https://www.tiktok.com/@mitchie_cleaning",
+    "linktree": "https://linktr.ee/Mitchiecleaning"
+  },
+  "area": [
+    "Philadelphia and the suburbs",
+    "New Jersey",
+    "Delaware",
+    "Maryland",
+    "Washington DC",
+    "Virginia"
+  ],
+  "packages": [
+    {
+      "id": "maintenance",
+      "name": "Maintenance",
+      "price": 399,
+      "line": "Upkeep after a deep clean.",
+      "rooms": "Bedrooms, bathrooms, kitchen, hallways and common areas",
+      "includes": [
+        "Dusting, vacuuming and mopping",
+        "Baseboards",
+        "Kitchen, appliances included",
+        "Interior windows and tracks",
+        "Doors wiped down",
+        "Surfaces and a general tidy"
+      ],
+      "flag": ""
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "price": 499,
+      "line": "A deep clean of the rooms you live in most.",
+      "rooms": "Living room, dining room, kitchen, hallways and up to 2.5 bathrooms. Bedrooms not included.",
+      "includes": [
+        "Inside and behind the oven, refrigerator and microwave",
+        "Baseboards and vents",
+        "High and low dusting",
+        "Floors vacuumed or swept, mopped and shined",
+        "Cabinet fronts and inside trash cans",
+        "Doors spot cleaned"
+      ],
+      "flag": "Preferred"
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "price": 999,
+      "line": "Deep detail cleaning, top to bottom.",
+      "rooms": "Every room, bedrooms included, with up to 2.5 bathrooms",
+      "includes": [
+        "Everything in Gold",
+        "Walls wiped and light fixtures cleaned",
+        "Interior windows and windowsills",
+        "Carpet cleaning",
+        "Tops of cabinets",
+        "Pet fee included"
+      ],
+      "flag": ""
+    },
+    {
+      "id": "reset",
+      "name": "Home Reset",
+      "price": 1999,
+      "line": "Decluttering, light organization and a deep clean.",
+      "rooms": "Scoped with you by phone",
+      "includes": [
+        "Decluttering room by room",
+        "Light organization",
+        "A full deep clean once the space is clear"
+      ],
+      "flag": ""
+    }
+  ],
+  "addons": [
+    {
+      "name": "A full sink of dishes",
+      "price": 40
+    },
+    {
+      "name": "Pets in the home",
+      "price": 49,
+      "note": "Included in Platinum"
+    }
+  ],
+  "home_more": [
+    "Weekly cleaning",
+    "Move-in and move-out cleaning",
+    "New homeowner cleaning",
+    "Airbnb turnovers",
+    "Party cleanup",
+    "Closet clean-outs",
+    "Packing and unpacking",
+    "Organization",
+    "Window and carpet cleaning",
+    "Hoarder cleanouts",
+    "Mansions and estates"
+  ],
+  "business": [
+    {
+      "group": "Offices and buildings",
+      "items": [
+        "Office cleaning, small and large",
+        "Janitorial maintenance",
+        "Porter services: daily cleaning, restocking and upkeep",
+        "Common areas"
+      ]
+    },
+    {
+      "group": "Property managers and landlords",
+      "items": [
+        "Unit turnovers",
+        "Apartment and senior communities",
+        "Move-ins and move-outs for realtors",
+        "Foreclosure cleanouts"
+      ]
+    },
+    {
+      "group": "Specialized spaces",
+      "items": [
+        "Medical facilities and healthcare centers",
+        "Daycare centers, schools and campuses",
+        "Restaurants, commercial kitchens, bars and venues",
+        "Storefronts and retail banks",
+        "Studios for art, hair and beauty"
+      ]
+    },
+    {
+      "group": "Heavy work",
+      "items": [
+        "Post construction cleaning",
+        "Stripping and waxing",
+        "Heavy duty cleaning",
+        "Carpet and window cleaning"
+      ]
+    },
+    {
+      "group": "Outside",
+      "items": [
+        "Litter control",
+        "Landscaping",
+        "Snow removal"
+      ]
+    }
+  ],
+  "who": [
+    "Seniors",
+    "New moms",
+    "Single moms",
+    "Working families",
+    "Airbnb hosts",
+    "Realtors",
+    "Landlords",
+    "Daycares",
+    "Banks",
+    "Restaurants"
+  ],
+  "proof": [
+    {
+      "id": "stove",
+      "label": "Stove top",
+      "note": "Burnt-on grease lifted from the grates, burner caps and surface."
+    },
+    {
+      "id": "sink",
+      "label": "Bathroom sink",
+      "note": "Hard water and buildup cleared from the basin and fixtures."
+    },
+    {
+      "id": "floor",
+      "label": "Tile floor",
+      "note": "Tracked-in dirt scrubbed out and the tile mopped back to a shine."
+    }
+  ],
+  "links": {
+    "_note": "Booking and payment links. Thumbtack lists cash and PayPal as Mitchie's payment methods, so pay is likely a PayPal link. Paste https links here or in the Site Manager's Links tab. Blank shows the preview note.",
+    "book": "",
+    "pay": ""
+  },
+  "owner": "Nasaa Henderson",
+  "since": 2019,
+  "reviews": [
+    {
+      "q": "They did very thorough work and had every room in my home spotless.",
+      "src": "Google review"
+    },
+    {
+      "q": "Highly professional, family oriented, respectful and responsive staff.",
+      "src": "Google review"
+    },
+    {
+      "q": "I've never seen a more hardworking group of people.",
+      "src": "Google review"
+    },
+    {
+      "q": "I gave Mitchie Cleaning a call and they were there that next morning.",
+      "src": "Thumbtack review"
+    }
+  ],
+  "rating": {
+    "score": "4.9",
+    "count": 190,
+    "where": "Google"
+  },
+  "instagram": {
+    "_note": "Live feed comes from /api/instagram once IG_ACCESS_TOKEN is set in Cloudflare. Until then the row shows the tiles below, each linking to the profile. posts: optional list of post or reel URLs, shown in Instagram's own player when tapped.",
+    "handle": "mitchie_cleaning",
+    "name": "Philly Cleaning Service",
+    "followers": "32.7K",
+    "posts_count": "2,790",
+    "posts": [],
+    "fallback": []
+  },
+  "tiktok": {
+    "handle": "mitchie_cleaning",
+    "url": "https://www.tiktok.com/@mitchie_cleaning",
+    "followers": "75K",
+    "likes": "4M"
+  },
+  "grid": [
+    {
+      "kind": "tt",
+      "id": "7625668397430328607",
+      "img": "assets/kitchen-oven.jpg",
+      "alt": "A steam cleaner on a grease-caked commercial oven",
+      "title": "Commercial kitchen deep clean",
+      "likes": "25.8K"
+    },
+    {
+      "kind": "ig",
+      "img": "assets/ig-pink.jpg",
+      "alt": "Nasaa in pink scrubs, smiling in her car, captioned Decluttering, Light Organization, and a Deep Clean",
+      "title": "Decluttering, light organization and a deep clean"
+    },
+    {
+      "kind": "tt",
+      "id": "7569950387248074015",
+      "img": "assets/nasaa-mopping-2.jpg",
+      "alt": "Nasaa mopping a hardwood kitchen floor to a shine",
+      "title": "A $399 deep clean, start to finish",
+      "likes": "7,520"
+    },
+    {
+      "kind": "ig",
+      "img": "assets/ig-guess.jpg",
+      "alt": "A trash-covered floor before cleaning, captioned Guess the Price, drop it in the comments",
+      "title": "Guess the price"
+    },
+    {
+      "kind": "tt",
+      "id": "7614115459859893535",
+      "img": "assets/reset.jpg",
+      "alt": "A cluttered room full of suitcases and shoes before a cleaning reset",
+      "title": "Cleaning reset",
+      "likes": "19K"
+    },
+    {
+      "kind": "ig",
+      "img": "assets/ig-deep.jpg",
+      "alt": "Nasaa in a gray hoodie talking to the camera from her car about deep cleaning",
+      "title": "What a deep clean includes"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Homes",
+      "img": "assets/living-room.jpg",
+      "tt": "7569950387248074015"
+    },
+    {
+      "label": "Closets",
+      "img": "assets/closet.jpg",
+      "tt": "7714695588335471903"
+    },
+    {
+      "label": "Delaware",
+      "img": "assets/nasaa.jpg",
+      "tt": "7714489331703926046"
+    },
+    {
+      "label": "Ask Mitchie",
+      "img": "assets/nasaa-face.jpg",
+      "href": "https://www.tiktok.com/@mitchie_cleaning/playlist/Ask%20mitchie-7545626255169751838"
+    },
+    {
+      "label": "Reviews",
+      "stars": true,
+      "href": "__MAPS__"
+    },
+    {
+      "label": "Book",
+      "book": true,
+      "href": "#estimate"
+    }
+  ]
+}
