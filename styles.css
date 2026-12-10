@@ -794,7 +794,7 @@ p, li { text-wrap: pretty; }
 /* The seal */
 .cert { position: absolute; display: block; height: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); pointer-events: none; }
 .hero-cert { left: 9%; top: 47%; width: clamp(130px, 13vw, 200px); transform: rotate(-10deg); animation: stampin .45s 1.75s cubic-bezier(.3, 1.5, .5, 1) backwards; }
-.std-cert { right: -54px; bottom: -84px; width: 150px; transform: rotate(12deg); }
+.std-cert { right: -54px; bottom: -84px; width: 150px; transform: rotate(12deg); z-index: 2; }
 @keyframes stampin { from { opacity: 0; transform: rotate(-24deg) scale(1.6); } }
 
 /* ---------- Inner page heroes: same fog, same paperwork ---------- */
@@ -885,8 +885,10 @@ p, li { text-wrap: pretty; }
   .tw4 { --cp: polygon(0 26px, 100% 8px, 100% 100%, 0 100%); --band: polygon(0 26px, 100% 8px, 100% 13px, 0 31px); }
   .ph-ticket { display: none; }
   .ph-img .ph-grid { grid-template-columns: 1fr; }
-  .std-cert { right: -10px; bottom: -70px; width: 112px; }
+  .std-cert { right: 8px; bottom: -56px; width: 104px; }
+  .std-ticket { margin-bottom: 40px; }
+  .std-ticket .tk-foot { padding-right: 118px; flex-direction: column; align-items: flex-start; gap: 8px; }
   .checks { grid-template-columns: 1fr; }
 }
 .standard { overflow: clip; }
-@media (max-width: 1100px) { .std-cert { right: -12px; } }
+@media (min-width: 761px) and (max-width: 1100px) { .std-cert { right: -12px; } }
