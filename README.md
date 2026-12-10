@@ -24,6 +24,14 @@ Local preview: double-click `index.html`, or `python3 -m http.server` and open h
 | `functions/api/instagram.js` | Live Instagram feed for the grid on The work page. Needs `IG_ACCESS_TOKEN` (and optional `IG_KV` for token refresh) in Cloudflare. Without it, the grid keeps the six tiles in the page, each linking to her profile. |
 | `favicon.svg`, `og.jpg` | The mark is their logo redrawn as a vector (`#mark` symbol in `build.py`). |
 
+## Behind the scenes
+
+The Siani Creates standard panel: `bts.js` (the component, dressed in Mitchie's type and colors) and `sc-site.js` (site-wide settings: The build, Accessibility pairs, costs). Each page's own details, the At a glance Today numbers measured on mitchiecleaning.com on December 10, 2026, and its reading notes are written into the page by `scripts/build.py` as `window.SC_PAGE`. Open it with the pill, or add `#behind-the-scenes` to any address.
+
+## Clients page
+
+`clients.html` is behind the I'm already a client door. Book a cleaning and Pay a balance read their links from the Links tab (`data-link="book"` and `data-link="pay"`). Until a link is set they open a short preview note.
+
 ## Design notes
 
 - Concept: work order and wipe. The site talks like her paperwork: condensed signage caps (Anton), a gold highlighter on the words that matter, checkbox lists, line-item tickets in a typewriter mono (IBM Plex Mono) and a "Cleaned to standard" stamp.
@@ -51,4 +59,4 @@ Local preview: double-click `index.html`, or `python3 -m http.server` and open h
 
 - Create the Site Manager sheet (tabs: Packages, Add-ons, Services, Contact, Service area, Links), share as anyone with the link can view, put its id in `site.json`. `app.js` already reads the Packages tab (Name, Price, Line, Rooms, Includes one per line, Flag, Show) and the Links tab (column A Booking or Payment, column B the link).
 - Create the Inbox sheet (tab Estimates, named range NotifyEmail), paste `scripts/inbox.gs`, deploy as web app with access Anyone, set the URL as `forms.endpoint`.
-- Remove the Behind the scenes badge, the concept line and the noindex lines before it goes live on mitchiecleaning.com.
+- Remove the Behind the scenes pill (the `sc-site.js` and `bts.js` script tags), the concept line and the noindex lines before it goes live on mitchiecleaning.com.

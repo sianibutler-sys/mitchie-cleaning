@@ -1,0 +1,126 @@
+/* Siani Creates "Behind the scenes" settings for the Mitchie Cleaning concept. Standard shape: see bts.js.
+   Per-page details (window.SC_PAGE) are written into each page by scripts/build.py. */
+window.SC_SITE = {
+  logo: "assets/siani-creates-logo.png",
+  domain: "mitchiecleaning.com",
+  // the panel wears Mitchie's colors: navy and gold from the towers, blue from the ring. Every pair checked for AA.
+  theme: { accent: "#0A63A8", dark: "#0E1B33", ink: "#0E1B33", surface: "#FFFFFF", muted: "#4A5468", tint: "#F1EDE4",
+    pill: "#F5B800", pillInk: "#0E1B33", dot: "#0E1B33", onDarkAccent: "#F5B800", onDarkMuted: "#C9D3E3" },
+  oldHost: "mitchiecleaning.com",
+  kind: "concept",
+  checked: "Live details come from mitchiecleaning.com, your Google listing, Thumbtack, Instagram and TikTok, checked December 10, 2026. Today numbers were measured on mitchiecleaning.com that day.",
+  shareNote: "Today's previews use the title, description and image each page shares on mitchiecleaning.com. New previews read this page's own tags, so what you see here is what Google, iMessage and Facebook get.",
+
+  a11y: {
+    pairs: [
+      ["None of your four pages has a main heading. Every heading starts at level 2, so a screen reader can't tell what a page is about.", "Every page has one main heading, with its sections in order underneath."],
+      ["Your home page slideshow holds 110 photos and the page has 116 in all. Not one is described: 5 read as Picture and the rest say nothing.", "Every photo says what it shows. Decorative shapes are skipped on purpose, so nobody hears clutter."],
+      ["Your phone number appears on every page, 0 times as a link. On a phone, people copy it by hand.", "Every number taps to call, and a call bar stays in reach on phones."],
+      ["A Join Our List pop-up covers the Product and Contact pages before anyone can read them.", "Nothing interrupts. The four doors are plain links, first in line after the headline."],
+      ["Required fields on the contact form are marked with an asterisk only.", "Required fields say required in words, and a missing answer is named before anything sends."],
+      ["No skip link, so keyboard users tab through the whole menu on every page.", "Skip to content is the first thing on every page, and every button shows where you are."]
+    ],
+    scan: "axe-core (WCAG 2.2 AA: wcag2a, wcag2aa, wcag21aa, wcag22aa) found 0 issues on all 8 pages at 1440px and 390px wide, December 10, 2026, with the menu, form errors and this panel open. Then checked by keyboard.",
+    href: "accessibility.html"
+  },
+
+  build: {
+    start: "Everything here is a starting point. This concept runs from copies of your own words, prices and photos, taken from mitchiecleaning.com, your Google listing, Thumbtack, Instagram and TikTok, so you can click through it today. At launch the same pages read from a Google Sheet in your name, and estimate requests land in your own inbox. Your words, prices and photos stay yours. Layout, order and design are mine to change with you.",
+    flow: [
+      { h: "How it runs, moment by moment", sub: "What happens behind the page at the moments that bring you work.",
+        cards: [
+          ["Someone taps the link in your Instagram or TikTok bio", "Your 32.7K Instagram and 75K TikTok followers land on four doors: My home, My business, A free estimate and I'm already a client. Each opens its own page. Pages come ready-made from Cloudflare's network close to the reader, so they open fast inside the Instagram app on a phone."],
+          ["A homeowner wants a price", "Your four packages show their starting prices up front. Request Gold opens the estimate form with Gold already picked. They add bedrooms, pets and up to 6 photos, and you get everything you'd ask on a first call in one message."],
+          ["A property manager needs a walk-through", "The business form asks the type of space and how often. You can tell a business request from a home request at a glance, before you call back."],
+          ["A regular wants to book again or pay", "The I'm already a client door opens one page with two buttons: Book a cleaning and Pay a balance. Each opens the tool you already use, so there's no new system for you or your clients to learn."],
+          ["Someone needs you tonight", "Your number taps to call on every page, with a call bar on phones. Open 24/7 sits next to it everywhere."],
+          ["You change a price or add a service", "You change one row in your Site Manager sheet. The next person who opens the page sees it. No logins to a page builder, no layouts to fix."],
+          ["Something goes wrong", "Every change to the site is saved with its date, so any page can go back to yesterday's version in minutes. There's no platform underneath to update, so nothing breaks overnight."]
+        ] }
+    ],
+    run: [
+      ["Your accounts, your files", "The site lives in a GitHub account in your name and is served by a Cloudflare account in your name. If we ever stop working together, all of it stays with you and keeps running."],
+      ["Your prices and services in one Sheet", "Packages, add-ons, services, your phone and email, your service area, posts and links sit in one Google Sheet you own."],
+      ["Your requests in one inbox", "Every estimate request goes to the Mitchie Inbox, a private Google Sheet only you can open, and to your email at the same moment."],
+      ["Your domain and email stay put", "mitchiecleaning.com moves to your Cloudflare account at cost. service@mitchiecleaning.com keeps working as it does today."]
+    ],
+    updates: {
+      sub: "Open the Site Manager sheet, change a cell, and the site shows it the next time a page opens. Each tab matches part of the site: Packages, Add-ons, Services, Contact, Service area, Links and Posts. On every page, the This page tab names the tab behind it.",
+      beat: "Change A Cell. Save It. It's Live."
+    },
+    who: {
+      sub: "Set up around how you run Mitchie today.",
+      cols: [
+        { label: "You", items: ["Prices, packages and add-ons", "Services, hours and service area", "Your booking and payment links", "Posts and highlights"] },
+        { label: "Whoever answers your requests", items: ["Reading the Mitchie Inbox", "Marking each request Called, Booked or Not a fit", "Calling back within 24 hours"] },
+        { label: "Your crew", items: ["Nothing new. The site never asks them to log in"] },
+        { label: "Me, when you need it", items: ["New before and after pairs", "New pages and sections", "Design changes", "Anything that breaks"] }
+      ]
+    },
+    mid: [
+      { h: "What stays the same", cls: "sc-same", items: ["Your phone number and service@mitchiecleaning.com", "Your Instagram, TikTok and Facebook", "Your Google listing and its 190 reviews", "How you take payment, cash or PayPal or whatever you use", "Your domain, mitchiecleaning.com"] },
+      { h: "What you stop doing", cls: "sc-new", items: ["Answering how much over and over. Starting prices are on the page", "Asking the same first questions on every call. The form already did", "Fixing layouts in a page builder", "Paying for a site plan every year"] }
+    ],
+    costs: {
+      rows: [
+        ["Hosting, security certificate, global speed", "Cloudflare Pages, free plan. Unlimited visitors", "$0"],
+        ["Estimate requests to your inbox and email", "Google Sheets and Apps Script. Up to 100 emails a day on a free Google account, 1,500 on Google Workspace", "$0"],
+        ["Site Manager sheet", "Google Sheets", "$0"],
+        ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
+        ["Design, build and setup", "Siani Creates, one build fee", "$250 once"],
+        ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
+        ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
+        ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
+        ["Bigger changes later", "New pages, new sections and design changes, priced before any work starts", "Quoted by scope"]
+      ],
+      total: ["To run, after the build", "$11.17 a year", "Payment fees come only from the tool a client pays through, on that payment. Limits above the free plans: Google's daily email cap above, and Cloudflare Pages' 500 site updates a month, far past what a cleaning site needs."]
+    },
+    own: {
+      beat: "Pay Once. Own It. Keep It.",
+      p: "Your site is written in code from scratch, around how Mitchie works. There's no platform underneath it, so there's no yearly plan to keep paying and no template to outgrow. The domain is the one thing that renews.",
+      table: {
+        caption: "Keeping a site on your own domain, over time",
+        head: ["", "1 year", "5 years", "10 years"],
+        rows: [
+          { cells: ["Weebly Personal", "$120", "$600", "$1,200"], small: "The lowest Weebly plan that connects your own domain" },
+          { cells: ["Weebly Performance", "$312", "$1,560", "$3,120"], small: "Weebly's plan for selling online" },
+          { cells: ["This build", "$261", "$306", "$362"], small: "$250 once, then $11.17 a year for the domain", you: true }
+        ]
+      },
+      p2: "Your current site runs on Weebly. Your domain renews separately today through Squarespace Domains, next on July 12, 2027.",
+      fine: "Weebly prices are its published yearly rates, checked December 4, 2026, before any domain or card fees, held flat. The domain is Cloudflare's at-cost .com price, and registry prices can change. PayPal fees from PayPal's US merchant fees page dated November 23, 2026. Square fees from squareup.com, checked December 4, 2026."
+    },
+    sections: [
+      { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
+          ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],
+          ["You check everything", "You click through every page, price and button, and send a test request to yourself, before anything changes."],
+          ["Switch on a quiet day", "Pointing mitchiecleaning.com to the new site takes minutes. Your email keeps working. If anything's wrong, we switch back the same day."],
+          ["Cancel Weebly last", "Once you're happy, cancel the Weebly plan. If anything still runs through your Square store, we move it first."]
+        ] },
+      { h: "Booking and payments, your way", sub: "The site points to whatever you use. Three common setups, depending on how you run it.", cards: [
+          ["Keep it simple", "Book a cleaning opens a text or call to you. Pay a balance opens your PayPal link. Nothing new to sign up for."],
+          ["Square, which your site already runs on", "Square Appointments has a free plan for booking, and Square invoices take card payments. Both links drop straight in."],
+          ["A booking tool you already like", "Any tool with a public booking link works the same way. Paste the link once in the Links tab."]
+        ] },
+      { h: "What I found on mitchiecleaning.com", sub: "Each one is fixed in this concept. Measured December 10, 2026.", cls: "sc-iss", items: [
+          "0 main headings across your 4 pages",
+          "0 of 116 photos on your home page are described for screen readers",
+          "0 tap-to-call links, though your number appears on every page",
+          "No search description on any page, so Google picks its own text",
+          "Your About and Contact pages share a thin divider line as their picture when the link is texted or posted",
+          "Two phone numbers: 800-613-7738 on most pages, 800-963-0225 on About. Paoli is spelled Paolo there too",
+          "Your packages sit under Product with an Add to Cart button for an item marked unavailable, and Maintenance is missing from its menu",
+          "A Join Our List pop-up covers the Product and Contact pages"
+        ] },
+      { h: "What I need from you", sub: "Only when you decide to go ahead.", items: [
+          "A 20-minute call to walk through this concept together",
+          "Which phone number is right",
+          "Your booking link and payment link, or a word on how you'd like clients to book and pay",
+          "Access to your domain settings at Squarespace, or a time to switch it over together",
+          "Any photos you'd like in place of the ones taken from your posts"
+        ] }
+    ],
+    note: "Forms and booking buttons in this concept are demos and send nothing. Costs checked December 4 and 10, 2026.",
+    cta: "Like what you see? Reply to Siani's message and let's talk."
+  }
+};

@@ -10,13 +10,13 @@ Output is plain static HTML in the repo root, so Cloudflare Pages needs no build
 Prices, services and contact details live in data/site.json (the Site Manager sheet lays over it once it exists).
 """
 from pathlib import Path
-import hashlib, json, html, re
+import hashlib, json, html, re, math
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/site.json").read_text())
 C = D["contact"]
 IG, TT, R = D["instagram"], D["tiktok"], D["rating"]
-VER = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ["styles.css", "app.js", "data/site.json"])).hexdigest()[:8]
+VER = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ["styles.css", "app.js", "data/site.json", "bts.js", "sc-site.js"])).hexdigest()[:8]
 SITE = "https://mitchie-cleaning.pages.dev"
 e = html.escape
 money = lambda n: f"${n:,}"
@@ -63,7 +63,7 @@ DOORS = [
     ("homes.html", "My home", f"Four packages, from {money(D['packages'][0]['price'])}"),
     ("business.html", "My business", "A free walk-through, day or night"),
     ("estimate.html", "A free estimate", "An answer within 24 hours"),
-    ("estimate.html#client", "I'm already a client", "Book again or pay a balance"),
+    ("clients.html", "I'm already a client", "Book again or pay a balance"),
 ]
 def doors(cls=""):
     return f'<ul class="doors {cls}">' + "".join(f'<li><a class="door" href="{h}"><span class="door-t">{t}</span><span class="door-s">{s}</span>{ARROW}</a></li>' for h, t, s in DOORS) + "</ul>"
@@ -127,7 +127,7 @@ def header(fname):
 </header>"""
 
 def footer(fname):
-    pages = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV + [("estimate.html", "Free estimate"), ("accessibility.html", "Accessibility")])
+    pages = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV + [("estimate.html", "Free estimate"), ("clients.html", "Clients: book or pay"), ("accessibility.html", "Accessibility")])
     return f"""
 <div class="callbar" id="callbar">
   <a class="cb-call" href="tel:{C['tel']}">{PHONE} Call 24/7</a>
@@ -161,9 +161,11 @@ def footer(fname):
   <p class="dlg-sub">Want to book or pay right now? Call <a href="tel:{C['tel']}">{C['phone']}</a></p>
   <button class="btn btn-gold" type="button" data-close-dlg>Got it</button>
 </dialog>
-{bts_block(fname)}
 <script src="data/fallback.js?v={VER}"></script>
 <script src="app.js?v={VER}"></script>
+<script>window.SC_PAGE={json.dumps(SC_PAGE.get(fname, {}), ensure_ascii=False)};</script>
+<script src="sc-site.js?v={VER}"></script>
+<script src="bts.js?v={VER}"></script>
 </body>
 </html>"""
 
@@ -634,7 +636,7 @@ ESTIMATE = page_hero("Free estimate", "Tell us about your <span class='hi'>space
         </div>
         <div class="side-card client" id="client" tabindex="-1">
           <h2>Already a Mitchie client?</h2>
-          <p>Book your next cleaning or pay a balance in a couple of taps.</p>
+          <p>Book your next cleaning or pay a balance in a couple of taps. <a href="clients.html">How booking and paying works</a></p>
           <div class="client-btns"><a class="btn btn-navy" href="#book" data-link="book">Book a cleaning</a><a class="btn btn-line" href="#pay" data-link="pay">Pay a balance</a></div>
         </div>
       </aside>
@@ -677,160 +679,199 @@ ACCESS = page_hero("Accessibility", "A site <span class='hi'>everyone</span> can
   </section>
 </main>"""
 
-# ---------- Behind the scenes ----------
-LIVE = {
-    "index.html": "mitchiecleaning.com", "homes.html": "mitchiecleaning.com/product.html", "business.html": "mitchiecleaning.com (the What We Do list)",
-    "work.html": "mitchiecleaning.com (the photo slideshow)", "about.html": "mitchiecleaning.com/about.html", "estimate.html": "mitchiecleaning.com/contact.html",
-    "accessibility.html": "mitchiecleaning.com has no accessibility page",
-}
-GLANCE = [
-    ("Pages", "Home, Contact, About, Product", "Home, Homes, Businesses, The work, About, Free estimate"),
-    ("First thing on arrival", '<span class="bad">An email signup pop-up covers the page</span>', "Where would you like to start? Four doors, one for each reason people visit"),
-    ("Phone numbers you can tap", '<span class="bad">0</span>', "Every page, plus a call bar on phones"),
-    ("Prices", "On the Product page, marked Unavailable", "On the Homes page, as four printed cards"),
-    ("Google, 4.9 from 190 reviews", '<span class="bad">Not mentioned</span>', "Up top on the home page, with real quotes"),
-    ("TikTok 75K, Instagram 32.7K", '<span class="bad">One small icon</span>', "Videos play on the site, plus a page laid out like your profile"),
-]
-SAME = {
-    "index.html": ["Your logo, its gold and blue, and Perfect Clean Up Solution", "Your words: We are honest. We are reliable. Open 24/7", "Spotless the very first time, from your own intro", "Your phone number, email and Paoli address"],
-    "homes.html": ["All four packages, their starting prices and everything each includes", "Both add-ons: dishes $40 and pets $49", "Every home service from your site and listings"],
-    "business.html": ["Every business service from your What We Do list", "Who you work with, ending with YOU, the way you write it", "Reviews from office and building clients on Thumbtack"],
-    "work.html": ["Your Instagram handle, posts and follower count", "Your TikToks, played in TikTok's own player", "Before and afters from your gallery"],
-    "about.html": ["Your mission: comfort, safety and confidence for every client", "The memorial to Shaheed Henderson, in your About page's words", "Integrity, care and excellence", "Your 1:1 consulting offer from your Instagram bio"],
-    "estimate.html": ["Your contact form questions: name, email, phone, address, bedrooms and bathrooms, pets", "Your photo upload", "Phone, email and Open 24/7"],
-    "accessibility.html": ["Phone, email and address from your site"],
-}
-NEW = {
-    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark, and every visitor sees where to go before they scroll", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and stamped Cleaned to Standard"],
-    "homes.html": ["Each package as its own Mitchie Standard card, with a Request button that fills in the estimate form for them", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
+CLIENTS = page_hero("Clients", "Welcome <span class='hi'>back.</span>",
+    "Book your next cleaning or settle a balance in a couple of taps. Same crew, same standard, same number if you'd rather call.",
+    ticket=[("Book", "your next cleaning"), ("Pay", "a balance"), ("Questions", "call 24/7")]) + f"""
+<main id="main">
+  <section class="acts" aria-labelledby="acts-h">
+    <div class="wrap">
+      <h2 id="acts-h" class="visually-hidden">Book or pay</h2>
+      <div class="act-grid">
+        <article class="act">
+          <div class="act-in">
+            <p class="label dark">Book again</p>
+            <h3>Book a cleaning</h3>
+            <p>Pick a day and time for your next visit. Tell us if anything has changed since last time: a new pet, a room to skip, a gate code.</p>
+            <a class="btn btn-navy" href="#book" data-link="book">Book a cleaning</a>
+            <p class="act-alt">Rather book by phone? Call <a href="tel:{C['tel']}">{C['phone']}</a>, any hour.</p>
+          </div>
+        </article>
+        <article class="act act-pay">
+          <div class="act-in">
+            <p class="label">Pay a balance</p>
+            <h3>Pay what's left</h3>
+            <p>Pay for a finished cleaning or an invoice. Checkout is run by the payment company, so your card details never touch this site.</p>
+            <a class="btn btn-gold" href="#pay" data-link="pay">Pay a balance</a>
+            <p class="act-alt">Paying cash? Hand it to your crew on the day.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="chow-h">
+    <div class="wrap">
+      <h2 id="chow-h" class="sec-h">How it works.</h2>
+      {steps([("Tap Book a cleaning", "It opens Mitchie's booking page. Choose your cleaning, a day and a time."), ("Get your confirmation", "A text or email confirms the visit. Your crew arrives on the day you picked, with green products."), ("Pay after the work", "Tap Pay a balance, or pay your crew in cash. Your receipt comes by email.")])}
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="cfaq-h">
+    <div class="wrap faq-grid">
+      <h2 id="cfaq-h" class="sec-h">Questions.</h2>
+      <div class="faq-list">
+        <details><summary>How can I pay?</summary><p>Cash or PayPal. Tap Pay a balance for PayPal, or pay your crew in cash on the day.</p></details>
+        <details><summary>Is paying online safe?</summary><p>Yes. Pay a balance opens the payment company's own secure checkout. Your card number goes to them, never to this site.</p></details>
+        <details><summary>Can I change or move a cleaning?</summary><p>Call or text <a href="tel:{C['tel']}">{C['phone']}</a> and we'll find a new time. We're open 24/7.</p></details>
+        <details><summary>Can I set up regular cleanings?</summary><p>Yes. Ask about a standing schedule, weekly or every other week. Booking more than one cleaning? Ask about a discount.</p></details>
+        <details><summary>I'm a business client. Where do invoices go?</summary><p>Pay a balance takes invoice payments too. For a standing commercial schedule, ask about recurring invoices.</p></details>
+        <details><summary>Something wasn't right after my cleaning.</summary><p>Call <a href="tel:{C['tel']}">{C['phone']}</a> and tell us what you saw. Spotless the very first time is the standard, and we'll make it right.</p></details>
+      </div>
+    </div>
+  </section>
+  {cta_band("New space to clean?", "Moving, a new office, a gift for someone? Start a free estimate.")}
+</main>"""
+
+# ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
+SAME_NEW = {
+    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
+    "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your commercial discount", "Book a free walk-through, which opens the form set to business"],
-    "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site"],
+    "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
     "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting section with its own button"],
-    "estimate.html": ["The form changes its questions for homes or businesses", "Arrives already filled in from whichever package or button sent you", "What happens next, in three steps", "Book a cleaning and Pay a balance for returning clients"],
-    "accessibility.html": ["A plain-language accessibility statement, linked from every footer"],
+    "estimate.html": ["The form changes its questions for homes or businesses", "Arrives already filled in from whichever package or button sent you", "Photos with the request, up to 6", "What happens next, in three steps", "A link for returning clients to book or pay"],
 }
-FIXED = {
-    "index.html": ["A Join Our List pop-up covers the page before anyone sees a service.", "Two phone numbers: 800-613-7738 on most pages and 800-963-0225 on About. This demo uses 613-7738 everywhere. Tell me which is right.", "Proudly powered by Weebly in the footer."],
-    "homes.html": ["The packages are marked Unavailable, with an Add to Cart button that can't be used.", "The Maintenance package ($399) is described but missing from the dropdown.", "The home packages say they suit small, medium and large businesses. Here, homes get packages and businesses get a walk-through."],
-    "business.html": ["24 services in one all-caps list, homes and businesses mixed together."],
-    "work.html": ["About 110 photos in one slideshow, with no way to tell before from after."],
-    "about.html": ["The town is spelled Paolo.", "A second phone number, 800-963-0225, appears only here."],
-    "estimate.html": ["Your email is hidden behind a protection script until the page fully loads.", "Required fields are marked with an asterisk only."],
-    "accessibility.html": ["No accessibility statement and no way to report a problem."],
-}
-PAIRS = [
-    ("Photos in the slideshow are labeled Picture, or not at all, so a screen reader hears nothing useful.", "Every photo says what it shows, and each slider is a labeled control that moves with the arrow keys."),
-    ("No main headline, so screen reader users can't jump to what the page is about.", "One clear headline per page, with sections in order beneath it."),
-    ("The email signup pop-up takes over the page and has to be found and closed first.", "Nothing interrupts. The four doors are plain links, first in line after the headline."),
-    ("Phone numbers are plain text. On a phone, you copy them by hand.", "Every number taps to call, and a call bar stays within reach on phones."),
-    ("No skip link. Keyboard users tab through the whole menu on every page.", "Skip to content is the first thing on every page."),
-    ("Required fields on the Contact form are marked with an asterisk only.", "Required fields say required, and a missing answer is named in words before anything sends."),
-]
-BUILD = [
-    ("Runs from one spreadsheet", "Packages, prices, add-ons, services, your phone and email, your service area, posts and links live in a Google Sheet. Change a cell and the site follows."),
-    ("Every estimate in one place", "Requests land in a private Google Sheet, newest on top, and are emailed to you right away."),
-    ("Every visitor gets a door", "Homeowners, businesses, people ready for a price and your regulars each get their own path, from the first screen."),
-    ("Your videos, on your site", "Your TikToks play right on the page. 75K followers become proof for every new visitor."),
-    ("Owned by Mitchie", "Custom code, kept in accounts you own. No platform subscription."),
-]
-COSTS = [
-    ("Hosting", "The whole site on Cloudflare's network. Unlimited visitors.", "$0"),
-    ("Estimate form", "Requests saved to your Inbox sheet and emailed to you.", "$0 up to 100 a day"),
-    ("Domain", "mitchiecleaning.com, moved to Cloudflare's registrar, which charges the base price with no markup.", "$11.17 a year"),
-    ("Your email", "service@mitchiecleaning.com keeps working as it does today. Its settings move with the domain.", "No change"),
-    ("Videos", "Your TikToks, played in TikTok's own player.", "$0"),
-    ("Booking and payments", "Book a cleaning and Pay a balance open the tools you already use. Thumbtack lists cash and PayPal for you. Cash costs nothing. PayPal keeps its own fee on each payment.", "Your tool's fees"),
-    ("Routine updates", "Prices, packages, services, contact details, posts and links, from the Google Sheet. I'll teach you once.", "$0"),
-    ("Bigger changes", "New pages, new sections and design changes, priced before any work starts.", "Quoted by scope"),
-]
-SHEET = {
-    "homes.html": [("Packages", "Name, starting price, what's included, and which one carries the Preferred flag."), ("Add-ons", "Dishes, pets, and anything you add later."), ("Home services", "The Also for homes list.")],
-    "business.html": [("Business services", "Each group of spaces and what's in it. Uncheck a row to hide it.")],
-    "work.html": [("Posts and highlights", "Paste an Instagram or TikTok link and a photo to add a post. Highlights work the same way.")],
-    "index.html": [("Reviews", "The quotes shown up top and your Google score."), ("Contact", "Phone, email, address, hours and the 24-hour response line.")],
-    "estimate.html": [("Links", "Your booking link and your payment link. Paste each once and every Book and Pay button follows.")],
-    "about.html": [("Service area", "One row per place you serve.")],
+SHEET_TABS = "Site Manager sheet"
+OLD_HOME = {"t": "MITCHIE CLEANING LLC", "d": "Please allow Mitchie Cleaning company to take care all of your cleaning needs for you. We pride ourselves in customer satisfaction, and we are happy and honored to clean your home or business.", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/published/114fa825-6ab0-4c68-8e52-b4240a27e0b9.jpg", "url": "/"}
+OLD_PRODUCT = {"t": "Residential Cleaning Packages CALL OR EMAIL TO BOOK", "d": "Maintenance Package - After Deep Cleaning to maintain your home - Price starting at $399 Common areas and HallwaysBedroomsBathroomsDustingVaccumingMoppingBaseboards", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/s877867082314929802_p3_i1_w450.jpeg", "url": "/store/p3/Residential_Cleaning_Packages"}
+OLD_ABOUT = {"t": "About - MITCHIE CLEANING LLC", "d": "Mitchie Cleaning LLC is a proud family-owned company established in honor of Shaheed Henderson (July 10, 1990 – October 6, 2015). Built on integrity, care, and excellence.", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/line_8.png", "url": "/about.html"}
+OLD_CONTACT = {"t": "Contact", "d": "SERVICING PHILADELPHIA AND SURROUNDING AREAS, Delaware, New Jersey, Maryland, Virginia, Washington DC. 1-800-613-7738", "img": "https://www.mitchiecleaning.com/uploads/1/2/6/5/126545934/line_9.png", "url": "/contact.html"}
+NO_DESC = "There's no search description on this page today, so Google fills that line with text it picks from the page. The Today line shown is what Facebook and iMessage read."
+
+def G(label, today, new):
+    return [label, today, new]
+H1 = lambda t="0": G("Main headings", {"t": t, "c": "bad", "s": "Headings start at level 2"}, {"t": "{live:h1}", "c": "good"})
+TEL = lambda: G("Phone numbers you can tap", {"t": "0", "c": "bad", "s": "Number shown as plain text"}, {"t": "{live:tel}", "c": "good"})
+DESC = lambda: G("Search description", {"t": "None", "c": "bad", "s": "Google picks its own text"}, {"t": "{live:desc}", "c": "good"})
+IMG = lambda n, s: G("Photos missing a description", {"t": n, "c": "bad", "s": s}, {"t": "{live:noalt}", "s": "{live:imgs} images on this page", "c": "good"})
+
+UPD = lambda tabs, after="The next person who opens the page sees the change. Nothing to publish.": f"At launch: open your Site Manager sheet and change the {tabs}. {after}"
+
+SC_PAGE = {
+  "index.html": {
+    "name": "Home", "path": "/",
+    "glance": [H1(), IMG("116", "110 in the slideshow are blank, 5 read as Picture"), TEL(), DESC(),
+      G("First thing a visitor sees", {"t": "Call today headline", "s": "Then your logo and a 110-photo slideshow"}, {"t": "The wipe, then four doors", "s": "Home, business, estimate, client", "c": "good"}),
+      G("Google rating on the page", {"t": "Not mentioned", "c": "bad"}, {"t": "4.9 from 190", "c": "good"})],
+    "same": ["Your logo, its gold and blue, and Perfect Clean Up Solution", "Your words: We are honest. We are reliable. Open 24/7", "Spotless the very first time, from your own posts", "Your phone number, email and Paoli address"],
+    "added": SAME_NEW["index.html"],
+    "how": "The headline and doors are written into the page. Your packages, contact details and posts are read from your Site Manager sheet when the page opens, so a price change shows here and on Homes at once. The photo is yours, graded to match the rest of the site.",
+    "update": UPD("Contact tab for your phone, email and hours, or the Posts tab for the videos"),
+    "review": ["Which phone number is right: 800-613-7738 or 800-963-0225", "Are you happy to lead with Black-owned, woman-owned, family-run", "Is $399 the right starting price to show for a deep clean"],
+    "fixed": ["No main heading on the page", "116 photos with no description", "Your number appears 3 times and can't be tapped once", "No search description", "Proudly powered by Weebly in the footer"],
+    "share": {"old": OLD_HOME, "note": NO_DESC}
+  },
+  "homes.html": {
+    "name": "Home cleaning", "path": "/homes",
+    "glance": [H1(), IMG("1", "Your logo, with no description"), TEL(), DESC(),
+      G("Packages a visitor can request", {"t": "0 of 4", "c": "bad", "s": "Add to Cart on an item marked unavailable"}, {"t": "4 of 4", "s": "Each opens the estimate form, package picked", "c": "good"}),
+      G("Packages in the menu", {"t": "3 of 4", "c": "warn", "s": "Maintenance is missing"}, {"t": "4 of 4", "c": "good"})],
+    "same": ["All four packages, their starting prices and everything each includes", "Both add-ons: a full sink of dishes $40 and pets $49", "Every home service from your site and listings"],
+    "added": SAME_NEW["homes.html"],
+    "how": "Each package card is read from the Packages tab when the page opens: name, starting price, what's included and which one carries the Preferred flag. Add-ons come from their own tab. If the sheet can't be reached, the page shows the last prices built into it, so it never goes blank.",
+    "update": UPD("Packages tab for a price or what's included, or the Add-ons tab"),
+    "review": ["Final starting prices for all four packages", "How much the multi-booking discount is, or keep it as ask us", "Does Maintenance still need a deep clean first, as your current page says"],
+    "fixed": ["Packages live under a page called Product, at a store address", "Add to Cart for an item marked unavailable", "Maintenance is missing from the package menu", "Each package says it suits a small, medium or large business. Here, homes get packages and businesses get a walk-through", "Vacuuming is spelled Vaccuming"],
+    "share": {"old": OLD_PRODUCT, "note": "Today this page shares a run-on list of rooms as its description, with no spaces between the words."}
+  },
+  "business.html": {
+    "name": "Business cleaning", "path": "/business",
+    "glance": [H1(), TEL(), DESC(),
+      G("Business services", {"t": "24 in one list", "c": "warn", "s": "Homes and businesses mixed, all caps"}, {"t": "5 groups", "s": "By kind of space", "c": "good"}),
+      G("A way to ask for a walk-through", {"t": "Call or the contact form", "s": "The form asks about bedrooms"}, {"t": "Form set to business", "s": "Asks type of space and how often", "c": "good"})],
+    "same": ["Every business service from your What We Do list", "Who you work with, ending with YOU, the way you write it", "Reviews from office and building clients on Thumbtack"],
+    "added": SAME_NEW["business.html"],
+    "how": "The service groups are read from the Services tab, so a new kind of space shows up here as one new row. Book a free walk-through opens the estimate form already set to business.",
+    "update": UPD("Services tab. Uncheck a row to hide it without deleting it"),
+    "review": ["The full wording of the two Thumbtack office reviews", "How you'd like to describe your commercial discount", "Any building clients happy to be named"],
+    "fixed": ["24 services in one all-caps list, homes and businesses mixed together", "The contact form asks a building manager how many bedrooms they have"],
+    "share": {"old": OLD_HOME, "note": "Your business services live on your home page today, so this preview uses the home page's details."}
+  },
+  "work.html": {
+    "name": "The work", "path": "/work",
+    "glance": [IMG("110", "The home page slideshow, all blank"),
+      G("Way to tell before from after", {"t": "None", "c": "bad", "s": "110 photos in one slideshow"}, {"t": "3 sliders", "s": "Labeled, move with arrow keys", "c": "good"}),
+      G("Your TikTok and Instagram", {"t": "One small icon", "s": "TikTok not linked"}, {"t": "Profile, highlights and 6 posts", "s": "Videos play right here", "c": "good"}), DESC()],
+    "same": ["Your Instagram handle, posts and follower count", "Your TikToks, played in TikTok's own player", "Before and afters from your gallery"],
+    "added": SAME_NEW["work.html"],
+    "how": "Posts and highlights are read from the Posts tab. At launch, Instagram's free feed can fill the grid with your newest posts on its own. The before and after pairs are photos I prepare, so both halves line up.",
+    "update": UPD("Posts tab: paste an Instagram or TikTok link and a photo to add a post"),
+    "review": ["Which posts you'd most like up top", "Any before and after pairs you'd like added"],
+    "fixed": ["110 photos in one slideshow with no descriptions", "No way to tell a before from an after", "TikTok, where 75K people follow you, isn't linked anywhere on the site"],
+    "share": {"old": OLD_HOME, "note": "Your photos live in the home page slideshow today, so this preview uses the home page's details."}
+  },
+  "about.html": {
+    "name": "About", "path": "/about",
+    "glance": [H1(), IMG("1", "Reads as Picture"), TEL(), DESC(),
+      G("Phone number on the page", {"t": "800-963-0225", "c": "bad", "s": "Different from every other page"}, {"t": "800-613-7738", "s": "Same everywhere, pending your answer", "c": "good"}),
+      G("Picture when the link is shared", {"t": "A divider line", "c": "bad", "s": "line_8.png"}, {"t": "Your share card", "c": "good"})],
+    "same": ["Your mission: comfort, safety and confidence for every client", "The memorial to Shaheed Henderson, in your About page's words", "Integrity, care and excellence", "Your 1:1 consulting offer from your Instagram bio"],
+    "added": SAME_NEW["about.html"],
+    "how": "This page is written into the site, since your story rarely changes. Your service area list underneath is read from the Service area tab.",
+    "update": "Your story changes rarely, so send me new wording and I'll update it. Your service area updates from the Service area tab in your Site Manager sheet.",
+    "review": ["How you'd like the memorial for Shaheed Henderson worded", "Whether the headline Black-owned, woman-owned, family-run is how you'd say it", "Anything about how Mitchie started that you'd like told"],
+    "fixed": ["A second phone number, 800-963-0225, appears only here", "Paoli is spelled Paolo", "The page shares a thin divider line as its picture when the link is texted or posted"],
+    "share": {"old": OLD_ABOUT, "note": NO_DESC}
+  },
+  "estimate.html": {
+    "name": "Free estimate", "path": "/estimate",
+    "glance": [H1(), TEL(),
+      G("Required fields marked in words", {"t": "No", "c": "bad", "s": "An asterisk only"}, {"t": "Yes", "c": "good"}),
+      G("Photos with a request", {"t": "No", "c": "warn"}, {"t": "Up to 6", "c": "good"}),
+      G("Pop-up over the form", {"t": "Join Our List", "c": "bad"}, {"t": "None", "c": "good"}), DESC()],
+    "same": ["Your contact form questions: name, email, phone, address, bedrooms and bathrooms, pets", "Your 24 hour response time", "Phone, email and Open 24/7"],
+    "added": SAME_NEW["estimate.html"],
+    "how": "When someone sends a request, it lands in the Mitchie Inbox, a private Google Sheet only you can open, and in your email at the same moment. Each request is one row, newest on top, with a Status column you can mark. Photos are saved to a folder in your Google Drive.",
+    "update": "Nothing to update here day to day. Requests arrive in your Mitchie Inbox sheet and your email. Mark each row Called, Booked or Not a fit to keep track.",
+    "review": ["Who should get the email for each request", "Anything you always ask on a first call that the form should ask too"],
+    "fixed": ["A Join Our List pop-up covers the form", "Required fields marked with an asterisk only", "Comment is required, so a quick request can't go through without one", "The page shares a thin divider line as its picture"],
+    "share": {"old": OLD_CONTACT, "note": NO_DESC}
+  },
+  "clients.html": {
+    "name": "Clients: book or pay", "path": "/clients",
+    "glance": [G("A page for returning clients", {"t": "None", "c": "bad", "s": "Call or email to rebook"}, {"t": "This page", "c": "good"}),
+      G("Book again", {"t": "Call or email", "s": "Your product page says CALL OR EMAIL TO BOOK"}, {"t": "One button", "s": "Opens your booking page", "c": "good"}),
+      G("Pay a balance", {"t": "No way online", "c": "warn"}, {"t": "One button", "s": "Opens your payment page", "c": "good"}), TEL()],
+    "sameLabel": "Same as how you work today",
+    "same": ["Cash or PayPal, as your Thumbtack profile lists", "Your number for changes, any hour", "Ask about a discount when booking more than one cleaning"],
+    "added": ["A page for your regulars, behind the I'm already a client door on every page", "Book a cleaning and Pay a balance, each one tap", "How it works in three steps, for clients who haven't booked online before", "Answers about paying safely, moving a cleaning, standing schedules and invoices"],
+    "how": "Both buttons read their address from the Links tab. Book a cleaning opens your booking page and Pay a balance opens your payment page, on whatever tools you use. Until a link is set, the button shows a short note instead, which only you'll ever see.",
+    "update": UPD("Links tab: paste your booking link and your payment link once", "Every Book and Pay button on the site uses them from then on."),
+    "review": ["How you'd like clients to book: a booking page, a text, or a call", "Where you take card payments: PayPal, Square or another tool", "Whether you take a deposit, so the page can say so up front", "Your policy for moving or canceling a cleaning, if you have one"],
+    "fixed": ["Returning clients have no page of their own today. Booking means calling or emailing, and there's no way to pay online"],
+    "share": {"note": "New page, so there's no Today preview."}
+  },
+  "accessibility.html": {
+    "name": "Accessibility", "path": "/accessibility",
+    "glance": [G("Accessibility statement", {"t": "None", "c": "bad"}, {"t": "This page", "c": "good"}), H1(), TEL()],
+    "sameLabel": "Same as the live site",
+    "same": ["Your phone, email and address"],
+    "added": ["A plain-language accessibility statement, linked from every footer", "A way to report a problem, by email or phone"],
+    "how": "This page is written into the site. It names only what's true of this build, and I re-check it whenever the site changes.",
+    "update": "Send me any change in your contact details and I'll update this page. The Last reviewed date moves with each check.",
+    "review": ["Read the statement and tell me if anything should be worded your way before launch"],
+    "fixed": ["No accessibility statement and no way to report a problem"],
+    "share": {"note": "New page, so there's no Today preview."}
+  },
 }
 
-def bts_block(fname):
-    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li><span>{x}</span></li>" for x in xs) + "</ul>"
-    glance = ""
-    if fname == "index.html":
-        rows = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td class="good">{c}</td></tr>' for a, b, c in GLANCE)
-        glance = f'<h3>At a glance</h3><table class="snap"><thead><tr><th scope="col"><span class="visually-hidden">Check</span></th><th scope="col">Today</th><th scope="col">New</th></tr></thead><tbody>{rows}</tbody></table>'
-        glance += """<h3>Shared and searched</h3>
-      <p class="bts-sub">The image people see when this page is texted or posted, and how it reads in a Google result.</p>
-      <div class="share-grid">
-        <div class="share-card"><span class="bts-lbl old">Today</span><img src="assets/night-flag.jpg" alt="" loading="lazy"><div class="g-snip"><p class="g-url">mitchiecleaning.com</p><p class="g-title">MITCHIE CLEANING LLC - Home</p><p class="g-desc g-miss">No description set, so Google fills this line with whatever text it finds on the page.</p></div></div>
-        <div class="share-card"><span class="bts-lbl new">New</span><img src="og.jpg" alt="" loading="lazy"><div class="g-snip"><p class="g-url">mitchiecleaning.com</p><p class="g-title">Mitchie Cleaning LLC</p><p class="g-desc">Family-owned home and business cleaning. Spotless the very first time. Open 24/7, rated 4.9 on Google. Serving PA, NJ, DE, MD, DC and VA.</p></div></div>
-      </div>"""
-    sheet = ""
-    if fname in SHEET:
-        sheet = '<h3>Update this page</h3><p class="bts-sub">From the Site Manager, the Google Sheet behind the site.</p><ul class="tabsl">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in SHEET[fname]) + "</ul>"
-        if fname == "estimate.html":
-            sheet += '<h3>Where the form goes</h3><p class="bts-sub">To the Mitchie Inbox, a private Google Sheet only you can open, and to your email at the same moment. It switches on when the site moves to your accounts.</p>'
-    pairs = "".join(f'<li><span class="bts-lbl old">Today</span><p>{a}</p><span class="bts-lbl new">New</span><p>{b}</p></li>' for a, b in PAIRS)
-    build = "".join(f"<li><h4>{t}</h4><p>{d}</p></li>" for t, d in BUILD)
-    costs = "".join(f'<tr><th scope="row">{a}<span>{b}</span></th><td>{c}</td></tr>' for a, b, c in COSTS)
-    return f"""<aside class="badge" aria-label="Demo controls">
-  <img class="badge-logo" src="assets/siani-creates-logo.png" alt="Demo by Siani Creates" width="265" height="130">
-  <button type="button" id="bts-btn" aria-expanded="false" aria-controls="bts">Behind the scenes</button>
-</aside>
-<aside class="bts" id="bts" aria-label="Behind the scenes" hidden>
-  <div class="bts-h"><h2>Behind the scenes</h2><button class="bts-x" type="button" aria-label="Close behind the scenes">×</button></div>
-  <div class="bts-tabs" role="tablist" aria-label="Behind the scenes">
-    <button role="tab" id="bt-page" aria-controls="bp-page" aria-selected="true">This page</button>
-    <button role="tab" id="bt-a11y" aria-controls="bp-a11y" aria-selected="false" tabindex="-1">Accessibility</button>
-    <button role="tab" id="bt-build" aria-controls="bp-build" aria-selected="false" tabindex="-1">The build</button>
-  </div>
-  <div class="bts-body">
-    <section role="tabpanel" id="bp-page" aria-labelledby="bt-page" tabindex="0">
-      <p class="bts-path">{LIVE[fname]}</p>
-      {glance}
-      <h3>Same as your site today</h3>{ul("samel", SAME[fname])}
-      <h3>New in this demo</h3>{ul("checkl", NEW[fname])}
-      {sheet}
-      <h3>On your site today, fixed here</h3>{ul("issl", FIXED[fname])}
-      <div class="bts-note">Details from mitchiecleaning.com, your Google listing, Thumbtack, Instagram and TikTok, checked December 4 to 10, 2026.</div>
-    </section>
-    <section role="tabpanel" id="bp-a11y" aria-labelledby="bt-a11y" tabindex="0" hidden>
-      <p class="bts-sub">What changes for people using screen readers, keyboards or a phone.</p>
-      <ol class="pairs">{pairs}</ol>
-      <div class="bts-note">Automated scan with axe-core against WCAG 2.2 AA: 0 issues on all seven pages, desktop and phone, with form errors and this panel open.</div>
-    </section>
-    <section role="tabpanel" id="bp-build" aria-labelledby="bt-build" tabindex="0" hidden>
-      <p class="bts-start">Everything here is a starting point. Words, photos, prices and sections all change to match how you actually run Mitchie, and you have the final say on each one.</p>
-      <h3>Yours to run, yours to keep</h3>
-      <ol class="buildl">{build}</ol>
-      <h3>Who handles what</h3>
-      <div class="who-runs">
-        <div><h4>You, in the sheet</h4><ul class="checkl"><li>Package prices and what's included</li><li>Add-ons</li><li>Home and business services</li><li>Phone, email and hours</li><li>Service area</li><li>Posts, highlights and links</li></ul></div>
-        <div><h4>Me, when you need it</h4><ul class="checkl"><li>New before and after pairs</li><li>New pages and sections</li><li>Design changes</li><li>Anything the sheet doesn't cover</li></ul></div>
-      </div>
-      <h3>What it costs to run</h3>
-      <table class="costs"><thead><tr><th scope="col">What</th><th scope="col">Cost</th></tr></thead><tbody>{costs}</tbody></table>
-      <p class="cost-total"><span>Total to run</span><b>$11.17 a year</b><small>Payment fees come from PayPal or whichever tool a client pays through, only on that payment. Bigger changes only come in if you ask for them.</small></p>
-      <section class="own" aria-labelledby="own-h">
-        <h3 class="own-beat" id="own-h">Pay Once. Own It. Keep It.</h3>
-        <p>Your site is written in code from scratch, around how Mitchie works. There's no platform underneath it, so there's no monthly plan to keep paying and no template to outgrow. The domain is the one thing that renews, at $11.17 a year.</p>
-        <table class="own-table">
-          <caption>Keeping a site on your own domain, over time</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">A year</th><th scope="col">5 years</th><th scope="col">10 years</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Weebly Personal</th><td>$120</td><td>$600</td><td>$1,200</td></tr>
-            <tr><th scope="row">Weebly Performance</th><td>$312</td><td>$1,560</td><td>$3,120</td></tr>
-            <tr class="own-you"><th scope="row">Your build<small>One build fee, then</small></th><td>$11.17</td><td>$56</td><td>$112</td></tr>
-          </tbody>
-        </table>
-        <p>Your current site runs on Weebly, where connecting your own domain starts at the Personal plan. Your domain renews separately today through Squarespace Domains. With this build, hosting is free and the domain is the only bill.</p>
-        <p class="own-fine">Weebly prices as of December 2026, from its published yearly rates. Plan price only, before any domain or card fees.</p>
-      </section>
-      <div class="bts-note">Forms in this demo are not connected. Nothing you type is saved. Costs checked December 4, 2026.</div>
-      <p class="bts-cta">Like what you see? Reply to Siani's message and let's talk.</p>
-      <a class="bts-by" href="https://sianicreates.com" target="_blank" rel="noopener">Built by Siani Creates <span aria-hidden="true">↗</span></a>
-    </section>
-  </div>
-</aside>"""
+# Writing notes for the pages with the most words (copy measured from each page's own text at build time)
+COPY_TIPS = {
+  "homes.html": ["Each package card says who it's for in one line. Keep that line under 12 words so the price and the button stay on one phone screen.", "Your add-ons read as a menu with prices. If you add more, keep each to a few words and a price.", "The questions section answers what people ask before booking. Add any question your callers ask every week, in their words."],
+  "business.html": ["The service groups use the words a building manager would search: porter services, unit turnovers, stripping and waxing. Keep those terms exactly.", "Each of the three steps is one sentence. If a step needs more, it's two steps."],
+  "about.html": ["Your story opens with the goal Nasaa set in 2019. One more line on how Mitchie started, in your own words, would make it yours alone.", "Keep each paragraph to two or three sentences. A phone screen shows about six lines at a time."],
+}
+
 
 PAGES = {
     "index.html": ("Home", "Family-owned home and business cleaning. Spotless the very first time. Open 24/7, rated 4.9 on Google. Serving PA, NJ, DE, MD, DC and VA.", HOME),
@@ -839,6 +880,7 @@ PAGES = {
     "work.html": ("The work", "Mitchie Cleaning on Instagram and TikTok, plus before and afters from real jobs.", WORK),
     "about.html": ("About", "Nasaa Henderson's family-run cleaning company, established in 2019 in honor of Shaheed Henderson.", ABOUT),
     "estimate.html": ("Free estimate", "Request a free cleaning estimate for your home or business. An answer within 24 hours.", ESTIMATE),
+    "clients.html": ("Clients", "Book your next Mitchie cleaning or pay a balance in a couple of taps. Cash or PayPal. Questions? Call 24/7.", CLIENTS),
     "accessibility.html": ("Accessibility", "How the Mitchie Cleaning site is built to work for everyone, and who to contact if something doesn't.", ACCESS),
 }
 
@@ -848,8 +890,29 @@ def halo(html_text):
     """Ring a headline's key word the way the ring in her logo wraps the towers."""
     return re.sub(r"<span class=[\"']hi[\"']>(.*?)</span>", lambda m: f'<span class="hi">{HALO_BACK}{m.group(1)}{HALO_FRONT}</span>', html_text)
 
+def copy_stats(body_html):
+    """Reading numbers measured from the page's own text, for the Make it easier to read notes."""
+    t = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", " ", body_html)
+    paras = [html.unescape(re.sub(r"<[^>]+>", " ", m)).split() for m in re.findall(r"<(?:p|li|summary|dd)[^>]*>([\s\S]*?)</(?:p|li|summary|dd)>", t)]
+    text = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    words = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
+    blocks = [" ".join(p) for p in paras] + [html.unescape(re.sub(r"<[^>]+>", " ", m)) for m in re.findall(r"<(?:h[1-4]|figcaption|blockquote)[^>]*>([\s\S]*?)</(?:h[1-4]|figcaption|blockquote)>", t)]
+    sents = [x for b in blocks for x in re.split(r"(?<=[.!?])\s+", " ".join(b.split())) if re.search(r"[A-Za-z]", x)]
+    syl = lambda w: max(1, len(re.findall(r"[aeiouy]+", w.lower().rstrip("e"))))
+    n, ns = max(1, len(words)), max(1, len(sents))
+    grade = 0.39 * n / ns + 11.8 * sum(syl(w) for w in words) / n - 15.59
+    long_s = sum(1 for x in sents if len(x.split()) > 30)
+    longest_p = max((len(p) for p in paras), default=0)
+    return [["Reading time", f"About {max(1, round(n / 230))} min", "good"],
+            ["Reading level", f"Grade {max(1, round(grade))}", "good" if grade <= 8 else "warn"],
+            ["Average sentence", f"{round(n / ns)} words", "good" if n / ns <= 20 else "warn"],
+            ["Sentences over 30 words", str(long_s), "good" if long_s == 0 else "warn"],
+            ["Longest paragraph", f"{longest_p} words", "good" if longest_p <= 60 else "warn"]]
+
 for fname, (title, desc, body) in PAGES.items():
     slug = fname[:-5]
+    if fname in COPY_TIPS:
+        SC_PAGE[fname]["copy"] = {"rows": copy_stats(body), "tips": COPY_TIPS[fname]}
     out = head(title, desc, slug) + f'\n<body class="page-{slug}">\n' + MARK_DEFS + header(fname) + halo(body) + footer(fname)
     (ROOT / fname).write_text(out)
     print("wrote", fname)

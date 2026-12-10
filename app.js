@@ -1,4 +1,4 @@
-/* Mitchie Cleaning concept: intro, sliders, estimate form, videos, booking links, Behind the scenes. */
+/* Mitchie Cleaning concept: intro, sliders, estimate form, videos, booking links, */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -213,20 +213,4 @@
   /* ---------- Returning clients land on their card ---------- */
   if (location.hash === "#client" && $("#client")) setTimeout(() => $("#client").focus({ preventScroll: false }), 60);
 
-  /* ---------- Behind the scenes ---------- */
-  const btsBtn = $("#bts-btn"), bts = $("#bts");
-  if (btsBtn && bts) {
-    let last = null;
-    const open = () => { last = document.activeElement; bts.hidden = false; requestAnimationFrame(() => bts.classList.add("on")); btsBtn.setAttribute("aria-expanded", "true"); document.body.classList.add("bts-up"); $(".bts-x", bts).focus(); };
-    const close = () => { bts.classList.remove("on"); btsBtn.setAttribute("aria-expanded", "false"); document.body.classList.remove("bts-up"); setTimeout(() => (bts.hidden = true), 260); (last || btsBtn).focus(); };
-    btsBtn.addEventListener("click", () => (bts.hidden ? open() : close()));
-    $(".bts-x", bts).addEventListener("click", close);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bts.hidden) close(); });
-    const tabs = $$('[role="tab"]', bts);
-    const pick = (t, f) => { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); if (f) t.focus(); $(".bts-body", bts).scrollTop = 0; };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => pick(t));
-      t.addEventListener("keydown", (e) => { const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (n) { e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true); } });
-    });
-  }
 })();
