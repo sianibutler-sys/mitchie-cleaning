@@ -866,3 +866,10 @@ p, li { text-wrap: pretty; }
 .l-msg { grid-column: 1 / -1; margin: 0; min-height: 1.4em; font-weight: 600; }
 .l-msg.err { color: #6B0F08; }
 @media (max-width: 760px) { .list-in, .list-form { grid-template-columns: 1fr; } .list-form .l-email { grid-column: auto; } .list { padding: 36px 0; } }
+
+/* ---------- Privacy and terms ---------- */
+.legal-toc { margin: 0 0 22px; padding-left: 1.2em; display: grid; gap: 6px; font-size: .95rem; }
+.legal-toc a { color: var(--blue-ink); }
+.legal .acc-copy h2 { scroll-margin-top: 100px; }
+.legal .acc-copy ul { margin: 0 0 1em; }
+.list-copy a, .form-fine a { color: inherit; font-weight: 700; }

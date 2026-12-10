@@ -20,7 +20,7 @@ window.SC_SITE = {
       ["Required fields on the contact form are marked with an asterisk only.", "Required fields say required in words, and a missing answer is named before anything sends."],
       ["No skip link, so keyboard users tab through the whole menu on every page.", "Skip to content is the first thing on every page, and every button shows where you are."]
     ],
-    scan: "axe-core (WCAG 2.2 AA: wcag2a, wcag2aa, wcag21aa, wcag22aa) found 0 issues on all 8 pages at 1440px and 390px wide, December 10, 2026, with the menu, form errors and this panel open. Then checked by keyboard.",
+    scan: "axe-core (WCAG 2.2 AA: wcag2a, wcag2aa, wcag21aa, wcag22aa) found 0 issues on all 10 pages at 1440px and 390px wide, December 10, 2026, with the menu, form errors and this panel open. Then checked by keyboard.",
     href: "accessibility.html"
   },
 

@@ -127,7 +127,7 @@ def header(fname):
 </header>"""
 
 def footer(fname):
-    pages = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV + [("estimate.html", "Free estimate"), ("clients.html", "Clients: book or pay"), ("accessibility.html", "Accessibility")])
+    pages = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV + [("estimate.html", "Free estimate"), ("clients.html", "Clients: book or pay"), ("accessibility.html", "Accessibility"), ("privacy.html", "Privacy"), ("terms.html", "Terms")])
     return f"""
 <div class="callbar" id="callbar">
   <a class="cb-call" href="tel:{C['tel']}">{PHONE} Call 24/7</a>
@@ -140,7 +140,7 @@ def footer(fname):
       <div class="list-copy">
         <p class="label">Join our list</p>
         <h2 id="list-h">News and offers, now and then.</h2>
-        <p>Openings, seasonal deals and gift cleanings from Mitchie, by email. Leave anytime.</p>
+        <p>Openings, seasonal deals and gift cleanings from Mitchie, by email. Leave anytime. <a href="privacy.html">Privacy</a></p>
       </div>
       <form class="list-form" id="list-form" novalidate>
         <div class="f"><label for="l-first">First name</label><input id="l-first" name="first_name" autocomplete="given-name"></div>
@@ -643,7 +643,7 @@ FORM = f"""<form class="est-form" id="est-form" novalidate>
         </fieldset>
         <div class="f"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" rows="4"></textarea></div>
         <button class="btn btn-gold btn-wide" type="submit">Send my estimate request</button>
-        <p class="form-fine">Your details go only to Mitchie Cleaning, to answer this request.</p>
+        <p class="form-fine">Your details go only to Mitchie Cleaning, to answer this request. <a href="privacy.html">Privacy</a></p>
         <div class="sent" id="sent" tabindex="-1" hidden></div>
       </form>"""
 
@@ -761,6 +761,80 @@ CLIENTS = page_hero("Clients", "Welcome <span class='hi'>back.</span>",
   </section>
   {cta_band("New space to clean?", "Moving, a new office, a gift for someone? Start a free estimate.")}
 </main>"""
+
+def legal_page(title_html, label, sub, ticket, sections, side_h, side_p, slug_note):
+    body = "".join(f'<h2 id="{sid}">{h}</h2>' + "".join(f"<p>{p}</p>" if not p.startswith("<ul>") else p for p in ps) for sid, h, ps in sections)
+    toc = "".join(f'<li><a href="#{sid}">{h}</a></li>' for sid, h, _ in sections)
+    return page_hero(label, title_html, sub, ticket=ticket) + f"""
+<main id="main">
+  <section class="acc legal">
+    <div class="wrap acc-grid">
+      <div class="acc-copy">{body}</div>
+      <aside class="side-card acc-side" aria-labelledby="{slug_note}-side-h">
+        <h2 id="{slug_note}-side-h">On this page</h2>
+        <ol class="legal-toc">{toc}</ol>
+        <h2>{side_h}</h2>
+        <p>{side_p}</p>
+        <p class="acc-contact"><a href="mailto:{C['email']}?subject={label.replace(' ', '%20')}">{C['email']}</a><br><a href="tel:{C['tel']}">{C['phone']}</a><br>{C['address']}</p>
+        <p class="fine">Last updated December 2026. Draft for Mitchie Cleaning LLC to review, ideally with a lawyer, before launch.</p>
+      </aside>
+    </div>
+  </section>
+</main>"""
+
+PRIVACY = legal_page("Your details, <span class='hi'>kept</span> close.", "Privacy",
+    "What this site collects, why, where it goes and how to have it removed. Written plainly, because you're trusting us with your address.",
+    [("Sells your data", "Never"), ("Cookies we set", "None"), ("Ask to delete", "Any time")],
+    [
+      ("p-collect", "What we collect", [
+        "Only what you choose to send us. Nothing is collected just for visiting.",
+        "<ul><li>The estimate form: your name, email, phone, the address to clean, bedrooms and bathrooms, pets, type of space, how often, how you'd like us to reach you, your notes and any photos you add.</li><li>Join our list: your first name, last name and email.</li><li>If you call, text or email us, what you share in that conversation.</li></ul>"]),
+      ("p-use", "How we use it", [
+        "To answer your request, give you a price, schedule your cleaning and get your crew to the right door. If you join our list, to send openings, seasonal deals and gift cleaning news by email.",
+        "We don't sell your information, rent it or share it for anyone else's advertising."]),
+      ("p-where", "Where it goes", [
+        "Estimate requests and list sign-ups are saved in a private Google Sheet that only Mitchie Cleaning can open, and estimate requests are also emailed to us. Photos you add are saved to our Google Drive.",
+        "The site itself is hosted by Cloudflare, which keeps standard visit records, like the date and the page asked for, to run and protect the site."]),
+      ("p-others", "Other companies you may meet here", [
+        "Some parts of the site are run by other companies, and their own privacy policies apply when you use them:",
+        "<ul><li>TikTok, only when you tap play on a video.</li><li>Instagram, Facebook and Google Maps, when you follow a link to them.</li><li>Our booking and payment pages, when you tap Book a cleaning or Pay a balance. Card details go to the payment company and never touch this site.</li><li>Google Fonts, which supplies the typefaces when a page loads.</li></ul>"]),
+      ("p-cookies", "Cookies", [
+        "This site doesn't set cookies or track you from page to page. TikTok's player and our booking and payment pages may set their own once you choose to use them."]),
+      ("p-email", "Emails and texts", [
+        "If you join our list, you can leave any time. Reply to any email and ask, or contact us below. If you ask us to text you about your request, we text about that request only."]),
+      ("p-keep", "How long we keep it", [
+        "Estimate requests are kept while we're working with you and for our business records after that. List sign-ups are kept until you leave the list. Ask us any time to see, correct or delete what we have, and we'll do it."]),
+      ("p-kids", "Children", [
+        "This site is meant for adults booking cleaning. We don't knowingly collect information from children under 13."]),
+      ("p-change", "Changes", [
+        "If this policy changes, the new version goes on this page with a new date."]),
+    ],
+    "Questions or a request?", "Ask to see, correct or delete your information, or leave our list.", "priv")
+
+TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
+    "The ground rules for using this website. Your cleaning itself is agreed with you directly, before any work starts.",
+    [("Prices shown", "Starting prices"), ("Final price", "Before work starts"), ("Governing law", "Pennsylvania")],
+    [
+      ("t-site", "Using this site", [
+        "This site is run by Mitchie Cleaning LLC, 34 Darby Road, Paoli, PA 19301. By using it, you agree to these terms. If you don't agree, please don't use the site."]),
+      ("t-prices", "Prices and estimates", [
+        "Package prices on this site are starting prices for a typical home. Your final price depends on the size and condition of the space, and we set it with you, by photos or a walk-through, before any work begins. A free estimate doesn't commit you to anything."]),
+      ("t-booking", "Booking and payments", [
+        "Book a cleaning and Pay a balance open booking and payment pages run by other companies. Their terms and fees apply there. The details of each cleaning, like the date, what's included and how you'll pay, are agreed between you and Mitchie Cleaning."]),
+      ("t-requests", "Requests and messages", [
+        "Please send true and current details, and only photos you have the right to share. Sending a request or joining our list doesn't create an account or a contract."]),
+      ("t-content", "Our words, photos and logo", [
+        "The Mitchie Cleaning name and logo, and the words, photos and videos on this site, belong to Mitchie Cleaning LLC or are used with permission. Please don't copy them for your own business. Reviews are quoted from Google and Thumbtack."]),
+      ("t-links", "Links to other sites", [
+        "We link to TikTok, Instagram, Facebook, Google and our booking and payment pages. We don't control those sites and aren't responsible for them."]),
+      ("t-asis", "The site as it is", [
+        "We work to keep this site accurate and running, but we can't promise it will always be available or free of mistakes. To the extent the law allows, Mitchie Cleaning isn't liable for losses that come from using the website itself. This doesn't change any rights you have under the law."]),
+      ("t-law", "Governing law", [
+        "These terms are governed by the laws of Pennsylvania."]),
+      ("t-change", "Changes", [
+        "We may update these terms. The new version goes on this page with a new date."]),
+    ],
+    "Questions about these terms?", "Ask us anything here before you book.", "terms")
 
 # ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
 SAME_NEW = {
@@ -881,6 +955,28 @@ SC_PAGE = {
     "fixed": ["Returning clients have no page of their own today. Booking means calling or emailing, and there's no way to pay online"],
     "share": {"note": "New page, so there's no Today preview."}
   },
+  "privacy.html": {
+    "name": "Privacy", "path": "/privacy",
+    "glance": [G("Privacy policy", {"t": "None", "c": "bad", "s": "Though the site collects addresses and photos"}, {"t": "This page", "c": "good"}), G("Pop-up consent wording", {"t": "Texts from Square and partners", "c": "warn", "s": "On the Join Our List pop-up"}, {"t": "Email from Mitchie only", "c": "good"}), H1(), TEL()],
+    "same": ["Your contact details", "Your email list, now with a clear way to leave"],
+    "added": ["A plain-language privacy policy, linked from every footer, the estimate form and the list sign-up", "What's collected, where it goes, who else is involved, cookies, emails and texts, how long it's kept, and how to have it removed", "Written only around what this build actually does"],
+    "how": "This page is written into the site. It matches how the build handles information: requests and sign-ups go to your private Inbox sheet, the site sets no cookies, and TikTok only loads when someone taps play.",
+    "update": "If you add a new tool, like a booking app or analytics, send me a note and I'll update this page so it stays true.",
+    "review": ["How long you'd like to keep estimate requests", "Whether you text clients beyond their own request", "Have a lawyer read it before launch, especially if you start collecting more"],
+    "fixed": ["No privacy policy, while the contact form asks for a home address and the pop-up asks people to agree to texts from Square and its partners"],
+    "share": {"note": "New page, so there's no Today preview."}
+  },
+  "terms.html": {
+    "name": "Terms", "path": "/terms",
+    "glance": [G("Website terms", {"t": "None", "c": "bad"}, {"t": "This page", "c": "good"}), G("Prices explained as starting prices", {"t": "Price range shown as $499.00 - $1,999.00", "c": "warn", "s": "Next to Add to Cart"}, {"t": "Yes, with how the final price is set", "c": "good"}), H1(), TEL()],
+    "same": ["Your address and contact details", "Starting prices and a final price set before work, as your packages say today"],
+    "added": ["Plain-language website terms, linked from every footer", "Prices and estimates, booking and payment pages, your words and photos, links, and Pennsylvania law"],
+    "how": "This page is written into the site. It covers the website only. The terms of each cleaning stay between you and your client, agreed before work starts.",
+    "update": "Send me any change and I'll update it. If you'd like service terms on the site too, like cancellations or damage, send yours and I'll add them in the same plain style.",
+    "review": ["Do you have service terms you give clients today, like cancellations, deposits or damage", "Have a lawyer read it before launch"],
+    "fixed": ["No terms on the site today"],
+    "share": {"note": "New page, so there's no Today preview."}
+  },
   "accessibility.html": {
     "name": "Accessibility", "path": "/accessibility",
     "glance": [G("Accessibility statement", {"t": "None", "c": "bad"}, {"t": "This page", "c": "good"}), H1(), TEL()],
@@ -911,6 +1007,8 @@ PAGES = {
     "about.html": ("About", "Nasaa Henderson's family-run cleaning company, established in 2019 in honor of Shaheed Henderson.", ABOUT),
     "estimate.html": ("Free estimate", "Request a free cleaning estimate for your home or business. An answer within 24 hours.", ESTIMATE),
     "clients.html": ("Clients", "Book your next Mitchie cleaning or pay a balance in a couple of taps. Cash or PayPal. Questions? Call 24/7.", CLIENTS),
+    "privacy.html": ("Privacy", "What the Mitchie Cleaning site collects, why, where it goes and how to have it removed. We never sell your information.", PRIVACY),
+    "terms.html": ("Terms", "The terms for using the Mitchie Cleaning website: starting prices, booking and payment pages, our photos and logo, and Pennsylvania law.", TERMS),
     "accessibility.html": ("Accessibility", "How the Mitchie Cleaning site is built to work for everyone, and who to contact if something doesn't.", ACCESS),
 }
 
