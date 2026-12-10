@@ -715,7 +715,7 @@ p, li { text-wrap: pretty; }
 .ribbon .spark { fill: var(--navy); }
 
 /* Four doors cut at the angles of her logo's towers. Side by side they make the mark. */
-.towers { grid-column: 1 / -1; grid-row: 2; position: relative; list-style: none; margin: 36px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: 156px; }
+.towers { grid-column: 1 / -1; grid-row: 2; position: relative; list-style: none; margin: 36px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: 168px; }
 .towers::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 8px; background: var(--blue); }
 .towers::before { content: ""; position: absolute; left: 50%; top: -18px; width: 36px; height: 36px; margin-left: -18px; z-index: 3; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .3)); }
 .tw a { position: relative; display: block; height: 100%; text-decoration: none; }
@@ -727,14 +727,14 @@ p, li { text-wrap: pretty; }
 .tw a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .tw-k { font: 600 .7rem/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: #6E4A00; margin-bottom: 4px; }
 .tw:nth-child(n+3) .tw-k { color: var(--gold); }
-.tw-t { font: 700 1.6rem/1.05 var(--serif); font-stretch: 112%; letter-spacing: -.01em; }
+.tw-t { font: 700 1.5rem/1.05 var(--serif); font-stretch: 112%; letter-spacing: -.01em; }
 .tw-s { font-size: .9rem; color: #3A455B; }
 .tw-short { display: none; }
 .tw:nth-child(n+3) .tw-s { color: var(--mist); }
-.tw1 { --cp: polygon(0 12px, 100% 38px, 100% 100%, 0 100%); --band: polygon(0 12px, 100% 38px, 100% 43px, 0 17px); }
-.tw2 { --cp: polygon(0 20px, 100% 0, 100% 100%, 0 100%); --band: polygon(0 20px, 100% 0, 100% 5px, 0 25px); }
-.tw3 { --cp: polygon(0 0, 100% 20px, 100% 100%, 0 100%); --band: polygon(0 0, 100% 20px, 100% 25px, 0 5px); }
-.tw4 { --cp: polygon(0 38px, 100% 12px, 100% 100%, 0 100%); --band: polygon(0 38px, 100% 12px, 100% 17px, 0 43px); }
+.tw1 { --cp: polygon(0 17px, 100% 43px, 100% 100%, 0 100%); --band: polygon(0 12px, 100% 38px, 100% 43px, 0 17px); }
+.tw2 { --cp: polygon(0 25px, 100% 5px, 100% 100%, 0 100%); --band: polygon(0 20px, 100% 0, 100% 5px, 0 25px); }
+.tw3 { --cp: polygon(0 5px, 100% 25px, 100% 100%, 0 100%); --band: polygon(0 0, 100% 20px, 100% 25px, 0 5px); }
+.tw4 { --cp: polygon(0 43px, 100% 17px, 100% 100%, 0 100%); --band: polygon(0 38px, 100% 12px, 100% 17px, 0 43px); }
 
 /* ---------- The Mitchie Standard: a work order, checked and stamped ---------- */
 .std-ticket { max-width: 470px; width: 100%; justify-self: center; transform: rotate(-1.2deg); }
@@ -826,10 +826,10 @@ p, li { text-wrap: pretty; }
   .tw-t { font-size: .98rem; font-stretch: 100%; }
   .tw-k { font-size: .55rem; letter-spacing: .12em; }
   .tw-s { display: none; }
-  .tw1 { --cp: polygon(0 8px, 100% 26px, 100% 100%, 0 100%); --band: polygon(0 8px, 100% 26px, 100% 31px, 0 13px); }
-  .tw2 { --cp: polygon(0 14px, 100% 0, 100% 100%, 0 100%); --band: polygon(0 14px, 100% 0, 100% 5px, 0 19px); }
-  .tw3 { --cp: polygon(0 0, 100% 14px, 100% 100%, 0 100%); --band: polygon(0 0, 100% 14px, 100% 19px, 0 5px); }
-  .tw4 { --cp: polygon(0 26px, 100% 8px, 100% 100%, 0 100%); --band: polygon(0 26px, 100% 8px, 100% 13px, 0 31px); }
+  .tw1 { --cp: polygon(0 13px, 100% 31px, 100% 100%, 0 100%); --band: polygon(0 8px, 100% 26px, 100% 31px, 0 13px); }
+  .tw2 { --cp: polygon(0 19px, 100% 5px, 100% 100%, 0 100%); --band: polygon(0 14px, 100% 0, 100% 5px, 0 19px); }
+  .tw3 { --cp: polygon(0 5px, 100% 19px, 100% 100%, 0 100%); --band: polygon(0 0, 100% 14px, 100% 19px, 0 5px); }
+  .tw4 { --cp: polygon(0 31px, 100% 13px, 100% 100%, 0 100%); --band: polygon(0 26px, 100% 8px, 100% 13px, 0 31px); }
   .ph-ticket { display: none; }
   .ph-img .ph-grid { grid-template-columns: 1fr; }
   .std-cert { right: 8px; bottom: -56px; width: 104px; }
