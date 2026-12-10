@@ -5,7 +5,7 @@ window.SC_SITE = {
   domain: "mitchiecleaning.com",
   // the panel wears Mitchie's colors: navy and gold from the towers, blue from the ring. Every pair checked for AA.
   theme: { accent: "#0A63A8", dark: "#0E1B33", ink: "#0E1B33", surface: "#FFFFFF", muted: "#4A5468", tint: "#F1EDE4",
-    pill: "#F5B800", pillInk: "#0E1B33", dot: "#0E1B33", onDarkAccent: "#F5B800", onDarkMuted: "#C9D3E3" },
+    pill: "#0E1B33", pillInk: "#FFFFFF", dot: "#F5B800", onDarkAccent: "#F5B800", onDarkMuted: "#C9D3E3" },
   oldHost: "mitchiecleaning.com",
   kind: "concept",
   checked: "Live details come from mitchiecleaning.com, your Google listing, Thumbtack, Instagram and TikTok, checked December 10, 2026. Today numbers were measured on mitchiecleaning.com that day.",

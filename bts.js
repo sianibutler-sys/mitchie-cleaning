@@ -11,10 +11,10 @@
   const domain = site.domain || location.host;
 
   const css = `
-.sc-pill{position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:7px 18px 7px 8px;border:0;border-radius:999px;background:var(--sc-pill);color:var(--sc-pill-ink);font:600 .74rem/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .25s ease}
+.sc-pill{position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 6px 6px 14px;border:0;border-radius:999px;background:#fff;color:var(--sc-ink);cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .25s ease}
 .sc-pill:hover{transform:translateY(-2px)}
-.sc-pill img{height:24px;width:auto;display:block}
-.sc-pill .sc-dot{width:8px;height:8px;border-radius:50%;background:var(--sc-dot);box-shadow:0 0 0 4px rgba(0,0,0,.12)}
+.sc-pill img{height:32px;width:auto;display:block}
+.sc-pill .sc-txt{display:inline-flex;align-items:center;min-height:40px;padding:0 1.05em;border-radius:999px;background:var(--sc-pill);color:var(--sc-pill-ink);font:700 .95rem/1 "Barlow",system-ui,sans-serif;white-space:nowrap}
 .sc-pill:focus-visible,.sc-panel :focus-visible{outline:3px solid var(--sc-accent);outline-offset:3px}
 .sc-panel{position:fixed;left:16px;bottom:76px;z-index:9001;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:var(--sc-surface);color:var(--sc-ink);border-radius:20px;padding:22px 22px 18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);font:16px/1.55 "Barlow",system-ui,sans-serif;opacity:0;transform:translateY(12px) scale(.97);visibility:hidden;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s}
 .sc-panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -90,7 +90,7 @@
 .sc-cmp .ic{display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;font:700 .7rem/18px sans-serif;text-align:center;vertical-align:1px}.sc-cmp .ic.y{background:#dff3dd;color:#146810}.sc-cmp .ic.n{background:#fde3df;color:#9b1c14}.sc-cmp .ic.m{background:#fff1c9;color:#5c4300}
 .sc-cmp tfoot td,.sc-cmp tfoot th{font-weight:700;border-top:2px solid rgba(28,10,32,.18);border-bottom:0}
 @media (max-width:640px){.sc-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sc-cmp tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid rgba(28,10,32,.1)}.sc-cmp th[scope=row]{grid-column:1/-1;padding:0;border:0}.sc-cmp td{padding:6px 8px;border:0;border-radius:8px;background:#fff}.sc-cmp td::before{content:attr(data-col);display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc-muted);margin-bottom:2px}.sc-cmp td.you{background:var(--sc-tint)}}
-@media (max-width:640px){.sc-tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}.sc-pill{left:12px;bottom:12px;padding:7px 8px}.sc-pill .sc-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sc-panel{left:8px;right:8px;width:auto;bottom:70px;max-height:calc(100vh - 90px)}.sc-who{grid-template-columns:1fr}}
+@media (max-width:640px){.sc-tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}.sc-pill{left:12px;bottom:12px;padding:6px 10px}.sc-pill img{height:26px}.sc-pill .sc-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sc-panel{left:8px;right:8px;width:auto;bottom:70px;max-height:calc(100vh - 90px)}.sc-who{grid-template-columns:1fr}}
 .sc-pill.sc-away{transform:translateY(160%);opacity:0;pointer-events:none}
 .sc-pill{transition:transform .3s ease,opacity .3s ease}
 @media (prefers-reduced-motion:reduce){.sc-pill,.sc-panel,.sc-tab::after{transition:none}}`;
@@ -239,7 +239,7 @@
   const pill = document.createElement("button");
   pill.type = "button"; pill.className = "sc-pill"; pill.id = "scPill";
   pill.setAttribute("aria-expanded", "false"); pill.setAttribute("aria-controls", "scPanel"); pill.setAttribute("aria-label", "Behind the scenes, by Siani Creates");
-  pill.innerHTML = `<img src="${esc(logo)}" alt=""><span class="sc-txt">Behind the scenes</span><span class="sc-dot" aria-hidden="true"></span>`;
+  pill.innerHTML = `<img src="${esc(logo)}" alt=""><span class="sc-txt">Behind the scenes</span>`;
   const panel = document.createElement("aside");
   panel.className = "sc-panel"; panel.id = "scPanel"; panel.setAttribute("aria-labelledby", "scH");
   panel.innerHTML = `<button class="sc-wbtn" type="button" id="scWide" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Expand</span></button><button class="sc-x" type="button" aria-label="Close behind the scenes">×</button>
