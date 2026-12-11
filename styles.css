@@ -613,6 +613,11 @@ em { font-style: italic; }
 /* ---------- Refinements ---------- */
 h1, h2, h3, .ad-t, .door-t, .sc-name, .qt p { text-wrap: balance; }
 p, li { text-wrap: pretty; }
+/* No one-word last lines. Short text balances its lines, longer text wraps so the last line carries at least two words */
+td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, .gc-k, .gt-cap b, .who-list, .fine, .figures span, .btn, .tw-t, #scH, .sc-panel h3, .sc-panel h4 { text-wrap: balance; }
+.sc-panel p, .sc-panel li, .sc-panel td { text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.nw.nw-off { white-space: normal; }
 .sc-price, .figures b, .menu b, .seal b, .hero-rate b, .st-n, .big-tel { font-variant-numeric: lining-nums; }
 
 
@@ -928,6 +933,7 @@ p, li { text-wrap: pretty; }
 .cmp-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(14, 27, 51, .08); }
 .cmp { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 760px; }
 .cmp th, .cmp td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp th[scope=row] { hyphens: auto; overflow-wrap: break-word; }
 .cmp thead th { font: 400 1.5rem/1 var(--display); text-transform: uppercase; color: var(--navy); border-bottom: 2px solid var(--navy); vertical-align: bottom; }
 .cmp thead th small { display: block; margin-top: 6px; font: 600 .66rem/1 var(--mono); letter-spacing: .06em; color: #6E4A00; }
 .cmp tbody th { font-weight: 700; width: 22%; background: #FBFAF7; }

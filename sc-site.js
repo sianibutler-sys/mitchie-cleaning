@@ -58,7 +58,7 @@ window.SC_SITE = {
       ]
     },
     mid: [
-      { h: "What stays the same", cls: "sc-same", items: ["Your phone number and service@mitchiecleaning.com", "Your email list sign-up, minus the pop-up", "Your Instagram, TikTok and Facebook", "Your Google listing and its 190 reviews", "How you take payment, cash or PayPal or whatever you use", "Your domain, mitchiecleaning.com"] },
+      { h: "What stays the same", cls: "sc-same", items: ["Your email, service@mitchiecleaning.com, and your phone number", "Your email list sign-up, minus the pop-up", "Your Instagram, TikTok and Facebook", "Your Google listing and its 190 reviews", "How you take payment, cash or PayPal or whatever you use", "Your domain, mitchiecleaning.com"] },
       { h: "What you stop doing", cls: "sc-new", items: ["Answering how much over and over. Starting prices are on the page", "Asking the same first questions on every call. The form already did", "Fixing layouts in a page builder", "Paying for a site plan every year"] }
     ],
     costs: {

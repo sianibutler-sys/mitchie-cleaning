@@ -367,6 +367,43 @@
     lf.reset();
   });
 
+  /* ---------- No one-word last lines, in every browser ----------
+     Binds the last two words of a short-ending block so they wrap together.
+     Screen readers read the same words; the pair stays short so the page still reflows at 320px. */
+  {
+    const SEL = "p, li, td, th, summary, figcaption, dd, label, blockquote, h1, h2, h3, h4, small, .gc-t, .gc-k, .gt-cap b, .sc-note, .who-list, .sc-good, .sc-warn, .sc-bad, .figures span, .btn, .tw-t, .tw-long";
+    const bind = (root) => {
+      root.querySelectorAll(SEL).forEach((el) => {
+        if (el.dataset.nw || el.closest(".hp, .visually-hidden, .rb-track")) return;
+        el.dataset.nw = "1";
+        let t = el.lastChild;
+        while (t && t.nodeType === 3 && !t.textContent.trim()) t = t.previousSibling;
+        if (!t || t.nodeType !== 3) return;
+        const m = t.textContent.match(/(\S+)(\s+)(\S+)(\s*)$/);
+        if (!m || (m[1] + m[3]).length > 22 || el.textContent.trim().split(/\s+/).length < 3) return;
+        const tail = t.splitText(m.index);
+        const span = document.createElement("span");
+        span.className = "nw";
+        span.textContent = m[1] + " " + m[3];
+        tail.replaceWith(span, m[4] || "");
+      });
+    };
+    /* If a pair is wider than its box (a narrow table cell, say), let it wrap so nothing spills past the edge */
+    const fit = () => document.querySelectorAll(".nw").forEach((s) => {
+      s.classList.remove("nw-off");
+      const box = s.parentElement, cs = getComputedStyle(box);
+      const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const edge = box.getBoundingClientRect().right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+      if ((room > 0 && s.offsetWidth > room) || (s.offsetWidth && s.getBoundingClientRect().right > edge + 1)) s.classList.add("nw-off");
+    });
+    const run = () => { bind(document); fit(); };
+    run();
+    let q, rq;
+    new MutationObserver(() => { clearTimeout(q); q = setTimeout(run, 120); }).observe(document.body, { childList: true, subtree: true });
+    addEventListener("resize", () => { clearTimeout(rq); rq = setTimeout(fit, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+
   /* ---------- Returning clients land on their card ---------- */
   if (location.hash === "#client" && $("#client")) setTimeout(() => $("#client").focus({ preventScroll: false }), 60);
 
