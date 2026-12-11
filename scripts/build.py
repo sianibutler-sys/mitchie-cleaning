@@ -564,7 +564,7 @@ BUSINESS = page_hero("Business cleaning", "Your business, on your <span class='h
   <section class="how" aria-labelledby="bhow-h">
     <div class="wrap">
       <h2 id="bhow-h" class="sec-h">How it works.</h2>
-      {steps([("Book a walk-through", "Pick a time that suits your building, during business hours or after close."), ("Get your quote", "Nasaa scopes every room and every need, then prices the work. Commercial clients get a discount."), ("Start on your schedule", "Daily, weekly or one time. The same trained crew, day or night.")])}
+      {steps([("Book a walk-through", "Pick a time that suits your building, during business hours or after close."), ("Get your quote", "Nasaa scopes every room and every need, then prices the work. Commercial clients get a discount for repeat scheduling."), ("Start on your schedule", "Daily, weekly or one time. The same trained crew, day or night.")])}
     </div>
   </section>
 
@@ -933,7 +933,7 @@ TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
 SAME_NEW = {
     "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
     "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
-    "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your commercial discount", "Book a free walk-through, which opens the form set to business"],
+    "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your discount for commercial clients who schedule repeat cleanings", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
     "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting request form of its own, with questions made for someone starting a cleaning business"],
     "estimate.html": ["The form changes its questions for homes or businesses", "Arrives already filled in from whichever package or button sent you", "Every field checked on the page and again in your Inbox, with a plain note on what to fix", "Bedrooms, bathrooms, type of space and how often chosen from lists, so every request is complete and comparable", "Photos with the request, up to 6, shrunk on the phone so they send fast", "What happens next, in three steps", "A link for returning clients to book or pay"],
@@ -990,7 +990,7 @@ SC_PAGE = {
     "added": SAME_NEW["business.html"],
     "how": "The service groups are read from the Services tab, so a new kind of space shows up here as one new row. Book a free walk-through opens the estimate form already set to business.",
     "update": UPD("Services tab. Uncheck a row to hide it without deleting it"),
-    "review": ["The full wording of the two Thumbtack office reviews", "How you'd like to describe your commercial discount", "Any building clients happy to be named"],
+    "review": ["The full wording of the two Thumbtack office reviews", "Any building clients happy to be named"],
     "fixed": ["24 services in one all-caps list, homes and businesses mixed together", "The contact form asks a building manager how many bedrooms they have"],
     "share": {"old": OLD_HOME, "note": "Your business services live on your home page today, so this preview uses the home page's details."}
   },
