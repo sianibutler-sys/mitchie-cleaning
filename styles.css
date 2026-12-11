@@ -739,6 +739,7 @@ p, li { text-wrap: pretty; }
 /* ---------- The Mitchie Standard: a work order, checked and stamped ---------- */
 .std-ticket { max-width: 470px; width: 100%; justify-self: center; transform: rotate(-1.2deg); }
 /* The seal */
+.hero-cert-m { display: none; }
 .cert { position: absolute; display: block; height: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); pointer-events: none; }
 .hero-cert { left: 9%; top: 47%; width: clamp(130px, 13vw, 200px); transform: rotate(-10deg); animation: stampin .45s 1.75s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 .std-cert { right: -54px; bottom: -84px; width: 150px; transform: rotate(12deg); z-index: 2; }
@@ -808,13 +809,17 @@ p, li { text-wrap: pretty; }
   .streak { display: none; }
   @keyframes fogwipe-m { from { clip-path: inset(0 0 0 0); } }
   @keyframes bladewipe-m { from { bottom: 0; } }
-  .hero-cert { left: auto; right: 5%; top: auto; bottom: 10%; width: clamp(108px, 22vw, 170px); }
+  /* on narrow screens the seal moves up into the open fog beside the headline, and the photo below stays clear */
+  .wipe .hero-cert { display: none; }
+  .hero-cert-m { display: block; position: absolute; right: 0; top: 40px; width: 180px; transform: rotate(-10deg); animation: stampin .45s 1.75s cubic-bezier(.3, 1.5, .5, 1) backwards; }
   .tw-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tw-short { display: inline; }
   .tw-s { display: none; }
 }
 @media (max-width: 760px) {
   .hero-in { width: min(var(--wrap), 100% - 28px); }
+  .hero-cta { flex-wrap: nowrap; align-items: flex-end; }
+  .hero-cert-m { position: relative; right: auto; top: auto; flex: none; margin: calc(-1 * clamp(70px, 18vw, 150px)) 0 0 auto; width: clamp(112px, 27vw, 190px); }
   .wo { font-size: .7rem; gap: 8px 10px; margin-bottom: 14px; }
   .checks, .hero-cta .btn { display: none; }
   .hero-cta { margin-top: 10px; }

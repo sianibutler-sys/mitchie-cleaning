@@ -319,6 +319,7 @@ HOME = f"""
           <a class="btn btn-navy" href="estimate.html">Get a free estimate</a>
           <a class="btn btn-line" href="tel:{C['tel']}">{C['phone']}</a>
           <a class="rate" href="{R['url']}" target="_blank" rel="noopener"><b>{R['score']}</b><span><i aria-hidden="true">★★★★★</i><br>{R['count']} Google reviews</span></a>
+          {cert("herom", "hero-cert-m")}
         </div>
       </div>
       <div class="hero-ticket ticket" aria-label="At a glance">
