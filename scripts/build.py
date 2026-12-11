@@ -395,7 +395,7 @@ HOME = f"""
       <div class="gift-copy">
         <p class="label">The gift that does the dishes</p>
         <h2 id="gift-h">Give someone a deep clean.</h2>
-        <p>A new mom, a parent who does it all, a friend in a new home. You can gift a Mitchie deep clean, and the crew takes it from there.</p>
+        <p>New parents, a friend in a new home, someone who does it all. You can gift a Mitchie deep clean, and the crew takes it from there.</p>
         <a class="btn btn-gold" href="estimate.html?gift=1">Ask about a gift</a>
       </div>
     </div>
