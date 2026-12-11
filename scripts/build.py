@@ -485,7 +485,7 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
       <div>
         <h2 id="ex-h" class="sec-h sm">Add-ons</h2>
         <ul class="menu" id="addons-list">{"".join(f'<li><span>{e(a["name"])}{f" <small>({e(a[chr(110)+chr(111)+chr(116)+chr(101)])})</small>" if a.get("note") else ""}</span><i aria-hidden="true"></i><b>{money(a["price"])}</b></li>' for a in D['addons'])}</ul>
-        <p class="fine">Booking more than one cleaning? Ask about a discount.</p>
+        <p class="fine">Home clients get a discount for repeat scheduling.</p>
       </div>
       <div>
         <h2 class="sec-h sm">Also for homes</h2>
@@ -525,7 +525,7 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
         <details><summary>What products do you use?</summary><p>Green cleaning products, and the crew is trained in green cleaning.</p></details>
         <details><summary>How soon can you come?</summary><p>Mitchie Cleaning is open 24/7 with emergency service. One client called and had the crew there the next morning.</p></details>
         <details><summary>Where do you work?</summary><p>{", ".join(D['area'][:-1])} and {D['area'][-1]}.</p></details>
-        <details><summary>How do I pay?</summary><p>Cash or PayPal. Ask about a discount when you book more than one cleaning.</p></details>
+        <details><summary>How do I pay?</summary><p>Cash or PayPal. Book on a repeat schedule and you get a discount.</p></details>
         <details><summary>Can I give a cleaning as a gift?</summary><p>Yes. <a href="estimate.html?gift=1">Ask about a gift</a> and tell us who it's for.</p></details>
       </div>
     </div>
@@ -846,7 +846,7 @@ CLIENTS = page_hero("Clients", "Welcome <span class='hi'>back.</span>",
         <details><summary>How can I pay?</summary><p>Cash or PayPal. Tap Pay a balance for PayPal, or pay your crew in cash on the day.</p></details>
         <details><summary>Is paying online safe?</summary><p>Yes. Pay a balance opens the payment company's own secure checkout. Your card number goes to them, never to this site.</p></details>
         <details><summary>Can I change or move a cleaning?</summary><p>Call or text <a href="tel:{C['tel']}">{C['phone']}</a> and we'll find a new time. We're open 24/7.</p></details>
-        <details><summary>Can I set up regular cleanings?</summary><p>Yes. Ask about a standing schedule, weekly or every other week. Booking more than one cleaning? Ask about a discount.</p></details>
+        <details><summary>Can I set up regular cleanings?</summary><p>Yes. Set a standing schedule, weekly or every other week. Clients get a discount for repeat scheduling.</p></details>
         <details><summary>I'm a business client. Where do invoices go?</summary><p>Pay a balance takes invoice payments too. For a standing commercial schedule, ask about recurring invoices.</p></details>
         <details><summary>Something wasn't right after my cleaning.</summary><p>Call <a href="tel:{C['tel']}">{C['phone']}</a> and tell us what you saw. Spotless the very first time is the standard, and we'll make it right.</p></details>
       </div>
@@ -932,7 +932,7 @@ TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
 # ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
 SAME_NEW = {
     "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
-    "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
+    "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "Your discount for repeat scheduling, worded the same as on the Businesses page and placed under the packages"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your discount for commercial clients who schedule repeat cleanings", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
     "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting request form of its own, with questions made for someone starting a cleaning business"],
@@ -977,7 +977,7 @@ SC_PAGE = {
     "added": SAME_NEW["homes.html"],
     "how": "Each package card is read from the Packages tab when the page opens: name, starting price, what's included and which one carries the Preferred flag. Add-ons come from their own tab. If the sheet can't be reached, the page shows the last prices built into it, so it never goes blank.",
     "update": UPD("Packages tab for a price or what's included, or the Add-ons tab"),
-    "review": ["Final starting prices for all four packages", "How much the multi-booking discount is, or keep it as ask us", "Does Maintenance still need a deep clean first, as your current page says"],
+    "review": ["Final starting prices for all four packages", "How much the discount for repeat scheduling is, for homes and businesses, or keep the amount off the site", "Does Maintenance still need a deep clean first, as your current page says"],
     "fixed": ["Packages live under a page called Product, at a store address", "Add to Cart for an item marked unavailable", "Maintenance is missing from the package menu", "Each package says it suits a small, medium or large business. Here, homes get packages and businesses get a walk-through", "Vacuuming is spelled Vaccuming"],
     "share": {"old": OLD_PRODUCT, "note": "Today this page shares a run-on list of rooms as its description, with no spaces between the words."}
   },
@@ -1041,7 +1041,7 @@ SC_PAGE = {
       G("Book again", {"t": "Call or email", "s": "Your product page says CALL OR EMAIL TO BOOK"}, {"t": "One button", "s": "Opens your booking page", "c": "good"}),
       G("Pay a balance", {"t": "No way online", "c": "warn"}, {"t": "One button", "s": "Opens your payment page", "c": "good"}), TEL()],
     "sameLabel": "Same as how you work today",
-    "same": ["Cash or PayPal, as your Thumbtack profile lists", "Your number for changes, any hour", "Ask about a discount when booking more than one cleaning"],
+    "same": ["Cash or PayPal, as your Thumbtack profile lists", "Your number for changes, any hour", "Your discount for repeat scheduling"],
     "added": ["A page for your regulars, behind the I'm already a client door on every page", "Book a cleaning and Pay a balance, each one tap", "How it works in three steps, for clients who haven't booked online before", "Answers about paying safely, moving a cleaning, standing schedules and invoices"],
     "how": "Both buttons read their address from the Links tab. Book a cleaning opens your booking page and Pay a balance opens your payment page, on whatever tools you use. Until a link is set, the button shows a short note instead, which only you'll ever see.",
     "update": UPD("Links tab: paste your booking link and your payment link once", "Every Book and Pay button on the site uses them from then on."),
