@@ -229,8 +229,9 @@
         const mk = $(".sc-mark") ? $(".sc-mark").outerHTML : "", sp = $(".sc-list .spark") ? $(".sc-list .spark").outerHTML : "";
         $("#pk-grid").innerHTML = rows.map((r) => {
           const id = r[0].toLowerCase().replace(/[^a-z]+/g, "-");
-          return `<article class="sc${r[5] ? " sc-pref" : ""}" data-pkg="${id}"><div class="sc-in"><p class="sc-top">${mk}${r[5] ? `<span class="sc-flag">${esc(r[5])}</span>` : ""}</p><h3 class="sc-name">${esc(r[0])}</h3><p class="sc-price"><small>from</small>$${(+r[1].replace(/[^\d.]/g, "")).toLocaleString()}</p><p class="sc-line">${esc(r[2])}</p><p class="sc-rooms">${esc(r[3])}</p><ul class="sc-list">${r[4].split(/\n/).filter(Boolean).map((x) => `<li>${sp}${esc(x)}</li>`).join("")}</ul><a class="btn ${r[5] ? "btn-gold" : "btn-line"} sc-cta" href="estimate.html?package=${id}">Request ${esc(r[0])}</a></div></article>`;
+          return `<article class="sc${r[5] ? " sc-pref" : ""}" data-pkg="${id}" id="pkg-${id}"><div class="sc-in"><p class="sc-top">${mk}${r[5] ? `<span class="sc-flag">${esc(r[5])}</span>` : ""}</p><h3 class="sc-name">${esc(r[0])}</h3><p class="sc-price"><small>from</small>$${(+r[1].replace(/[^\d.]/g, "")).toLocaleString()}</p><p class="sc-line">${esc(r[2])}</p><p class="sc-rooms">${esc(r[3])}</p><details class="sc-more"${r[5] ? " data-keep" : ""} open><summary>What's included</summary><ul class="sc-list">${r[4].split(/\n/).filter(Boolean).map((x) => `<li>${sp}${esc(x)}</li>`).join("")}</ul></details><a class="btn ${r[5] ? "btn-gold" : "btn-line"} sc-cta" href="estimate.html?package=${id}">Request ${esc(r[0])}</a></div></article>`;
         }).join("");
+        syncMore();
       }).catch(() => {});
   }
 
@@ -280,6 +281,24 @@
       t.split(/\r?\n/).forEach((l) => { const [k, v] = l.split(",").map((c) => c.replace(/^"|"$/g, "").trim()); if (/^book/i.test(k) && okUrl(v)) LINKS.book = v; if (/^pay/i.test(k) && okUrl(v)) LINKS.pay = v; });
       wireLinks();
     }).catch(() => {});
+  }
+
+  /* ---------- Packages: what's included stays open on desktop; on phones only the Preferred package starts open ---------- */
+  const mqWide = matchMedia("(min-width: 861px)");
+  const syncMore = () => $$(".sc-more").forEach((d) => { d.open = mqWide.matches || d.hasAttribute("data-keep"); });
+  syncMore(); (mqWide.addEventListener ? mqWide.addEventListener("change", syncMore) : mqWide.addListener(syncMore));
+
+  /* ---------- Compare packages: all four on desktop, any two on a phone ---------- */
+  const cmpA = $("#cmp-a"), cmpB = $("#cmp-b"), cmpT = $("#cmp-table");
+  if (cmpA && cmpB && cmpT) {
+    let lastA = cmpA.value, lastB = cmpB.value;
+    const showCols = (e) => {
+      // picking the same package twice swaps the other picker, so there are always two to compare
+      if (cmpA.value === cmpB.value) { if (e && e.target === cmpA) cmpB.value = lastA; else cmpA.value = lastB; }
+      lastA = cmpA.value; lastB = cmpB.value;
+      $$("[data-col]", cmpT).forEach((c) => c.classList.toggle("off", c.dataset.col !== cmpA.value && c.dataset.col !== cmpB.value));
+    };
+    cmpA.addEventListener("change", showCols); cmpB.addEventListener("change", showCols); showCols();
   }
 
   /* ---------- Before and after slide on narrow screens: arrows, swipe on the caption, a count ---------- */

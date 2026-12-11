@@ -889,3 +889,57 @@ p, li { text-wrap: pretty; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .row-city { grid-template-columns: 2fr 1fr; }
 @media (max-width: 560px) { .row-city { grid-template-columns: 1fr; } }
+
+/* ---------- Packages on phones: a price row, shorter cards, what's included one tap away ---------- */
+.pk-chips { display: none; }
+.sc-more summary { list-style: none; }
+.sc-more summary::-webkit-details-marker { display: none; }
+@media (min-width: 861px) { .sc-more summary { display: none; } }
+@media (max-width: 860px) {
+  .pk-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: -8px 0 26px; }
+  .pk-chips a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 48px; padding: 10px 14px; background: #fff; border: 1.5px solid var(--navy); color: var(--navy); text-decoration: none; }
+  .pk-chips span { font: 600 .74rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .pk-chips b { font: 400 1.25rem/1 var(--display); }
+  .pk-chips .chip-cmp { grid-column: 1 / -1; background: var(--navy); color: #fff; justify-content: center; gap: 12px; }
+  .pk-chips .chip-cmp b { color: var(--gold); }
+  .pk-chips a:focus-visible { outline-offset: 2px; }
+  .sc { scroll-margin-top: 90px; }
+  .sc-more { margin: 0 0 18px; flex: 1; }
+  .sc-more summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 2px; border-top: 1.5px dashed currentColor; border-bottom: 1.5px dashed currentColor; font: 600 .82rem/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
+  .sc-more summary::after { content: "+"; font: 400 1.4rem/1 var(--sans); }
+  .sc-more[open] summary::after { content: "–"; }
+  .sc-more[open] summary { margin-bottom: 4px; }
+  .sc-more .sc-list { margin-bottom: 0; }
+  .sc-in { padding-bottom: 20px; }
+}
+.sc-in { display: flex; flex-direction: column; }
+.sc-more:not([open]) + .sc-cta { margin-top: auto; }
+
+/* ---------- Compare packages ---------- */
+.cmp-sec { padding: 30px 0 80px; scroll-margin-top: 80px; }
+.cmp-pick { display: none; }
+.cmp-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(14, 27, 51, .08); }
+.cmp { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 760px; }
+.cmp th, .cmp td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp thead th { font: 400 1.5rem/1 var(--display); text-transform: uppercase; color: var(--navy); border-bottom: 2px solid var(--navy); vertical-align: bottom; }
+.cmp thead th small { display: block; margin-top: 6px; font: 600 .66rem/1 var(--mono); letter-spacing: .06em; color: #6E4A00; }
+.cmp tbody th { font-weight: 700; width: 22%; background: #FBFAF7; }
+.cmp tbody tr:first-child td { font: 400 1.6rem/1 var(--display); }
+.cmp td.pref, .cmp th.pref { background: #FFF6D6; }
+.cmp .ck { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--navy); background: var(--gold); color: var(--navy); font: 700 13px/1 var(--sans); }
+.cmp .no { color: #6B7385; }
+.cmp tfoot td, .cmp tfoot th { border-bottom: 0; padding-top: 16px; padding-bottom: 16px; }
+.cmp-link { color: var(--blue-ink); font-weight: 700; }
+@media (max-width: 860px) {
+  .cmp-sec { padding: 10px 0 60px; }
+  .cmp-pick { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+  .cmp-pick label { font: 600 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .cmp-pick select { min-height: 48px; padding: 0 12px; border: 2px solid var(--navy); background: #fff; font: 600 1rem var(--sans); color: var(--navy); }
+  .cmp { min-width: 0; table-layout: fixed; font-size: .9rem; }
+  .cmp .off { display: none; }
+  .cmp th, .cmp td { padding: 11px 10px; }
+  .cmp tbody th { width: 34%; }
+  .cmp thead th { font-size: 1.2rem; }
+  .cmp tbody tr:first-child td { font-size: 1.35rem; }
+  .cmp tfoot .btn { width: 100%; padding: 0 8px; }
+}

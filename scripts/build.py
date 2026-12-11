@@ -231,14 +231,14 @@ def std_card(p, cta=True):
     flag = f'<span class="sc-flag">{p["flag"]}</span>' if p["flag"] else ""
     inc = "".join(f"<li>{SPARK}{e(i)}</li>" for i in p["includes"])
     btn = f'<a class="btn {"btn-gold" if p["flag"] else "btn-line"} sc-cta" href="estimate.html?package={p["id"]}">Request {p["name"]}</a>' if cta else ""
-    return f"""<article class="sc{' sc-pref' if p['flag'] else ''}" data-pkg="{p['id']}">
+    return f"""<article class="sc{' sc-pref' if p['flag'] else ''}" data-pkg="{p['id']}" id="pkg-{p['id']}">
           <div class="sc-in">
             <p class="sc-top">{mark("sc-mark")}{flag}</p>
             <h3 class="sc-name">{p['name']}</h3>
             <p class="sc-price"><small>from</small>{money(p['price'])}</p>
             <p class="sc-line">{e(p['line'])}</p>
             <p class="sc-rooms">{e(p['rooms'])}</p>
-            <ul class="sc-list">{inc}</ul>
+            <details class="sc-more"{' data-keep' if p['flag'] else ''} open><summary>What's included</summary><ul class="sc-list">{inc}</ul></details>
             {btn}
           </div>
         </article>"""
@@ -409,18 +409,70 @@ HOME = f"""
   {cta_band("Ready when you are.", "Day or night. Your estimate is free, and every request gets an answer within 24 hours.")}
 </main>"""
 
+
+# Package comparison, taken line by line from the packages on mitchiecleaning.com. Home Reset is quoted after a walk-through.
+Y, N = "✓", "—"
+CMP_ROWS = [
+    ("Starting price", ["$399", "$499", "$999", "$1,999"]),
+    ("Best for", ["Upkeep after a deep clean", "A deep clean of the rooms you live in", "Deep detail, top to bottom", "Decluttering, organizing, then a deep clean"]),
+    ("Bathrooms", [Y, "Up to 2.5", "Up to 2.5", "Ask"]),
+    ("Bedrooms", [Y, "Not included", Y, "Ask"]),
+    ("Kitchen", ["Appliances included", "Inside and behind oven, fridge and microwave", "Inside and outside every appliance", "Ask"]),
+    ("Dusting", [Y, "High and low", "High and low", "Ask"]),
+    ("Floors", ["Vacuumed and mopped", "Vacuumed, mopped and shined", "Vacuumed, mopped and shined", "Ask"]),
+    ("Baseboards", [Y, Y, Y, "Ask"]),
+    ("Vents", [N, Y, Y, "Ask"]),
+    ("Cabinets", [N, "Outside", "Outside and tops", "Ask"]),
+    ("Inside trash cans", [N, Y, Y, "Ask"]),
+    ("Doors", ["Wiped", "Spot cleaned", "Wiped", "Ask"]),
+    ("Interior windows", ["Windows and tracks", N, "Windows and sills", "Ask"]),
+    ("Walls wiped", [N, N, Y, "Ask"]),
+    ("Light fixtures", [N, N, Y, "Ask"]),
+    ("Carpet cleaning", [N, N, Y, "Ask"]),
+    ("Decluttering and organization", [N, N, N, Y]),
+    ("Pets", ["+$49", "+$49", "Included", "Ask"]),
+]
+def cmp_cell(v):
+    if v == Y: return '<span class="ck" aria-hidden="true">✓</span><span class="visually-hidden">Included</span>'
+    if v == N: return '<span class="no" aria-hidden="true">—</span><span class="visually-hidden">Not included</span>'
+    return e(v)
+PKS = D["packages"]
+COMPARE = f"""
+  <section class="cmp-sec" id="compare" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h" class="sec-h sm">Compare packages.</h2>
+      <div class="cmp-pick" id="cmp-pick">
+        <label for="cmp-a">Compare</label>
+        <select id="cmp-a" aria-controls="cmp-table">{"".join(f'<option value="{i}"{" selected" if i == 1 else ""}>{p["name"]}</option>' for i, p in enumerate(PKS))}</select>
+        <label for="cmp-b">with</label>
+        <select id="cmp-b" aria-controls="cmp-table">{"".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{p["name"]}</option>' for i, p in enumerate(PKS))}</select>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp" id="cmp-table">
+          <caption class="visually-hidden">What each home cleaning package includes</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">What's covered</span></th>{"".join(f'<th scope="col" data-col="{i}"{" class=pref" if p["flag"] else ""}>{p["name"]}{f"<small>{p[chr(102)+chr(108)+chr(97)+chr(103)]}</small>" if p["flag"] else ""}</th>' for i, p in enumerate(PKS))}</tr></thead>
+          <tbody>{"".join("<tr><th scope='row'>" + label + "</th>" + "".join(f'<td data-col="{i}"{" class=pref" if PKS[i]["flag"] else ""}>{cmp_cell(v)}</td>' for i, v in enumerate(vals)) + "</tr>" for label, vals in CMP_ROWS)}</tbody>
+          <tfoot><tr><th scope="row"><span class="visually-hidden">Request</span></th>{"".join(f'<td data-col="{i}"{" class=pref" if p["flag"] else ""}><a class="btn btn-sm {"btn-gold" if p["flag"] else "btn-line"}" href="estimate.html?package={p["id"]}">Request<span class="visually-hidden"> {p["name"]}</span></a></td>' for i, p in enumerate(PKS))}</tr></tfoot>
+        </table>
+      </div>
+      <p class="fine">From your package list today. Home Reset is quoted after a walk-through, so its details come from that visit.</p>
+    </div>
+  </section>"""
+
 HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.</span>",
     "Four packages with starting prices you can see now. Send a few photos or book a walk-through, and your final number is set before any work begins.",
     ticket=[("Packages", "4"), ("Starting at", money(D["packages"][0]["price"])), ("Pets", "+$49"), ("Final price", "before work starts")],
-    extra='<nav class="jump" aria-label="On this page"><a href="#packages">Packages</a><a href="#addons">Add-ons</a><a href="#how">How it works</a><a href="#results">Before and after</a><a href="#faq">Questions</a></nav>') + f"""
+    extra='<nav class="jump" aria-label="On this page"><a href="#packages">Packages</a><a href="#compare">Compare</a><a href="#addons">Add-ons</a><a href="#how">How it works</a><a href="#results">Before and after</a><a href="#faq">Questions</a></nav>') + f"""
 <main id="main">
   <section class="pk" id="packages" aria-labelledby="pk-h">
     <div class="wrap">
       <h2 id="pk-h" class="sec-h">Four packages.</h2>
+      <nav class="pk-chips" aria-label="Jump to a package">{"".join(f'<a href="#pkg-{p['id']}"><span>{p['name']}</span><b>{money(p['price'])}</b></a>' for p in D['packages'])}<a class="chip-cmp" href="#compare"><span>Side by side</span><b>Compare</b></a></nav>
       <div class="sc-grid" id="pk-grid">{"".join(std_card(p) for p in D['packages'])}</div>
-      <p class="fine center">Starting prices for a typical home. Your walk-through or photos set the final number.</p>
+      <p class="fine center">Starting prices for a typical home. Your walk-through or photos set the final number. <a class="cmp-link" href="#compare">Compare packages side by side</a></p>
     </div>
   </section>
+{COMPARE}
 
   <section class="extras" id="addons" aria-labelledby="ex-h">
     <div class="wrap ex-grid">
@@ -874,7 +926,7 @@ TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
 # ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
 SAME_NEW = {
     "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
-    "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
+    "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "The multi-booking discount from your Thumbtack profile"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your commercial discount", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
     "about.html": ["Your story in your own words: when you book with us, we treat you as our family", "Crew photos from your Google listing", "Open 24/7 with your service area", "A consulting request form of its own, with questions made for someone starting a cleaning business"],
