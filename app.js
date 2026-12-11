@@ -374,7 +374,7 @@
     const SEL = "p, li, td, th, summary, figcaption, dd, label, blockquote, h1, h2, h3, h4, small, .gc-t, .gc-k, .gt-cap b, .sc-note, .who-list, .sc-good, .sc-warn, .sc-bad, .figures span, .btn, .tw-t, .tw-long";
     const bind = (root) => {
       root.querySelectorAll(SEL).forEach((el) => {
-        if (el.dataset.nw || el.closest(".hp, .visually-hidden, .rb-track")) return;
+        if (el.dataset.nw || el.closest(".hp, .visually-hidden, .rb-track, .sc-serp, .sc-msg, .sc-og")) return;
         el.dataset.nw = "1";
         let t = el.lastChild;
         while (t && t.nodeType === 3 && !t.textContent.trim()) t = t.previousSibling;

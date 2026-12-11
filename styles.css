@@ -616,6 +616,8 @@ p, li { text-wrap: pretty; }
 /* No one-word last lines. Short text balances its lines, longer text wraps so the last line carries at least two words */
 td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, .gc-k, .gt-cap b, .who-list, .fine, .figures span, .btn, .tw-t, #scH, .sc-panel h3, .sc-panel h4 { text-wrap: balance; }
 .sc-panel p, .sc-panel li, .sc-panel td { text-wrap: pretty; }
+/* Share previews copy how Google, iMessage and Facebook wrap text, which is plain wrapping */
+.sc-panel .sc-serp *, .sc-panel .sc-msg *, .sc-panel .sc-og * { text-wrap: wrap; }
 .nw { white-space: nowrap; }
 .nw.nw-off { white-space: normal; }
 .sc-price, .figures b, .menu b, .seal b, .hero-rate b, .st-n, .big-tel { font-variant-numeric: lining-nums; }

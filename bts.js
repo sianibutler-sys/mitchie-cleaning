@@ -140,12 +140,14 @@
   /* ---------- Search & sharing ---------- */
   function tabShare(h = "h3") {
     const sh = page.share || {}, old = sh.old;
-    const now = { t: meta("og:title") || document.title, d: meta("description"), img: meta("og:image").replace(/^https?:\/\/[^/]+/, ""), url: location.pathname };
+    const now = { t: meta("og:title") || document.title, d: meta("description"), img: meta("og:image").replace(/^https?:\/\/[^/]+/, ""), url: page.path || location.pathname };
     const crumbs = u => esc(domain) + esc((u || "").replace(/\/$/, "").split("/").filter(Boolean).map(x => " › " + x).join(""));
-    const serp = o => `<div class="sc-serp"><p class="u" style="margin:0">${crumbs(o.url != null ? o.url : now.url)}</p><p class="t">${esc(o.t)}</p><p class="d" style="margin:0">${o.d ? esc(o.d.length > 160 ? o.d.slice(0, 157) + "…" : o.d) : '<i>No description. Google picks text from the page.</i>'}</p></div>`;
+    // Trim at a word, the way Google and Facebook do, never mid-word
+    const cut = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "").replace(/[,;:.\s]+$/, "") + "…";
+    const serp = o => `<div class="sc-serp"><p class="u" style="margin:0">${crumbs(o.url != null ? o.url : now.url)}</p><p class="t">${esc(o.t)}</p><p class="d" style="margin:0">${o.d ? esc(cut(o.d, 160)) : '<i>No description. Google picks text from the page.</i>'}</p></div>`;
     const img = o => o.img ? `<img src="${esc(o.img)}" alt="">` : '<div class="sc-noimg">No image</div>';
     const msg = o => `<div class="sc-msg"><div>${img(o)}<p><b>${esc(o.t)}</b><span>${esc(domain)}</span></p></div></div>`;
-    const og = o => `<div class="sc-og">${img(o)}<p><span class="dm">${esc(domain)}</span><b>${esc(o.t)}</b>${o.d ? esc(o.d.slice(0, 110)) : ""}</p></div>`;
+    const og = o => `<div class="sc-og">${img(o)}<p><span class="dm">${esc(domain)}</span><b>${esc(o.t)}</b>${o.d ? esc(cut(o.d, 110)) : ""}</p></div>`;
     return `<p class="sc-sub" style="margin-top:12px">How this page looks in a Google result and when someone texts or posts the link.</p>
       <${h}>Google result</${h}>${old ? `<span class="sc-lbl old">Today</span>${serp(old)}` : ""}<span class="sc-lbl new">New</span>${serp(now)}
       <${h}>Texted in iMessage</${h}>${old ? `<span class="sc-lbl old">Today</span>${msg(old)}` : ""}<span class="sc-lbl new">New</span>${msg(now)}
