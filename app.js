@@ -379,6 +379,8 @@
         let t = el.lastChild;
         while (t && t.nodeType === 3 && !t.textContent.trim()) t = t.previousSibling;
         if (!t || t.nodeType !== 3) return;
+        // In a flex or grid box, loose text and the pair would become separate items with a gap, so the text gets one wrapper first
+        if (/flex|grid/.test(getComputedStyle(el).display)) { const w = document.createElement("span"); t.replaceWith(w); w.appendChild(t); }
         const m = t.textContent.match(/(\S+)(\s+)(\S+)(\s*)$/);
         if (!m || (m[1] + m[3]).length > 22 || el.textContent.trim().split(/\s+/).length < 3) return;
         const tail = t.splitText(m.index);
