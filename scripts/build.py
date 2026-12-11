@@ -90,7 +90,7 @@ def head(title, desc, slug):
   <meta property="og:title" content="{full}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/og.jpg">
+  <meta property="og:image" content="{SITE}/og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mitchie Cleaning LLC. Spotless, the very first time.">
