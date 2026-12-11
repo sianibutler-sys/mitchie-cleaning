@@ -710,9 +710,16 @@ p, li { text-wrap: pretty; }
 .rate b { font: 400 2.2rem/1 var(--display); color: var(--navy); }
 .rate i { font-style: normal; color: #B07800; letter-spacing: .08em; }
 .hero-ticket { grid-column: 2; grid-row: 1; align-self: start; transform: rotate(2deg); --tk-bg: transparent; margin-top: 10px; }
-.ribbon { background: linear-gradient(90deg, var(--gold-3), var(--gold-2)); color: var(--navy); padding: 15px 20px; }
-.ribbon .slogan { justify-content: center; color: var(--navy); font-size: .92rem; }
-.ribbon .spark { fill: var(--navy); }
+/* The promise runs as a continuous band. Hover or keyboard focus nearby pauses it; reduced motion shows it still. */
+.ribbon { overflow: hidden; background: linear-gradient(90deg, var(--gold-3), var(--gold-2)); color: var(--navy); padding: 15px 0; }
+.rb-track { display: flex; width: max-content; animation: ribbon 38s linear infinite; }
+.ribbon:hover .rb-track { animation-play-state: paused; }
+.rb-group { display: flex; align-items: center; flex: none; }
+.rb-item { padding: 0 22px; white-space: nowrap; font: 600 .95rem/1.2 var(--cond); letter-spacing: .18em; text-transform: uppercase; }
+.ribbon .spark { width: 10px; height: 10px; fill: var(--navy); flex: none; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .ribbon { padding: 12px 0; } .rb-item { font-size: .82rem; padding: 0 16px; } .rb-track { animation-duration: 30s; } .standard { padding-top: 56px; } }
+@media (prefers-reduced-motion: reduce) { .rb-track { animation: none; } }
 
 /* Four doors cut at the angles of her logo's towers. Side by side they make the mark. */
 .towers { grid-column: 1 / -1; grid-row: 2; position: relative; list-style: none; margin: 36px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: 168px; }

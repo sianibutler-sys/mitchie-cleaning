@@ -56,6 +56,9 @@ HEART = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focu
 STARS = '<span class="stars" aria-hidden="true">★★★★★</span>'
 SLOGAN = f'<p class="slogan"><span>We Are Honest.</span>{SPARK}<span>We Are Reliable.</span>{SPARK}<span>We Are Open 24/7.</span></p>'
 
+# The promise, repeated so it can run as a continuous band
+RIBBON_GROUP = '<span class="rb-group">' + "".join(f'<span class="rb-item">{t}</span>{SPARK}' for t in ["We Are Honest.", "We Are Reliable.", "We Are Open 24/7.", "Spotless The Very First Time."] * 2) + '</span>'
+
 NAV = [("homes.html", "Homes"), ("business.html", "Businesses"), ("work.html", "The work"), ("about.html", "About")]
 
 # The four doors: one for every reason someone lands here
@@ -330,7 +333,10 @@ HOME = f"""
       <ul class="towers">{"".join(f'''<li class="tw tw{i+1}"><a href="{h}"><span class="tw-edge"></span><span class="tw-in"><span class="tw-k">{k}</span><span class="tw-t"><span class="tw-long">{t}</span><span class="tw-short" aria-hidden="true">{short}</span></span><span class="tw-s">{sub}</span></span></a></li>''' for i, ((h, t, sub), k, short) in enumerate(zip(DOORS, ["For homes", "For businesses", "New here", "Welcome back"], ["Home", "Business", "Estimate", "Client"])))}</ul>
     </div>
   </section>
-  <div class="ribbon" aria-label="Our promise">{SLOGAN}</div>
+  <section class="ribbon" aria-label="Our promise">
+    <p class="visually-hidden">We Are Honest. We Are Reliable. We Are Open 24/7.</p>
+    <div class="rb-track" aria-hidden="true">{RIBBON_GROUP}{RIBBON_GROUP}</div>
+  </section>
 
   <section class="standard" aria-labelledby="std-h">
     <div class="wrap std-grid">
