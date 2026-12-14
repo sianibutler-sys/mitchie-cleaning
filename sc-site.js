@@ -67,7 +67,7 @@ window.SC_SITE = {
         ["Estimate requests to your inbox and email", "Google Sheets and Apps Script. Up to 100 emails a day on a free Google account, 1,500 on Google Workspace", "$0"],
         ["Site Manager sheet", "Google Sheets", "$0"],
         ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
-        ["Design, build and setup", "Siani Creates, one build fee", "$250 once"],
+        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one TikTok showing your new site and tagging Siani Creates, shared to Instagram too if you like. A Gold deep clean works as a trade as well", "$500 once, or a trade"],
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
         ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
@@ -84,7 +84,7 @@ window.SC_SITE = {
         rows: [
           { cells: ["Weebly Personal", "$120", "$600", "$1,200"], small: "The lowest Weebly plan that connects your own domain" },
           { cells: ["Weebly Performance", "$312", "$1,560", "$3,120"], small: "Weebly's plan for selling online" },
-          { cells: ["This build", "$261", "$306", "$362"], small: "$250 once, then $11.17 a year for the domain", you: true }
+          { cells: ["This build", "$511", "$556", "$612"], small: "$500 once, then $11.17 a year for the domain. With a trade, only the domain", you: true }
         ]
       },
       p2: "Your current site runs on Weebly. Your domain renews separately today through Squarespace Domains, next on July 12, 2027.",
@@ -92,6 +92,7 @@ window.SC_SITE = {
     },
     sections: [
       { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
+          ["Say yes", "Sign a one-page agreement, then pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. A Gold deep clean gets booked on a date that suits you."],
           ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],
           ["You check everything", "You click through every page, price and button, and send a test request to yourself, before anything changes."],
           ["Switch on a quiet day", "Pointing mitchiecleaning.com to the new site takes minutes. Your email keeps working. If anything's wrong, we switch back the same day."],
