@@ -50,6 +50,7 @@ def mark(cls="", label=None):
 
 SPARK = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#spark"/></svg>'
 ARROW = '<svg class="arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ARROW_L = ARROW.replace('M5 12h13M13 6l6 6-6 6', 'M19 12H6M11 6l-6 6 6 6')
 PHONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>'
 HEART = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>'
@@ -246,6 +247,10 @@ def std_card(p, cta=True):
           </div>
         </article>"""
 
+def rv_card(r):
+    svc = f'<span class="rv-svc">{e(r["svc"])}</span>' if r.get("svc") else ""
+    return f'<li class="rv-card"><figure><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>{svc}</div><blockquote><p>{e(r["q"])}</p></blockquote><figcaption class="rv-by">{e(r["by"])}<span> · Google review</span></figcaption></figure></li>'
+
 def quote(r, cls=""):
     return f'<figure class="qt {cls}"><blockquote><p>{e(r["q"])}</p></blockquote><figcaption>{STARS}{e(r["src"])}</figcaption></figure>'
 
@@ -359,9 +364,21 @@ HOME = f"""
   <section class="proof" aria-labelledby="proof-h">
     <div class="wrap">
       <h2 id="proof-h" class="visually-hidden">What clients say</h2>
-      <div class="proof-grid">
-        {quote(D['reviews'][0], 'qt-lead')}
-        <div class="proof-side">{"".join(quote(r) for r in D['reviews'][1:3])}</div>
+      {quote(D['reviews'][0], 'qt-lead')}
+      <div class="rv" data-rv>
+        <div class="rv-head">
+          <p class="label">More from {R['count']} Google reviews</p>
+          <div class="rv-nav">
+            <button class="rv-btn rv-prev" type="button" aria-controls="rv-list" aria-label="Previous reviews">{ARROW_L}</button>
+            <p class="rv-count" aria-live="polite"><span>1</span> of {len(D['google_reviews'])}</p>
+            <button class="rv-btn rv-next" type="button" aria-controls="rv-list" aria-label="Next reviews">{ARROW}</button>
+          </div>
+        </div>
+        <ul class="rv-list" id="rv-list" tabindex="0" aria-label="Google reviews, scroll sideways for more">
+          {"".join(rv_card(r) for r in D['google_reviews'])}
+          <li class="rv-card rv-all"><a href="{R['url']}" target="_blank" rel="noopener"><b>{R['score']}</b><span>Read all {R['count']} reviews on Google</span>{ARROW}</a></li>
+        </ul>
+        <p class="rv-note">Words from each client's public Google review. "…" marks where a longer review was shortened.</p>
       </div>
       <ul class="figures">
         <li><a href="{R['url']}" target="_blank" rel="noopener"><b>{R['score']}</b><span>on Google, from {R['count']} reviews</span></a></li>
@@ -931,7 +948,7 @@ TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
 
 # ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
 SAME_NEW = {
-    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and real quotes, with your TikTok and Instagram numbers", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
+    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and ten more of your Google reviews to scroll through, swipe or step with the arrows, ending on a link to all 191", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
     "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "Your discount for repeat scheduling, worded the same as on the Businesses page and placed under the packages"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your discount for commercial clients who schedule repeat cleanings", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
@@ -959,12 +976,12 @@ SC_PAGE = {
     "name": "Home", "path": "/",
     "glance": [H1(), IMG("116", "110 in the slideshow are blank, 5 read as Picture"), TEL(), DESC(),
       G("First thing a visitor sees", {"t": "Call today headline", "s": "Then your logo and a 110-photo slideshow"}, {"t": "The wipe, then four doors", "s": "Home, business, estimate, client", "c": "good"}),
-      G("Google rating on the page", {"t": "Not mentioned", "c": "bad"}, {"t": "4.9 from 190", "c": "good"})],
+      G("Google rating on the page", {"t": "Not mentioned", "c": "bad"}, {"t": "4.9 from 191", "c": "good"})],
     "same": ["Your Join Our List sign-up: first name, last name and email, now a short form above the footer on every page instead of a pop-up", "Your logo, its gold and blue, and Perfect Clean Up Solution", "Your words: We are honest. We are reliable. Open 24/7", "Spotless the very first time, from your own posts", "Your phone number, email and Paoli address"],
     "added": SAME_NEW["index.html"],
-    "how": "List sign-ups from the footer land in a List tab in your Mitchie Inbox sheet, one row per person with no duplicates, ready to export to Square, Mailchimp or whatever you send offers from. The headline and doors are written into the page. Your packages, contact details and posts are read from your Site Manager sheet when the page opens, so a price change shows here and on Homes at once. The photo is yours, graded to match the rest of the site.",
+    "how": "List sign-ups from the footer land in a List tab in your Mitchie Inbox sheet, one row per person with no duplicates, ready to export to Square, Mailchimp or whatever you send offers from. The reviews are copied word for word from your public Google reviews. Send any new favorite and it goes in with the next publish. The headline and doors are written into the page. Your packages, contact details and posts are read from your Site Manager sheet when the page opens, so a price change shows here and on Homes at once. The photo is yours, graded to match the rest of the site.",
     "update": UPD("Contact tab for your phone, email and hours, or the Posts tab for the videos"),
-    "review": ["Which phone number is right: 800-613-7738 or 800-963-0225", "Are you happy to lead with Black-owned, woman-owned, family-run", "Is $399 the right starting price to show for a deep clean"],
+    "review": ["Which Google reviews you want on the page. The ten here are pulled word for word from Google on December 13, 2026, shortened where marked and named by first name and last initial", "Which phone number is right: 800-613-7738 or 800-963-0225", "Are you happy to lead with Black-owned, woman-owned, family-run", "Is $399 the right starting price to show for a deep clean"],
     "fixed": ["No main heading on the page", "116 photos with no description", "Your number appears 3 times and can't be tapped once", "No search description", "Proudly powered by Weebly in the footer"],
     "share": {"old": OLD_HOME, "note": NO_DESC}
   },

@@ -317,6 +317,24 @@
     sync();
   });
 
+  /* ---------- Reviews: scroll, swipe, or use the arrows ---------- */
+  $$("[data-rv]").forEach((rv) => {
+    const list = $(".rv-list", rv), cards = $$(".rv-card:not(.rv-all)", rv), prev = $(".rv-prev", rv), next = $(".rv-next", rv), num = $(".rv-count span", rv);
+    const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(list).columnGap || 20);
+    const sync = () => {
+      const i = Math.min(cards.length - 1, Math.max(0, Math.round(list.scrollLeft / step())));
+      num.textContent = i + 1;
+      prev.disabled = list.scrollLeft < 4;
+      next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+    };
+    const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    prev.addEventListener("click", () => list.scrollBy({ left: -step(), behavior: smooth() }));
+    next.addEventListener("click", () => list.scrollBy({ left: step(), behavior: smooth() }));
+    list.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  });
+
   /* ---------- Consulting request (About page) ---------- */
   const cf = $("#cons-form");
   if (cf) {
