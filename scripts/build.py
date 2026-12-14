@@ -208,7 +208,7 @@ def cert(uid, cls=""):
       <circle r="82" fill="#0E1B33"/>
       <circle r="77" fill="none" stroke="#F5B800" stroke-width="1.5"/>
       <circle r="51" fill="none" stroke="#F5B800" stroke-width="1.5"/>
-      <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.6" fill="#fff"><textPath href="#cp-{uid}" textLength="398" lengthAdjust="spacing">CLEANED TO STANDARD ✦ MITCHIE CLEANING LLC ✦</textPath></text>
+      <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.6" fill="#fff"><textPath href="#cp-{uid}" textLength="401" lengthAdjust="spacing"> CLEANED TO STANDARD ✦ MITCHIE CLEANING LLC ✦</textPath></text>
       <use href="#mark" x="-21" y="-40" width="42" height="30"/>
       <text y="16" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="25" fill="#F5B800" letter-spacing=".5">STANDARD</text>
       <text y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="8.5" fill="#C9D3E3" letter-spacing="1.5">EST. 2019</text>
