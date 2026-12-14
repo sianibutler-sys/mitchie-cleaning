@@ -57,7 +57,7 @@ window.SC_SITE = {
         ["Service area", "Towns and states you list", "A new town or state"],
         ["Links", "Your booking and payment links, any time you switch tools", "A new way to pay"]
       ],
-      note: "New pages, new photos for the before-and-after and layout or design changes come to me, priced before any work starts. In this concept, the Packages and Links tabs are already wired to read from a Sheet. The rest connect when your Site Manager is set up at launch.",
+      note: "Rather not do it yourself? A care plan from $50 a month means I make the updates for you. New pages, new photos for the before-and-after and layout or design changes are scoped by project and priced before any work starts. In this concept, the Packages and Links tabs are already wired to read from a Sheet. The rest connect when your Site Manager is set up at launch.",
       beat: "Change A Cell. Save It. It's Live."
     },
     who: {
@@ -66,7 +66,7 @@ window.SC_SITE = {
         { label: "You", items: ["Prices, packages and add-ons", "Services, hours and service area", "Your booking and payment links", "Posts and highlights"] },
         { label: "Whoever answers your requests", items: ["Reading the Mitchie Inbox", "Marking each request Called, Booked or Not a fit", "Calling back within 24 hours"] },
         { label: "Your crew", items: ["Nothing new. The site never asks them to log in"] },
-        { label: "Me, when you need it", items: ["New before and after pairs", "New pages and sections", "Design changes", "Anything that breaks"] }
+        { label: "Me, when you need it", items: ["Your Sheet updates, if you're on a care plan", "New before and after pairs", "New pages and sections, scoped by project", "Design changes", "Anything that breaks"] }
       ]
     },
     mid: [
@@ -83,7 +83,8 @@ window.SC_SITE = {
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
         ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
-        ["Bigger changes later", "New pages, new sections and design changes, priced before any work starts", "Quoted by scope"]
+        ["If you'd rather I keep it up for you", "Optional care plan: I make your Sheet updates, keep the site running and check it after changes. Cancel any time", "From $50 a month"],
+        ["Major changes later", "New pages, new sections and redesigns, scoped as their own project and priced before any work starts", "Scoped by project"]
       ],
       total: ["To run, after the build", "$11.17 a year", "Payment fees come only from the tool a client pays through, on that payment. Limits above the free plans: Google's daily email cap above, and Cloudflare Pages' 500 site updates a month, far past what a cleaning site needs."]
     },
