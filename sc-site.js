@@ -40,12 +40,24 @@ window.SC_SITE = {
     ],
     run: [
       ["Your accounts, your files", "The site lives in a GitHub account in your name and is served by a Cloudflare account in your name. If we ever stop working together, all of it stays with you and keeps running."],
-      ["Your prices and services in one Sheet", "Packages, add-ons, services, your phone and email, your service area, posts and links sit in one Google Sheet you own."],
+      ["Your prices and services in one Sheet", "Packages, add-ons, services, reviews, your phone and email, your service area, posts and links sit in one Google Sheet you own. You edit them and add to them there."],
       ["Your requests in one inbox", "Every estimate request goes to the Mitchie Inbox, a private Google Sheet only you can open, and to your email at the same moment."],
       ["Your domain and email stay put", "mitchiecleaning.com moves to your Cloudflare account at cost. service@mitchiecleaning.com keeps working as it does today."]
     ],
     updates: {
-      sub: "Open the Site Manager sheet, change a cell, and the site shows it the next time a page opens. Each tab matches part of the site: Packages, Add-ons, Services, Contact, Service area, Links and Posts. On every page, the This page tab names the tab behind it.",
+      sub: "You run the site from one Google Sheet called Site Manager. Change a cell to edit something, add a row to add something, and the site shows it the next time a page opens. No logins, no page builder, nothing to publish. On every page, the This page tab names the Sheet tab behind it.",
+      tabsCap: "What you can do in each tab",
+      tabs: [
+        ["Packages", "Prices, what each one includes, the Most booked flag, or hide one for a season", "A new package, as a new row"],
+        ["Add-ons", "Prices and wording", "A new add-on, next to dishes and pets"],
+        ["Services", "How each kind of space is described", "A new kind of space you clean"],
+        ["Reviews", "Which ones show, and in what order", "A new review: paste the words, first name and last initial"],
+        ["Posts", "Which TikToks and Instagram posts lead", "A new post, by pasting its link"],
+        ["Contact", "Your phone, email and hours", "A second number, if you add a line"],
+        ["Service area", "Towns and states you list", "A new town or state"],
+        ["Links", "Your booking and payment links, any time you switch tools", "A new way to pay"]
+      ],
+      note: "New pages, new photos for the before-and-after and layout or design changes come to me, priced before any work starts. In this concept, the Packages and Links tabs are already wired to read from a Sheet. The rest connect when your Site Manager is set up at launch.",
       beat: "Change A Cell. Save It. It's Live."
     },
     who: {
@@ -67,7 +79,7 @@ window.SC_SITE = {
         ["Estimate requests to your inbox and email", "Google Sheets and Apps Script. Up to 100 emails a day on a free Google account, 1,500 on Google Workspace", "$0"],
         ["Site Manager sheet", "Google Sheets", "$0"],
         ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
-        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one TikTok showing your new site and tagging Siani Creates, shared to Instagram too if you like. A Gold deep clean works as a trade as well", "$500 once, or a trade"],
+        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one TikTok showing your new site and tagging Siani Creates, shared to Instagram too if you like, posted with TikTok's paid partnership label since it's a trade. A Gold deep clean works as a trade as well", "$500 once, or a trade"],
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
         ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
@@ -92,7 +104,7 @@ window.SC_SITE = {
     },
     sections: [
       { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
-          ["Say yes", "Sign a one-page agreement, then pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. A Gold deep clean gets booked on a date that suits you."],
+          ["Say yes", "Sign a one-page agreement, then pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. Because it's a trade, the FTC counts it as a paid post, so turn on TikTok's paid partnership label, or add #ad on Instagram, when you post it. A Gold deep clean gets booked on a date that suits you."],
           ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],
           ["You check everything", "You click through every page, price and button, and send a test request to yourself, before anything changes."],
           ["Switch on a quiet day", "Pointing mitchiecleaning.com to the new site takes minutes. Your email keeps working. If anything's wrong, we switch back the same day."],
