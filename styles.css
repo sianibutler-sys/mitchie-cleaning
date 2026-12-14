@@ -203,7 +203,8 @@ em { font-style: italic; }
 .meet-grid { display: grid; grid-template-columns: .7fr 1fr; gap: 90px; align-items: center; }
 .meet-arch { aspect-ratio: 4 / 5; max-width: 400px; }
 .meet-copy h2 { font: 500 clamp(2rem, 4vw, 3.1rem)/1.05 var(--serif); margin-bottom: 30px; }
-.her-words { margin: 0 0 30px; padding: 4px 0 4px 28px; border-left: 2px solid var(--gold-3); }
+.her-words { margin: 0 0 30px; padding: 0; }
+.her-words::before { content: "\201C"; content: "\201C" / ""; display: block; height: .5em; font: 800 5.5rem/1 var(--serif); color: var(--gold-3); margin-bottom: 14px; }
 .her-words p { margin: 0 0 10px; font: 400 clamp(1.35rem, 2.4vw, 1.7rem)/1.35 var(--serif); }
 .her-words cite { font: 600 .82rem/1 var(--cond); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 
