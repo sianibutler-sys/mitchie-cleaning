@@ -320,7 +320,7 @@ HOME = f"""
     </div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="wo"><span class="wo-box">Work order</span><span>Family-owned · Paoli, PA · Since 2019</span></p>
+        <p class="wo"><span>Family-owned · Paoli, PA · Since 2019</span></p>
         <h1 id="hero-h">Spotless.<br>The very<br><span class="hi">first time.</span></h1>
         <ul class="checks"><li><span class="cb" aria-hidden="true">✓</span>Inside the oven and fridge</li><li><span class="cb" aria-hidden="true">✓</span>Baseboards and vents</li><li><span class="cb" aria-hidden="true">✓</span>High and low dusting</li><li><span class="cb" aria-hidden="true">✓</span>Floors mopped and shined</li></ul>
         <div class="hero-cta">
