@@ -386,6 +386,9 @@ em { font-style: italic; }
 
 /* ---------- Estimate ---------- */
 .est { padding: 44px 0 110px; }
+/* The estimate header leads straight into the form, so its bottom space matches the space above the form */
+body:has(.est) .ph { padding-bottom: 44px; }
+@media (max-width: 760px) { body:has(.est) .ph { padding-bottom: 28px; } }
 @media (max-width: 760px) { .est { padding: 28px 0 80px; } }
 .est-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 50px; align-items: start; }
 .est-form { display: grid; gap: 22px; padding: 44px; background: var(--ivory); border: 1px solid var(--gold-3); outline: 1px solid rgba(233, 161, 11, .5); outline-offset: -10px; }
