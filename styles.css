@@ -671,8 +671,11 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
 .wo-box { padding: 4px 9px; border: 1.5px solid var(--navy); color: var(--navy); }
 
 /* Checkbox lists */
-.checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; max-width: 580px; font-weight: 600; }
+.checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; max-width: 580px; font-weight: 600; }
 .checks li { display: flex; gap: 12px; align-items: center; }
+.checks a { display: flex; gap: 12px; align-items: center; min-height: 32px; color: inherit; text-decoration: none; }
+.checks a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.checks a:hover .cb { background: var(--navy); color: var(--gold); }
 .cb { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--navy); background: var(--gold); color: var(--navy); font: 700 15px/1 var(--sans); }
 
 /* Tickets: line items with perforated edges */
@@ -710,7 +713,7 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
 .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: 1fr auto; column-gap: 40px; width: min(var(--wrap), 100% - 48px); }
 .hero { --edge: max(24px, (100vw - var(--wrap)) / 2); --room: calc(58vw - var(--edge) - 48px); }
 .hero-copy { grid-column: 1; grid-row: 1; width: min(700px, var(--room)); align-self: start; container-type: inline-size; }
-@container (max-width: 540px) { .checks { grid-template-columns: 1fr; } }
+@container (max-width: 470px) { .checks { grid-template-columns: 1fr; } }
 .hero h1 { font: 400 clamp(3rem, min(calc(var(--room) / 4.6), 14vh), 7.8rem)/.88 var(--display); text-transform: uppercase; letter-spacing: -.005em; margin: 0; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .rate { display: flex; align-items: center; gap: 10px; margin-left: 6px; text-decoration: none; font-weight: 600; font-size: .95rem; color: #26324a; }

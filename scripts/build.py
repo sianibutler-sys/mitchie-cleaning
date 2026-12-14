@@ -322,7 +322,7 @@ HOME = f"""
       <div class="hero-copy">
         <p class="wo"><span>Family-owned · Paoli, PA · Since 2019</span></p>
         <h1 id="hero-h">Spotless.<br>The very<br><span class="hi">first time.</span></h1>
-        <ul class="checks"><li><span class="cb" aria-hidden="true">✓</span>Inside the oven and fridge</li><li><span class="cb" aria-hidden="true">✓</span>Baseboards and vents</li><li><span class="cb" aria-hidden="true">✓</span>High and low dusting</li><li><span class="cb" aria-hidden="true">✓</span>Floors mopped and shined</li></ul>
+        <ul class="checks" aria-label="Cleaning services"><li><a href="homes.html#packages"><span class="cb" aria-hidden="true">✓</span>Residential deep cleaning</a></li><li><a href="homes.html#more"><span class="cb" aria-hidden="true">✓</span>Move-in and move-out</a></li><li><a href="business.html#services"><span class="cb" aria-hidden="true">✓</span>Commercial and office</a></li><li><a href="business.html#kitchen"><span class="cb" aria-hidden="true">✓</span>Commercial kitchens</a></li><li><a href="business.html#services"><span class="cb" aria-hidden="true">✓</span>Post construction</a></li><li><a href="business.html#services"><span class="cb" aria-hidden="true">✓</span>Airbnb and unit turnovers</a></li></ul>
         <div class="hero-cta">
           <a class="btn btn-navy" href="estimate.html">Get a free estimate</a>
           <a class="btn btn-line" href="tel:{C['tel']}">{C['phone']}</a>
@@ -504,7 +504,7 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
         <ul class="menu" id="addons-list">{"".join(f'<li><span>{e(a["name"])}{f" <small>({e(a[chr(110)+chr(111)+chr(116)+chr(101)])})</small>" if a.get("note") else ""}</span><i aria-hidden="true"></i><b>{money(a["price"])}</b></li>' for a in D['addons'])}</ul>
         <p class="fine">Home clients get a discount for repeat scheduling.</p>
       </div>
-      <div>
+      <div id="more">
         <h2 class="sec-h sm">Also for homes</h2>
         <ul class="spark-list cols">{"".join(f"<li>{SPARK}{e(x)}</li>" for x in D['home_more'])}</ul>
       </div>
@@ -559,14 +559,14 @@ BUSINESS = page_hero("Business cleaning", "Your business, on your <span class='h
     "assets/crew-office.jpg", "A crew member in a blue Mitchie shirt vacuuming a long office corridor at night",
     extra=f'<div class="ph-btns"><a class="btn btn-gold" href="estimate.html?for=business">Book a free walk-through</a><a class="btn btn-ghost" href="tel:{C["tel"]}">{PHONE} {C["phone"]}</a></div>') + f"""
 <main id="main">
-  <section class="spaces" aria-labelledby="sp-h">
+  <section class="spaces" id="services" aria-labelledby="sp-h">
     <div class="wrap">
       <h2 id="sp-h" class="sec-h">The spaces we clean.</h2>
       <div class="sp-grid">{"".join(f'<div class="sp"><h3>{g["group"]}</h3><ul class="spark-list">' + "".join(f"<li>{SPARK}{e(i)}</li>" for i in g["items"]) + "</ul></div>" for g in D['business'])}</div>
     </div>
   </section>
 
-  <section class="kitchen" aria-labelledby="kt-h">
+  <section class="kitchen" id="kitchen" aria-labelledby="kt-h">
     <div class="wrap kt-grid">
       <ul class="pgrid pgrid-1">{tile(D['grid'][0])}</ul>
       <div class="kt-copy">
@@ -948,7 +948,7 @@ TERMS = legal_page("Plain terms, <span class='hi'>up front.</span>", "Terms",
 
 # ---------- Behind the scenes: per-page settings for bts.js (site-wide ones live in sc-site.js) ----------
 SAME_NEW = {
-    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and ten more of your Google reviews to scroll through, swipe or step with the arrows, ending on a link to all 191", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
+    "index.html": ["The page opens fogged over, and your gold squeegee wipes it clear to show you at work", "Six of your services named right under the headline, from residential deep cleaning to commercial kitchens, each one a link to where it's explained. Those are the words people type into Google", "Four doors cut at the angles of the towers in your logo: My home, My business, A free estimate and I'm already a client. Side by side they line up into your mark", "Your Google 4.9 and ten more of your Google reviews to scroll through, swipe or step with the arrows, ending on a link to all 191", "The Mitchie Standard: your Gold deep clean written up as a work order, checked off and sealed", "Give someone a deep clean, from your own gift video", "Your three most-watched TikToks, playable here"],
     "homes.html": ["Each package as a ticket, with a Request button that fills in the estimate form", "A comparison chart of all four packages, line by line. On a phone, pick any two to compare side by side", "On a phone, a price row up top and shorter cards, with what's included one tap away", "A jump bar to packages, add-ons, how it works, before and after and questions", "How it works in three steps", "Answers to the questions people ask before booking", "Your discount for repeat scheduling, worded the same as on the Businesses page and placed under the packages"],
     "business.html": ["Services grouped by kind of space", "Your commercial kitchen video, 25.8K likes, with two building clients' reviews", "The walk-through process in three steps, and your discount for commercial clients who schedule repeat cleanings", "Book a free walk-through, which opens the form set to business"],
     "work.html": ["A page laid out like your Instagram profile: stats, bio, highlights and a grid of posts and TikToks", "Videos play right on the site", "Three before and after sliders with your gold squeegee blade"],
