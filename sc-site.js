@@ -77,6 +77,7 @@ window.SC_SITE = {
       rows: [
         ["Hosting, security certificate, global speed", "Cloudflare Pages, free plan. Unlimited visitors", "$0"],
         ["Estimate requests to your inbox and email", "Google Sheets and Apps Script. Up to 100 emails a day on a free Google account, 1,500 on Google Workspace", "$0"],
+        ["Confirmation emails", "Resend, Free plan: 3,000 emails a month, up to 100 a day, sent from your own domain once it's verified. Pro is $20 a month for 50,000, only if you ever outgrow it", "$0"],
         ["Site Manager sheet", "Google Sheets", "$0"],
         ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
         ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one TikTok showing your new site and tagging Siani Creates, shared to Instagram too if you like, posted with TikTok's paid partnership label since it's a trade. A Gold deep clean works as a trade as well", "$500 once, or a trade"],
@@ -104,6 +105,14 @@ window.SC_SITE = {
       fine: "Weebly prices are its published yearly rates, checked December 4, 2026, before any domain or card fees, held flat. The domain is Cloudflare's at-cost .com price, and registry prices can change. PayPal fees from PayPal's US merchant fees page dated November 23, 2026. Square fees from squareup.com, checked December 4, 2026."
     },
     sections: [
+      { h: "Confirmation emails", sub: "Every form on the site answers back in your name, the moment it's sent, in the same navy, gold and work-order look as the site. They go out through Resend from your own address, and replies come straight to you. These four are drawn from the real templates, with sample details. Tap one to see it in full.",
+        shots: [
+          { src: "assets/emails/estimate.jpg", t: "Estimate request", c: "To the customer. Repeats what they sent, so they can spot a typo, and lays out the next three steps.", alt: "Email titled We got your estimate request. It reads Got it, Jordan, says Nasaa will answer within 24 hours by text, lists the request as a work order, then numbers three next steps." },
+          { src: "assets/emails/alert.jpg", t: "Your new-request alert", c: "To you. Every detail on one screen, with a button to your Inbox. Hit reply to answer the customer.", alt: "Email titled New estimate: Jordan Ellis, Paoli PA. A work order lists name, how to reach them, address, size, pets, photos and notes, with an Open the Inbox button." },
+          { src: "assets/emails/consult.jpg", t: "Consulting request", c: "To the person asking. Confirms what they want help with and how to get ready for Zoom.", alt: "Email titled Your consulting request is in. It thanks Tasha, lists where she is and what she wants help with, then three ways to get ready." },
+          { src: "assets/emails/list.jpg", t: "Joined the list", c: "To new subscribers. Says what they'll get, links to your packages and has a one-tap way to leave.", alt: "Email titled You're on the Mitchie list. It welcomes Renee, lists openings, deals and gifts, with a See packages button and a link to leave the list." }
+        ],
+        note: "Words in these are mine for you to change, like everything else. Sample names and addresses are made up." },
       { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
           ["Say yes", "Sign a one-page agreement, then pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. Because it's a trade, the FTC counts it as a paid post, so turn on TikTok's paid partnership label, or add #ad on Instagram, when you post it. A Gold deep clean gets booked on a date that suits you."],
           ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],

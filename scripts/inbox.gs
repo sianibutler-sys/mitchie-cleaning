@@ -38,6 +38,7 @@ function doPost(e) {
     sh.insertRowBefore(2);
     sh.getRange(2, 1, 1, row.length).setValues([row]);
     notify(ss, sh, row, f, links);
+    confirmEstimate(ss, f, links);
   } finally { lock.releaseLock(); }
   return reply(true);
 }
@@ -83,7 +84,7 @@ function savePhotos(photos, who) {
 
 function notify(ss, sh, row, f, links) {
   const to = String(ss.getRangeByName("NotifyEmail").getValue() || "").trim();
-  if (!to) return;
+  if (!to || PropertiesService.getScriptProperties().getProperty("RESEND_KEY")) return; // with Resend on, the designed alert goes out instead
   const heads = sh.getRange(1, 1, 1, row.length).getValues()[0];
   const lines = heads.map((h, i) => (i < 2 || row[i] === "" ? null : `${h}: ${row[i]}`)).filter(Boolean);
   const who = `${f.first_name} ${f.last_name}`.trim();
@@ -106,6 +107,7 @@ function addConsult(f, body) {
   const to = String(ss.getRangeByName("NotifyEmail").getValue() || "").trim();
   if (to) MailApp.sendEmail({ to, replyTo: v("email"), subject: `Consulting request: ${v("first_name")} ${v("last_name")}`,
     body: `${v("first_name")} ${v("last_name")}\n${v("email")}${v("phone") ? "\n" + v("phone") : ""}\nWhere they are: ${v("stage")}\nHelp with: ${v("help")}\n${v("notes")}\n\nReply to this email to answer them directly.` });
+  resend("consult", v("email"), "Your consulting request is in", { first_name: v("first_name"), stage: v("stage"), topic: v("help") }, to);
   return reply(true);
 }
 
@@ -114,9 +116,44 @@ function addToList(f) {
   if (!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(email)) return reply(false, ["Check the email address"]);
   const sh = SpreadsheetApp.openById(INBOX_ID).getSheetByName("List");
   const known = sh.getLastRow() > 1 ? sh.getRange(2, 4, sh.getLastRow() - 1, 1).getValues().flat().map(String) : [];
-  if (known.indexOf(email) === -1) sh.appendRow([new Date(), safe(f.first_name), safe(f.last_name), safe(email)]);
+  if (known.indexOf(email) === -1) {
+    sh.appendRow([new Date(), safe(f.first_name), safe(f.last_name), safe(email)]);
+    resend("list", email, `You're on the Mitchie list`, { first_name: f.first_name || "there", unsubscribe: "mailto:service@mitchiecleaning.com?subject=Leave%20the%20list" });
+  }
   return reply(true);
 }
 
 function safe(v) { const s = v == null ? "" : String(v).trim().slice(0, 2000); return /^[=+\-@]/.test(s) ? "'" + s : s; }
 function reply(ok, errors) { return ContentService.createTextOutput(JSON.stringify({ ok, errors: errors || [] })).setMimeType(ContentService.MimeType.JSON); }
+
+// ---------- Confirmation emails through Resend ----------
+// Script properties: RESEND_KEY (from resend.com, Free plan: 3,000 emails a month, 100 a day) and RESEND_FROM,
+// for example "Mitchie Cleaning <hello@mitchiecleaning.com>" once the domain is verified in Resend.
+// The templates live on the site at /emails/<name>.html; {{placeholders}} are filled here. With no key set, nothing sends.
+const SITE = "https://mitchie-cleaning.pages.dev"; // becomes https://mitchiecleaning.com at launch
+function resend(name, to, subject, vars, replyTo) {
+  const props = PropertiesService.getScriptProperties(), key = props.getProperty("RESEND_KEY"), from = props.getProperty("RESEND_FROM");
+  if (!key || !from || !to) return;
+  try {
+    const esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const tpl = UrlFetchApp.fetch(`${SITE}/emails/${name}.html`).getContentText();
+    const fill = (t) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? esc(vars[k]) : ""));
+    UrlFetchApp.fetch("https://api.resend.com/emails", { method: "post", contentType: "application/json", muteHttpExceptions: true,
+      headers: { Authorization: "Bearer " + key },
+      payload: JSON.stringify({ from, to: [to], subject: fill(subject), html: fill(tpl), reply_to: replyTo || undefined }) });
+  } catch (err) { console.error("Resend " + name + ": " + err); } // a failed confirmation never blocks the request itself
+}
+
+function confirmEstimate(ss, f, links) {
+  const v = (k) => String(f[k] == null ? "" : f[k]).trim(), biz = v("kind") === "business";
+  const reach = { call: "a call", text: "text", email: "email" }[v("reach")] || "phone";
+  const size = biz ? [v("space"), v("often"), v("sqft") ? v("sqft") + " sq ft" : ""].filter(Boolean).join(", ")
+    : `${v("bedrooms")} bedroom${v("bedrooms") === "1" ? "" : "s"}, ${v("bathrooms")} bathroom${v("bathrooms") === "1" ? "" : "s"}`;
+  const vars = { first_name: v("first_name"), last_name: v("last_name"), space_word: biz ? "space" : "home", reach, phone: v("phone"),
+    ref: Utilities.formatDate(new Date(), "America/New_York", "MMM d, h:mm a"), kind_line: (biz ? "Business" : "Home") + (v("package") ? " · " + v("package") : ""),
+    street: v("street"), city: v("city"), state: v("state"), zip: v("zip"), size_line: size, pets: v("pets") === "yes" ? "Yes" : "No",
+    photos: links.length ? links.length + " attached" : "None", notes: v("notes") || "None", inbox_url: ss.getUrl() };
+  const owner = String(ss.getRangeByName("NotifyEmail").getValue() || "").trim();
+  resend("estimate", v("email"), "We got your estimate request", vars, owner);
+  resend("alert", owner, `New estimate: ${vars.first_name} ${vars.last_name}, ${vars.city} ${vars.state}`, vars, v("email"));
+}
