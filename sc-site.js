@@ -83,7 +83,7 @@ window.SC_SITE = {
         ["Design, build and setup", "Siani Creates, one build fee. A build like this typically starts at $1,500, and yours is $600 through On the House. Or trade instead: one Gold deep clean, booked within 60 days of launch", "$600 once, or a trade"],
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
-        ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
+        ["Booking and payments", "The tools you already use, or Square's free plan if you'd like one place for cards. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square keeps 2.6% + 15¢ in person and 3.3% + 30¢ online or by invoice", "Their fees, per payment"],
         ["If you'd rather I keep it up for you", "Optional care plan: I make your Sheet updates, keep the site running and check it after changes. Cancel any time", "From $50 a month"],
         ["Major changes later", "New pages, new sections and redesigns, scoped as their own project and priced before any work starts", "Scoped by project"]
       ],
@@ -101,7 +101,7 @@ window.SC_SITE = {
           { cells: ["This build", "$611", "$656", "$712"], small: "$600 once, then $11.17 a year for the domain. With a trade, only the domain", you: true }
         ]
       },
-      p2: "Your current site runs on Weebly. Your domain renews separately today through Squarespace Domains, next on July 12, 2027.",
+      p2: "Your current site runs on Weebly. Your domain renews separately today through Squarespace Domains, next on July 12, 2027. Squarespace only registers the address. It has nothing to do with Square or how you get paid.",
       fine: "Weebly prices are its published yearly rates, checked December 4, 2026, before any domain or card fees, held flat. The domain is Cloudflare's at-cost .com price, and registry prices can change. PayPal fees from PayPal's US merchant fees page dated November 23, 2026. Square fees from squareup.com, checked December 4, 2026."
     },
     sections: [
@@ -124,7 +124,7 @@ window.SC_SITE = {
         ] },
       { h: "Booking and payments, your way", sub: "The site points to whatever you use. Three common setups, depending on how you run it.", cards: [
           ["Keep it simple", "Book a cleaning opens a text or call to you. Pay a balance opens your PayPal link. Nothing new to sign up for."],
-          ["Square, which your site already runs on", "Square Appointments has a free plan for booking, and Square invoices take card payments. Both links drop straight in."],
+          ["Square, my suggestion", "Your site already runs on Weebly, which is part of Square. Square's free plan has no monthly fee and takes cards in person, online and by invoice, and Square Appointments has a free plan for booking. Both links drop straight in."],
           ["A booking tool you already like", "Any tool with a public booking link works the same way. Paste the link once in the Links tab."]
         ] },
       { h: "What I found on mitchiecleaning.com", sub: "Each one is fixed in this concept. Measured December 10, 2026.", cls: "sc-iss", items: [
