@@ -6,6 +6,7 @@
    is measured from the page itself when the panel opens, so "New" is always what the visitor is actually looking at. */
 (function () {
   const site = window.SC_SITE || {}, page = window.SC_PAGE || {};
+  const PROP = site.proposal || (site.build && site.build.proposal); // a proposal link shown under the panel header on every tab
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const logo = site.logo || "/img/w/siani-creates.png";
   const domain = site.domain || location.host;
@@ -19,6 +20,8 @@
 .sc-pill:focus-visible,.sc-panel :focus-visible{outline:3px solid var(--sc-accent);outline-offset:3px}
 .sc-panel{position:fixed;left:16px;bottom:76px;z-index:9001;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:var(--sc-surface);color:var(--sc-ink);border-radius:20px;padding:22px 22px 18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);font:16px/1.55 "Barlow",system-ui,sans-serif;opacity:0;transform:translateY(12px) scale(.97);visibility:hidden;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s}
 .sc-panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+.sc-prop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:12px 0 4px;padding:12px 12px 12px 16px;border-radius:14px;background:var(--sc-tint);border:2px solid var(--sc-pill);color:var(--sc-ink);text-decoration:none}.sc-prop-t{flex:1 1 220px;font-size:.95rem;line-height:1.4}.sc-prop-t b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sc-accent)}.sc-prop-b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sc-pill);color:var(--sc-pill-ink);font-weight:700;white-space:nowrap}.sc-prop:hover .sc-prop-b{filter:brightness(1.12)}.sc-wide .sc-prop{max-width:1180px;margin-left:auto;margin-right:auto}.sc-cta-btn{display:inline-flex!important;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sc-pill);color:var(--sc-pill-ink)!important;text-decoration:none;letter-spacing:normal}
 .sc-head{display:flex;align-items:center;gap:12px;padding-right:44px}.sc-head img{height:30px;width:auto}
 .sc-panel h2{margin:0;font:400 2rem/1 "Anton",Impact,sans-serif;text-transform:uppercase;color:var(--sc-dark)}
 .sc-panel h3{margin:20px 0 8px;font:600 .74rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sc-dark)}
@@ -91,7 +94,7 @@
 .sc-cmp .ic{display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;font:700 .7rem/18px sans-serif;text-align:center;vertical-align:1px}.sc-cmp .ic.y{background:#dff3dd;color:#146810}.sc-cmp .ic.n{background:#fde3df;color:#9b1c14}.sc-cmp .ic.m{background:#fff1c9;color:#5c4300}
 .sc-cmp tfoot td,.sc-cmp tfoot th{font-weight:700;border-top:2px solid rgba(28,10,32,.18);border-bottom:0}
 @media (max-width:640px){.sc-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sc-cmp tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid rgba(28,10,32,.1)}.sc-cmp th[scope=row]{grid-column:1/-1;padding:0;border:0}.sc-cmp td{padding:6px 8px;border:0;border-radius:8px;background:#fff}.sc-cmp td::before{content:attr(data-col);display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc-muted);margin-bottom:2px}.sc-cmp td.you{background:var(--sc-tint)}}
-@media (max-width:640px){.sc-tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}.sc-pill{left:12px;bottom:12px;padding:6px 10px}.sc-pill img{height:26px}.sc-pill .sc-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sc-panel{left:8px;right:8px;width:auto;bottom:70px;max-height:calc(100vh - 90px)}.sc-who{grid-template-columns:1fr}}
+@media (max-width:640px){.sc-tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}.sc-pill{left:12px;bottom:12px;gap:8px;min-height:46px;padding:4px 4px 4px 10px}.sc-pill img{height:22px}.sc-pill .sc-txt{min-height:38px;padding:0 13px;font-size:.85rem}.sc-panel{left:8px;right:8px;width:auto;bottom:70px;max-height:calc(100vh - 90px)}.sc-who{grid-template-columns:1fr}}
 .sc-pill.sc-away{transform:translateY(160%);opacity:0;pointer-events:none}
 .sc-pill{transition:transform .3s ease,opacity .3s ease}
 @media (prefers-reduced-motion:reduce){.sc-pill,.sc-panel,.sc-tab::after{transition:none}}`;
@@ -232,7 +235,7 @@
   }
   function tabBuildEnd(b) {
     return `${b.note ? `<div class="sc-note">${esc(b.note)}</div>` : ""}
-      ${b.cta ? `<p class="sc-cta">${b.ctaHref ? `<a href="${esc(b.ctaHref)}">${esc(b.cta)}</a>` : esc(b.cta)}</p>` : ""}
+      ${b.cta ? `<p class="sc-cta">${b.ctaHref ? `<a class="sc-cta-btn" href="${esc(b.ctaHref)}">${esc(b.cta)}</a>` : esc(b.cta)}</p>` : ""}
       <a class="sc-by" href="${esc(site.byHref || "https://sianicreates.com")}" target="_blank" rel="noopener">Built by Siani Creates <span aria-hidden="true">↗</span></a>`;
   }
 
@@ -247,6 +250,7 @@
   panel.className = "sc-panel"; panel.id = "scPanel"; panel.setAttribute("aria-labelledby", "scH");
   panel.innerHTML = `<button class="sc-wbtn" type="button" id="scWide" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Expand</span></button><button class="sc-x" type="button" aria-label="Close behind the scenes">×</button>
     <div class="sc-head"><img src="${esc(logo)}" alt="Siani Creates"><h2 id="scH">Behind the scenes</h2></div>
+    ${PROP ? `<a class="sc-prop" href="${esc(PROP.href)}"><span class="sc-prop-t"><b>${esc(PROP.label)}</b> ${esc(PROP.text)}</span><span class="sc-prop-b">${esc(PROP.btn)}<span aria-hidden="true"> →</span></span></a>` : ""}
     ${page.name ? `<p class="sc-sub sc-viewing"><strong>You're viewing:</strong> ${esc(page.name)}</p>` : ""}
     <div class="sc-tabs" role="tablist" aria-label="Behind the scenes">${TABS.map((t, i) => `<button class="sc-tab" role="tab" id="sct-${t[0]}" aria-controls="scp-${t[0]}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${t[1]}</button>`).join("")}</div>
     ${TABS.map((t, i) => `<div class="sc-tp" role="tabpanel" tabindex="0" id="scp-${t[0]}" aria-labelledby="sct-${t[0]}"${i ? " hidden" : ""}></div>`).join("")}`;

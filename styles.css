@@ -1011,3 +1011,18 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
   .ph + main > section:first-child { padding-top: 36px; }
   .ph + main > .est:first-child { padding-top: 28px; }
 }
+
+/* Proposal links: a strip above the header on every page, and the footer signature */
+.prop-bar { background: var(--gold); color: var(--navy); }
+.prop-bar p { margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 44px; padding-top: 6px; padding-bottom: 6px; font: 600 .92rem/1.3 var(--sans, system-ui); text-align: center; }
+.prop-tag { font: 700 .74rem/1 var(--mono, ui-monospace); letter-spacing: .12em; text-transform: uppercase; }
+.prop-bar a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+.prop-bar a:hover { background: #000; }
+.prop-bar a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 560px) { .prop-tag { display: none; } .prop-bar p { font-size: .85rem; gap: 6px 10px; } }
+.concept-line { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.concept-line p { flex: 1 1 320px; margin: 0; }
+.sc-sig { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 14px; border-radius: 999px; background: #fff; color: var(--navy); font: 700 .78rem/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.sc-sig img { height: 26px; width: auto; display: block; }
+.prop-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--gold); color: var(--navy); font: 700 .9rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.prop-link:hover { background: #fff; }

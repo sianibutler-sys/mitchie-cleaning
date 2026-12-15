@@ -118,6 +118,7 @@ def header(fname):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{l}</a>' for h, l in NAV)
     return f"""
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="prop-bar"><p class="wrap"><span class="prop-tag">Concept for Mitchie Cleaning</span><span class="prop-msg">Your proposal is ready, $500 or a trade.</span><a href="https://sianicreates.com/p/mitchie-bkiv9n/">Read it and accept<span aria-hidden="true"> →</span></a></p></div>
 <header class="site-header">
   <div class="wrap hdr">
     <a class="brand" href="index.html" aria-label="Mitchie Cleaning LLC, home">{mark("brand-mark")}<span class="brand-word">Mitchie Cleaning<small>Perfect Clean Up Solution</small></span></a>
@@ -165,7 +166,7 @@ def footer(fname):
     <div class="foot-col"><h2>Pages</h2><p class="foot-links">{pages}</p></div>
     <div class="foot-col"><h2>Follow the work</h2><p class="foot-links"><a href="{C['instagram']}" target="_blank" rel="noopener">Instagram, {IG['followers']}</a><a href="{TT['url']}" target="_blank" rel="noopener">TikTok, {TT['followers']}</a><a href="{C['facebook']}" target="_blank" rel="noopener">Facebook</a><a href="{R['url']}" target="_blank" rel="noopener">Google, {R['score']} from {R['count']} reviews</a></p></div>
   </div>
-  <p class="concept-line wrap">Concept site prepared by Siani Creates for Mitchie Cleaning LLC. Not the official website. The logo, words, photos and videos belong to Mitchie Cleaning LLC.</p>
+  <div class="concept-line wrap"><a class="sc-sig" href="https://sianicreates.com" aria-label="Concept by Siani Creates"><span>Concept by</span><img src="assets/siani-creates-logo.png" alt="" width="88" height="33"></a><p>Concept site prepared for Mitchie Cleaning LLC. Not the official website. The logo, words, photos and videos belong to Mitchie Cleaning LLC.</p><a class="prop-link" href="https://sianicreates.com/p/mitchie-bkiv9n/">Read your proposal<span aria-hidden="true"> →</span></a></div>
 </footer>
 <dialog class="tt-dlg" id="tt-dlg" aria-label="Video">
   <div class="tt-bar"><a id="tt-open" href="{TT['url']}" target="_blank" rel="noopener">Open on TikTok</a><button type="button" class="tt-x" aria-label="Close video">×</button></div>

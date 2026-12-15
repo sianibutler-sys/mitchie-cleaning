@@ -80,7 +80,7 @@ window.SC_SITE = {
         ["Confirmation emails", "Resend, Free plan: 3,000 emails a month, up to 100 a day, sent from your own domain once it's verified. Pro is $20 a month for 50,000, only if you ever outgrow it", "$0"],
         ["Site Manager sheet", "Google Sheets", "$0"],
         ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
-        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one TikTok showing your new site and tagging Siani Creates, shared to Instagram too if you like, posted with TikTok's paid partnership label since it's a trade. A Gold deep clean works as a trade as well", "$500 once, or a trade"],
+        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one Gold deep clean, booked within 60 days of launch", "$500 once, or a trade"],
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
         ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
@@ -105,7 +105,7 @@ window.SC_SITE = {
       fine: "Weebly prices are its published yearly rates, checked December 4, 2026, before any domain or card fees, held flat. The domain is Cloudflare's at-cost .com price, and registry prices can change. PayPal fees from PayPal's US merchant fees page dated November 23, 2026. Square fees from squareup.com, checked December 4, 2026."
     },
     sections: [
-      { h: "Your proposal", sub: "Everything this concept would take to become your real site: what you get, every running cost and payment fee, the terms, and three ways to say yes. Pay $500, trade one TikTok, or trade a Gold deep clean.",
+      { h: "Your proposal", sub: "Everything this concept would take to become your real site: what you get, every running cost and payment fee, the terms, and two ways to say yes. Pay $500, or trade a Gold deep clean.",
         links: [["Read your proposal and accept online", "https://sianicreates.com/p/mitchie-bkiv9n/", "Accepting isn't binding. A short kickoff form follows, and nothing starts until we both sign."]] },
       { h: "Confirmation emails", sub: "Every form on the site answers back in your name, the moment it's sent, in the same navy, gold and work-order look as the site. They go out through Resend from your own address, and replies come straight to you. These four are drawn from the real templates, with sample details. Tap one to see it in full.",
         shots: [
@@ -116,7 +116,7 @@ window.SC_SITE = {
         ],
         note: "Words in these are mine for you to change, like everything else. Sample names and addresses are made up." },
       { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
-          ["Say yes", "Accept your proposal online, then sign the service agreement and pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. Because it's a trade, the FTC counts it as a paid post, so turn on TikTok's paid partnership label, or add #ad on Instagram, when you post it. A Gold deep clean gets booked on a date that suits you."],
+          ["Say yes", "Accept your proposal online, then sign the service agreement and pay the $500, or pick the trade. A Gold deep clean gets booked on a date that suits you, within 60 days of launch."],
           ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],
           ["You check everything", "You click through every page, price and button, and send a test request to yourself, before anything changes."],
           ["Switch on a quiet day", "Pointing mitchiecleaning.com to the new site takes minutes. Your email keeps working. If anything's wrong, we switch back the same day."],
@@ -139,6 +139,7 @@ window.SC_SITE = {
         ] }
     ],
     note: "Forms and booking buttons in this concept are demos and send nothing. Costs checked December 4 and 10, 2026.",
+    proposal: { href: "https://sianicreates.com/p/mitchie-bkiv9n/", label: "Your proposal", text: "Everything it takes to make this your site. $500, or trade a Gold deep clean.", btn: "Read it and accept" },
     cta: "Like what you see? Read your proposal and accept online.",
     ctaHref: "https://sianicreates.com/p/mitchie-bkiv9n/#accept"
   }
