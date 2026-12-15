@@ -118,7 +118,7 @@ def header(fname):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{l}</a>' for h, l in NAV)
     return f"""
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="prop-bar"><p class="wrap"><span class="prop-tag">Concept for Mitchie Cleaning</span><span class="prop-msg">Your proposal is ready, $500 or a trade.</span><a href="https://sianicreates.com/p/mitchie-bkiv9n/">Read it and accept<span aria-hidden="true"> →</span></a></p></div>
+<div class="prop-bar"><p class="wrap"><span class="prop-tag">Concept for Mitchie Cleaning</span><span class="prop-msg">Your proposal is ready, $600 or a trade.</span><a href="https://sianicreates.com/p/mitchie-bkiv9n/">Read it and accept<span aria-hidden="true"> →</span></a></p></div>
 <header class="site-header">
   <div class="wrap hdr">
     <a class="brand" href="index.html" aria-label="Mitchie Cleaning LLC, home">{mark("brand-mark")}<span class="brand-word">Mitchie Cleaning<small>Perfect Clean Up Solution</small></span></a>
