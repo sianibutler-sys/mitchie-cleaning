@@ -887,7 +887,7 @@ def legal_page(title_html, label, sub, ticket, sections, side_h, side_p, slug_no
         <h2>{side_h}</h2>
         <p>{side_p}</p>
         <p class="acc-contact"><a href="mailto:{C['email']}?subject={label.replace(' ', '%20')}">{C['email']}</a><br><a href="tel:{C['tel']}">{C['phone']}</a><br>{C['address']}</p>
-        <p class="fine">Last updated December 2026. Draft for Mitchie Cleaning LLC to review, ideally with a lawyer, before launch.</p>
+        <p class="fine">Last updated December 2026. Draft for Mitchie Cleaning LLC to confirm before launch.</p>
       </aside>
     </div>
   </section>
@@ -1074,7 +1074,7 @@ SC_PAGE = {
     "added": ["A plain-language privacy policy, linked from every footer, the estimate form and the list sign-up", "What's collected, where it goes, who else is involved, cookies, emails and texts, how long it's kept, and how to have it removed", "Written only around what this build actually does"],
     "how": "This page is written into the site. It matches how the build handles information: requests and sign-ups go to your private Inbox sheet, the site sets no cookies, and TikTok only loads when someone taps play.",
     "update": "If you add a new tool, like a booking app or analytics, send me a note and I'll update this page so it stays true.",
-    "review": ["How long you'd like to keep estimate requests", "Whether you text clients beyond their own request", "Have a lawyer read it before launch, especially if you start collecting more"],
+    "review": ["How long you'd like to keep estimate requests", "Whether you text clients beyond their own request", "Many small businesses launch with a plain-words policy like this and no lawyer. If you start text marketing or collecting more, that's when an hour with one is worth it"],
     "fixed": ["No privacy policy, while the contact form asks for a home address and the pop-up asks people to agree to texts from Square and its partners"],
     "share": {"note": "New page, so there's no Today preview."}
   },
@@ -1085,7 +1085,7 @@ SC_PAGE = {
     "added": ["Plain-language website terms, linked from every footer", "Prices and estimates, booking and payment pages, your words and photos, links, and Pennsylvania law"],
     "how": "This page is written into the site. It covers the website only. The terms of each cleaning stay between you and your client, agreed before work starts.",
     "update": "Send me any change and I'll update it. If you'd like service terms on the site too, like cancellations or damage, send yours and I'll add them in the same plain style.",
-    "review": ["Do you have service terms you give clients today, like cancellations, deposits or damage", "Have a lawyer read it before launch"],
+    "review": ["Do you have service terms you give clients today, like cancellations, deposits or damage", "Clear, agreed-to service terms do the real work in a dispute, more than legal wording"],
     "fixed": ["No terms on the site today"],
     "share": {"note": "New page, so there's no Today preview."}
   },
