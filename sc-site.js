@@ -80,7 +80,7 @@ window.SC_SITE = {
         ["Confirmation emails", "Resend, Free plan: 3,000 emails a month, up to 100 a day, sent from your own domain once it's verified. Pro is $20 a month for 50,000, only if you ever outgrow it", "$0"],
         ["Site Manager sheet", "Google Sheets", "$0"],
         ["Your TikToks and Instagram on the site", "TikTok's own player and Instagram's free feed", "$0"],
-        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically runs $1,500. Or trade instead: one Gold deep clean, booked within 60 days of launch", "$500 once, or a trade"],
+        ["Design, build and setup", "Siani Creates, one build fee. A build like this typically starts at $1,500. Or trade instead: one Gold deep clean, booked within 60 days of launch", "$500 once, or a trade"],
         ["Your domain name, moved to Cloudflare", "Cloudflare Registrar, at cost with no markup. Moving it adds a year to what you have", "$11.17 a year"],
         ["Your email", "service@mitchiecleaning.com keeps working. Its settings move with the domain", "No change"],
         ["Booking and payments", "The tools you already use. Cash costs nothing. PayPal Checkout keeps 3.49% + 49¢ per payment. Square online and invoice payments keep 3.3% + 30¢", "Their fees, per payment"],
