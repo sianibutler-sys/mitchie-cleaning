@@ -72,7 +72,7 @@
 .sc-own{margin-top:18px;padding:14px;border-radius:14px;background:var(--sc-dark);color:#fff}.sc-own h3{color:var(--sc-on-dark-accent);margin-top:0;font:400 1.6rem/1.1 "Anton",Impact,sans-serif;letter-spacing:0;text-transform:none}.sc-own p{font-size:.88rem}.sc-own .fine{font-size:.75rem;color:var(--sc-on-dark-muted)}
 .sc-own table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}.sc-own caption{text-align:left;font-weight:700;margin-bottom:6px}.sc-own th,.sc-own td{padding:6px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left}.sc-own .you{color:var(--sc-on-dark-accent);font-weight:700}.sc-own small{display:block;font-weight:400;color:var(--sc-on-dark-muted)}
 .sc-links{list-style:none;margin:0;padding:0;font-size:.9rem}.sc-links li{padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06)}.sc-links a{color:var(--sc-accent);font-weight:700}
-.sc-cta{margin:16px 0 4px;font-weight:700}.sc-by{display:inline-flex;align-items:center;min-height:44px;color:var(--sc-accent);font-weight:700}
+.sc-cta{margin:16px 0 4px;font-weight:700}.sc-cta a{display:inline-flex;align-items:center;min-height:44px;color:var(--sc-accent);text-underline-offset:3px}.sc-by{display:inline-flex;align-items:center;min-height:44px;color:var(--sc-accent);font-weight:700}
 .sc-lab{outline:2px dashed var(--sc-accent)!important;outline-offset:2px;position:relative}
 .sc-lab-t{position:absolute;z-index:8999;max-width:260px;padding:2px 6px;border-radius:4px;background:var(--sc-accent);color:#fff;font:700 11px/1.3 sans-serif;pointer-events:none}
 @media (min-width:900px){.sc-panel{top:16px;bottom:84px;max-height:none;width:min(680px,48vw);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),width .3s ease,visibility 0s linear .32s}
@@ -232,7 +232,7 @@
   }
   function tabBuildEnd(b) {
     return `${b.note ? `<div class="sc-note">${esc(b.note)}</div>` : ""}
-      ${b.cta ? `<p class="sc-cta">${esc(b.cta)}</p>` : ""}
+      ${b.cta ? `<p class="sc-cta">${b.ctaHref ? `<a href="${esc(b.ctaHref)}">${esc(b.cta)}</a>` : esc(b.cta)}</p>` : ""}
       <a class="sc-by" href="${esc(site.byHref || "https://sianicreates.com")}" target="_blank" rel="noopener">Built by Siani Creates <span aria-hidden="true">↗</span></a>`;
   }
 

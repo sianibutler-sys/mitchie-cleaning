@@ -105,6 +105,8 @@ window.SC_SITE = {
       fine: "Weebly prices are its published yearly rates, checked December 4, 2026, before any domain or card fees, held flat. The domain is Cloudflare's at-cost .com price, and registry prices can change. PayPal fees from PayPal's US merchant fees page dated November 23, 2026. Square fees from squareup.com, checked December 4, 2026."
     },
     sections: [
+      { h: "Your proposal", sub: "Everything this concept would take to become your real site: what you get, every running cost and payment fee, the terms, and three ways to say yes. Pay $500, trade one TikTok, or trade a Gold deep clean.",
+        links: [["Read your proposal and accept online", "https://sianicreates.com/p/mitchie-bkiv9n/", "Accepting isn't binding. A short kickoff form follows, and nothing starts until we both sign."]] },
       { h: "Confirmation emails", sub: "Every form on the site answers back in your name, the moment it's sent, in the same navy, gold and work-order look as the site. They go out through Resend from your own address, and replies come straight to you. These four are drawn from the real templates, with sample details. Tap one to see it in full.",
         shots: [
           { src: "assets/emails/estimate.jpg", t: "Estimate request", c: "To the customer. Repeats what they sent, so they can spot a typo, and lays out the next three steps.", alt: "Email titled We got your estimate request. It reads Got it, Jordan, says Nasaa will answer within 24 hours by text, lists the request as a work order, then numbers three next steps." },
@@ -114,7 +116,7 @@ window.SC_SITE = {
         ],
         note: "Words in these are mine for you to change, like everything else. Sample names and addresses are made up." },
       { h: "How we'd move", sub: "Your live site stays up the whole time.", cards: [
-          ["Say yes", "Sign a one-page agreement, then pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. Because it's a trade, the FTC counts it as a paid post, so turn on TikTok's paid partnership label, or add #ad on Instagram, when you post it. A Gold deep clean gets booked on a date that suits you."],
+          ["Say yes", "Accept your proposal online, then sign the service agreement and pay the $500 or pick your trade. The TikTok goes up after launch, when there's a live site to show, and you film it your way. Because it's a trade, the FTC counts it as a paid post, so turn on TikTok's paid partnership label, or add #ad on Instagram, when you post it. A Gold deep clean gets booked on a date that suits you."],
           ["Build on a private address", "This concept is that first step. The full site gets built the same way, with your Sheet and inbox connected."],
           ["You check everything", "You click through every page, price and button, and send a test request to yourself, before anything changes."],
           ["Switch on a quiet day", "Pointing mitchiecleaning.com to the new site takes minutes. Your email keeps working. If anything's wrong, we switch back the same day."],
@@ -134,16 +136,10 @@ window.SC_SITE = {
           "Two phone numbers: 800-613-7738 on most pages, 800-963-0225 on About. Paoli is spelled Paolo there too",
           "Your packages sit under Product with an Add to Cart button for an item marked unavailable, and Maintenance is missing from its menu",
           "A Join Our List pop-up covers the Product and Contact pages. The sign-up stays here as a form above the footer"
-        ] },
-      { h: "What I need from you", sub: "Only when you decide to go ahead.", items: [
-          "A 20-minute call to walk through this concept together",
-          "Which phone number is right",
-          "Your booking link and payment link, or a word on how you'd like clients to book and pay",
-          "Access to your domain settings at Squarespace, or a time to switch it over together",
-          "Any photos you'd like in place of the ones taken from your posts"
         ] }
     ],
     note: "Forms and booking buttons in this concept are demos and send nothing. Costs checked December 4 and 10, 2026.",
-    cta: "Like what you see? Reply to Siani's message and let's talk."
+    cta: "Like what you see? Read your proposal and accept online.",
+    ctaHref: "https://sianicreates.com/p/mitchie-bkiv9n/#accept"
   }
 };
