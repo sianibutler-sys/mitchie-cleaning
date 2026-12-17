@@ -42,7 +42,8 @@ window.SC_SITE = {
       ["Your accounts, your files", "The site lives in a GitHub account in your name and is served by a Cloudflare account in your name. If we ever stop working together, all of it stays with you and keeps running."],
       ["Your prices and services in one Sheet", "Packages, add-ons, services, reviews, your phone and email, your service area, posts and links sit in one Google Sheet you own. You edit them and add to them there."],
       ["Your requests in one inbox", "Every estimate request goes to the Mitchie Inbox, a private Google Sheet only you can open, and to your email at the same moment."],
-      ["Your domain and email stay put", "mitchiecleaning.com moves to your Cloudflare account at cost. service@mitchiecleaning.com keeps working as it does today."]
+      ["Your domain and email stay put", "mitchiecleaning.com moves to your Cloudflare account at cost. service@mitchiecleaning.com keeps working as it does today."],
+      ["Who owns what", "Your name, logo, photos and words are always yours. This concept's design and code stay mine until a build is paid in full. After that, the rights I hold in your finished site are yours, I keep the reusable tools behind it, and you get a permanent license to use the ones in your site. My Siani Creates credit stays in your footer, and you can remove it for a one-time fee. Everything is spelled out in your service agreement before you sign."]
     ],
     updates: {
       sub: "You run the site from one Google Sheet called Site Manager. Change a cell to edit something, add a row to add something, and the site shows it the next time a page opens. No logins, no page builder, nothing to publish. On every page, the This page tab names the Sheet tab behind it.",
