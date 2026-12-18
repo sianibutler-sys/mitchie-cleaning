@@ -351,7 +351,7 @@ HOME = f"""
         <h2 id="std-h">Every clean is checked against <span class="hi">one list.</span></h2>
         <p>The goal Nasaa set in 2019 is the same one the crew works to now: spotless the very first time. This is what a Gold deep clean covers, room by room, before anyone calls it done.</p>
         <p>Green cleaning products. A trained crew. And the same care in a senior's apartment as in a commercial kitchen.</p>
-        <a class="link-arrow" href="homes.html">Compare all four packages {ARROW}</a>
+        <a class="link-arrow" href="homes.html#compare">Compare the four home packages {ARROW}</a>
       </div>
       <div class="ticket std-ticket" aria-label="The Mitchie Standard checklist">
         <div class="tk-h">{mark("tk-mark")}<p>Work order<br>Gold deep clean</p></div>
@@ -464,7 +464,7 @@ PKS = D["packages"]
 COMPARE = f"""
   <section class="cmp-sec" id="compare" aria-labelledby="cmp-h">
     <div class="wrap">
-      <h2 id="cmp-h" class="sec-h sm">Compare packages.</h2>
+      <h2 id="cmp-h" class="sec-h sm">Compare home packages.</h2>
       <div class="cmp-pick" id="cmp-pick">
         <label for="cmp-a">Compare</label>
         <select id="cmp-a" aria-controls="cmp-table">{"".join(f'<option value="{i}"{" selected" if i == 1 else ""}>{p["name"]}</option>' for i, p in enumerate(PKS))}</select>
