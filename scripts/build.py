@@ -491,7 +491,7 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
   <section class="pk" id="packages" aria-labelledby="pk-h">
     <div class="wrap">
       <h2 id="pk-h" class="sec-h">Four packages.</h2>
-      <nav class="pk-chips" aria-label="Jump to a package">{"".join(f'<a href="#pkg-{p['id']}"><span>{p['name']}</span><b>{money(p['price'])}</b></a>' for p in D['packages'])}<a class="chip-cmp" href="#compare"><span>Side by side</span><b>Compare</b></a></nav>
+      <nav class="pk-chips" aria-label="Jump to a package">{"".join(f'<a href="#pkg-{p['id']}"><span>{p['name']}</span><b>{money(p['price'])}</b></a>' for p in D['packages'])}<a class="chip-cmp" href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h7v14H4zM13 5h7v14h-7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 9h2M6.5 12h2M15.5 9h2M15.5 12h2" stroke="currentColor" stroke-width="2"/></svg><span>Compare side by side</span><svg class="cmp-arrow" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></nav>
       <div class="sc-grid" id="pk-grid">{"".join(std_card(p) for p in D['packages'])}</div>
       <p class="fine center">Starting prices for a typical home. Your walk-through or photos set the final number. <a class="cmp-link" href="#compare">Compare packages side by side</a></p>
     </div>

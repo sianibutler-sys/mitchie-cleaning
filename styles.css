@@ -925,8 +925,18 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
   .pk-chips a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 48px; padding: 10px 14px; background: #fff; border: 1.5px solid var(--navy); color: var(--navy); text-decoration: none; }
   .pk-chips span { font: 600 .74rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
   .pk-chips b { font: 400 1.25rem/1 var(--display); }
-  .pk-chips .chip-cmp { grid-column: 1 / -1; background: var(--navy); color: #fff; justify-content: center; gap: 12px; }
-  .pk-chips .chip-cmp b { color: var(--gold); }
+  .pk-chips { margin-bottom: 40px; }
+  .pk-chips .chip-cmp { grid-column: 1 / -1; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin-top: 4px; background: var(--navy); color: #fff; }
+  .pk-chips .chip-cmp span { font: 600 .95rem/1.2 var(--cond); letter-spacing: .14em; }
+  .pk-chips .chip-cmp svg { flex: none; color: var(--gold); }
+  .pk-chips .chip-cmp:hover .cmp-arrow, .pk-chips .chip-cmp:focus-visible .cmp-arrow { transform: translateY(2px); }
+  .cmp-arrow { transition: transform .2s; }
+  .pk-chips .chip-cmp span { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .pk-chips a:not(.chip-cmp) { padding: 10px; gap: 6px; }
+  .pk-chips a:not(.chip-cmp) span { font-size: .68rem; letter-spacing: .02em; white-space: nowrap; }
+  .pk-chips a:not(.chip-cmp) b { font-size: 1.1rem; }
   .pk-chips a:focus-visible { outline-offset: 2px; }
   .sc { scroll-margin-top: 90px; }
   .sc-more { margin: 0 0 18px; flex: 1; }
