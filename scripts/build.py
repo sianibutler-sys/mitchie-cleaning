@@ -548,7 +548,7 @@ HOMES = page_hero("Home cleaning", "Your home, priced <span class='hi'>up front.
       </div>
     </div>
   </section>
-  {cta_band("Come home to clean.", "Pick a package or just tell us about the space. The estimate is free.")}
+  {cta_band("Come home to clean.", "Pick a package or just tell us about the space. <span class='nw'>The estimate is free.</span>")}
 </main>"""
 
 BIZ_QUOTES = [
@@ -702,7 +702,7 @@ ABOUT = page_hero("About", "Black-owned, woman-owned, <span class='hi'>family-ru
       </form>
     </div>
   </section>
-  {cta_band("Treated like family.", "Tell us about your home or business. The estimate is free.")}
+  {cta_band("Treated like family.", "Tell us about your home or business. <span class='nw'>The estimate is free.</span>")}
 </main>"""
 
 FORM = f"""<form class="est-form" id="est-form" novalidate>

@@ -355,12 +355,15 @@ em { font-style: italic; }
 /* ---------- About ---------- */
 .story { padding: 110px 0; }
 .story-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: start; }
+.story-grid > * { min-width: 0; } /* grid items may not grow past a phone screen to fit a long unbroken word */
 .story-copy > p { color: var(--muted); max-width: 34em; }
 .story-copy .her-words { margin: 40px 0; }
 .memorial { margin: 0 0 30px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 1.3rem/1.35 var(--serif); }
 .memorial span { font: 600 .9rem/1 var(--cond); letter-spacing: .14em; color: var(--muted); }
 .values { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 500 1.6rem/1.2 var(--serif); margin: 0; }
 .story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.story-photos > * { min-width: 0; }
+.story-photos figcaption .nw { white-space: normal; }
 .story-photos .ap:nth-child(2) { margin-top: 70px; }
 .ap { margin: 0; }
 .ap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; clip-path: polygon(0 0, 100% 26px, 100% 100%, 0 100%); }
