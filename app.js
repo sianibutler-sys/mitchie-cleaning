@@ -77,7 +77,7 @@
   /* ---------- Reveals ---------- */
   if (!calm && "IntersectionObserver" in window) {
     $$(".sec-h, .std-copy, .qt-lead, .proof-side, .figures, .path, .gift-copy, .watch-head, .meet-copy, .sc, .steps li, .sp, .kt-copy, .story-copy, .night-copy, .cons-in, .ex-grid, .faq-list, .cta-in").forEach((el) => el.classList.add("rv-up"));
-        const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+        const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .01, rootMargin: "0px 0px 12% 0px" });
     $$(".rv-up").forEach((el) => io.observe(el));
   }
 

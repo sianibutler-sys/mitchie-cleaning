@@ -661,7 +661,7 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
 
 /* The ring from her logo around the word that matters: thin gold arc behind, blue crescent in front */
 .hi { position: relative; display: inline-block; z-index: 0; white-space: nowrap; padding: 0 .04em; }
-.halo { position: absolute; left: -8%; top: -14%; width: 116%; height: 140%; pointer-events: none; overflow: visible; }
+.halo { position: absolute; left: -5%; top: -14%; width: 110%; max-width: none; height: 140%; pointer-events: none; overflow: visible; } /* max-width: none, or the sitewide svg cap squeezes the ring narrower than its word */
 .halo-b { z-index: -1; }
 .halo-f { z-index: 1; }
 .hero h1, .ph h1, .sec-h, .std-copy h2, .meet-copy h2 { padding-bottom: .3em; margin-bottom: 0; }
@@ -1026,3 +1026,15 @@ td, th, summary, figcaption, caption, dt, dd, label, legend, blockquote, .gc-t, 
 .sc-sig img { height: 26px; width: auto; display: block; }
 .prop-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--gold); color: var(--navy); font: 700 .9rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 .prop-link:hover { background: #fff; }
+
+/* Work page on phones: four highlights fit the row, play buttons sit inside their tiles,
+   and small tiles drop the overlay caption (kept for screen readers) so it never collides with text baked into the video still */
+@media (max-width: 600px) {
+  .highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; padding-inline: 0; max-width: 100%; overflow: visible; }
+  .hl { width: auto; min-width: 0; font-size: .74rem; letter-spacing: .08em; }
+  .hl-ring { width: 72px; height: 72px; }
+  .pgrid:not(.pgrid-3):not(.pgrid-1) .gt-play { top: 6px; right: 6px; left: auto; transform: none; width: 26px; }
+  .pgrid:not(.pgrid-3):not(.pgrid-1) .gt-play svg { width: 11px; height: 11px; }
+  .pgrid:not(.pgrid-3):not(.pgrid-1) .gt-cap { position: absolute; inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .results { padding-top: 64px; }
+}
